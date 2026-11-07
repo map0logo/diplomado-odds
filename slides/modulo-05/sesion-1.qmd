@@ -1,0 +1,174 @@
+---
+title: "Módulo 05 · Sesión 1"
+subtitle: "Regresión lineal para pronósticos"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Qué se puede y qué no se puede predecir?
+2. El flujo de un proyecto predictivo
+3. Train/test y línea base
+4. Regresión lineal: intuición y supuestos
+5. Métricas: MAE, RMSE y R²
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Formular un problema de regresión y definir la variable objetivo.
+- Separar datos de entrenamiento y prueba para evitar sobreajuste.
+- Construir una regresión lineal e interpretar sus coeficientes.
+- Evaluar un modelo con MAE, RMSE y R².
+- Explicar los límites de un pronóstico.
+
+## ¿Qué se puede predecir?
+
+Se puede predecir cuando:
+
+- Hay un patrón histórico estable.
+- Existen datos disponibles en el momento de la predicción.
+- El futuro se parece razonablemente al pasado.
+- La decisión tolera un margen de error.
+
+No se puede predecir bien cuando:
+
+- El fenómeno es nuevo o cambia de régimen.
+- Los datos tienen fuga de información.
+- El error es inaceptable para la decisión.
+- El pasado no contiene la señal necesaria.
+
+## El flujo de un proyecto predictivo
+
+1. **Problema:** ¿qué decisión mejora con la predicción?
+2. **Datos:** ¿qué tenemos y qué falta?
+3. **Preparación:** limpieza, variables, codificación.
+4. **División:** train, validación, test.
+5. **Modelo:** línea base y candidatos.
+6. **Evaluación:** métricas y análisis de errores.
+7. **Comunicación:** límites, uso y monitoreo.
+
+> El modelo es una pieza; el proyecto es el sistema completo.
+
+## Train/test y línea base
+
+```python
+from sklearn.model_selection import train_test_split
+
+X = df[["uso_mensual_pct", "antiguedad_meses", "compras_ultimo_ano"]]
+y = df["ventas_anuales"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+- **Train:** el modelo aprende.
+- **Test:** simula el futuro.
+- **Línea base:** predice la media o el valor anterior.
+
+Sin línea base, no sabes si el modelo aporta valor.
+
+## Regresión lineal: intuición
+
+La regresión lineal busca la recta que minimiza el error cuadrático:
+
+$$
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \varepsilon
+$$
+
+- Cada coeficiente indica el cambio esperado en `y` cuando `x` aumenta una unidad, manteniendo lo demás constante.
+- Es interpretable, rápida y útil como punto de partida.
+- Supone linealidad, independencia, homocedasticidad y ausencia de multicolinealidad severa.
+
+## Métricas
+
+| Métrica | Qué mide | Interpretación |
+| :--- | :--- | :--- |
+| **MAE** | Error absoluto promedio | “En promedio me equivoco en X unidades” |
+| **RMSE** | Raíz del error cuadrático | Penaliza errores grandes |
+| **R²** | Proporción de varianza explicada | 0 a 1; puede ser negativo en test |
+| **MAPE** | Error porcentual absoluto | Cuidado con valores cercanos a cero |
+
+Siempre compara contra la línea base y con el costo real del error.
+
+## Ejemplo en Python
+
+```python
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import numpy as np
+
+modelo = LinearRegression()
+modelo.fit(X_train, y_train)
+pred = modelo.predict(X_test)
+
+mae = mean_absolute_error(y_test, pred)
+rmse = np.sqrt(mean_squared_error(y_test, pred))
+r2 = r2_score(y_test, pred)
+
+print(f"MAE: {mae:.2f}")
+print(f"RMSE: {rmse:.2f}")
+print(f"R²: {r2:.3f}")
+```
+
+## Interpretación de coeficientes
+
+```python
+coeficientes = pd.Series(
+    modelo.coef_, index=X_train.columns
+).sort_values(key=abs, ascending=False)
+
+print(coeficientes)
+print(f"Intercepto: {modelo.intercept_:.2f}")
+```
+
+Preguntas:
+
+- ¿El signo tiene sentido de negocio?
+- ¿La magnitud es plausible?
+- ¿Hay variables correlacionadas entre sí?
+- ¿El modelo está extrapolando fuera del rango observado?
+
+## Actividad del módulo
+
+### Predice ventas y churn
+
+- Regresión para ventas
+- Clasificación para churn
+- Línea base y model card
+
+[[Ver actividad completa](../../actividades/modulo-05/)]{.button}
+
+::: {.notes}
+Pide que calculen la línea base antes de entrenar cualquier modelo. Si un modelo no supera la línea base, no es un fracaso: es información. Aprovecha para hablar del costo del error y del uso previsto.
+:::
+
+## Ideas clave
+
+- Predecir requiere un problema, datos y un margen de error aceptable.
+- Train/test evita engañarte con el pasado.
+- La línea base es el estándar mínimo de comparación.
+- Un buen modelo no es el de mayor R², sino el que mejora la decisión.
+
+## Próxima sesión
+
+### Clasificación y evaluación de modelos
+
+- Regresión logística y árboles
+- Preprocesamiento y pipelines
+- Matriz de confusión
+- Umbrales y costo del error
+
+## Referencias
+
+- scikit-learn · User Guide
+- *An Introduction to Statistical Learning*
+- Model Cards for Model Reporting

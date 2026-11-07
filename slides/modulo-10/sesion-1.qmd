@@ -1,0 +1,153 @@
+---
+title: "Módulo 10 · Sesión 1"
+subtitle: "Optimización y programación lineal con PuLP"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Predictivo vs. prescriptivo
+2. Formulación: variables, objetivo y restricciones
+3. Programación lineal
+4. PuLP
+5. Leer e interpretar la solución
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar qué aporta el análisis prescriptivo.
+- Formular un problema de programación lineal.
+- Resolverlo con PuLP.
+- Interpretar la solución, los recursos activos y los límites.
+
+## Predictivo vs. prescriptivo
+
+| Tipo | Pregunta | Ejemplo |
+| :--- | :--- | :--- |
+| **Predictivo** | ¿Qué pasará? | Demanda estimada: 1.200 unidades |
+| **Prescriptivo** | ¿Qué deberíamos hacer? | Producir 800 de A y 400 de B |
+
+El prescriptivo incorpora restricciones y objetivos. No basta con predecir: hay que elegir.
+
+## Formulación
+
+Todo modelo de optimización tiene:
+
+1. **Variables de decisión:** qué controlamos.
+2. **Función objetivo:** qué maximizamos o minimizamos.
+3. **Restricciones:** qué límites no podemos violar.
+
+Ejemplo:
+
+- Variables: unidades de pan, galletas y tortas.
+- Objetivo: maximizar margen total.
+- Restricciones: horas de horno, mano de obra, harina y demanda.
+
+## Programación lineal
+
+Supuestos:
+
+- Linealidad en objetivo y restricciones.
+- Divisibilidad (se pueden producir fracciones).
+- Certeza de los parámetros.
+- No negatividad.
+
+Ventajas: solución óptima, rápida, interpretable.
+
+Límites: si hay economías de escala, costos fijos o incertidumbre, el modelo debe adaptarse.
+
+## PuLP {.smaller}
+
+```python
+import pulp
+
+modelo = pulp.LpProblem("mix_produccion", pulp.LpMaximize)
+
+pan = pulp.LpVariable("pan", lowBound=0)
+galletas = pulp.LpVariable("galletas", lowBound=0)
+tortas = pulp.LpVariable("tortas", lowBound=0)
+
+modelo += 1.20 * pan + 0.80 * galletas + 3.50 * tortas
+
+modelo += 0.35 * pan + 0.20 * galletas + 0.80 * tortas <= 420
+modelo += 0.20 * pan + 0.15 * galletas + 0.60 * tortas <= 300
+modelo += 0.50 * pan + 0.30 * galletas + 1.20 * tortas <= 800
+modelo += pan <= 900
+modelo += galletas <= 1200
+modelo += tortas <= 300
+
+modelo.solve(pulp.PULP_CBC_CMD(msg=False))
+```
+
+## Leer la solución
+
+```python
+print("Estado:", pulp.LpStatus[modelo.status])
+print("Margen total:", pulp.value(modelo.objective))
+
+for v in modelo.variables():
+    print(v.name, "=", v.varValue)
+
+for nombre, restriccion in modelo.constraints.items():
+    print(nombre, "holgura:", restriccion.slack)
+```
+
+- **Estado:** óptimo, infactible, no acotado.
+- **Holgura:** cuánto sobra del recurso.
+- **Restricción activa:** holgura cero; limita la solución.
+
+## Interpretar
+
+Preguntas:
+
+1. ¿Qué recursos se agotan?
+2. ¿Qué producto aporta más margen por unidad de recurso escaso?
+3. ¿Qué pasaría si consiguiéramos una hora más de horno?
+4. ¿La solución es intuitiva? Si no, ¿por qué?
+5. ¿Qué supuestos son frágiles?
+
+> La solución óptima del modelo no es automáticamente la mejor decisión del negocio.
+
+## Actividad del módulo
+
+### Optimiza el mix de producción
+
+- Formulación y PuLP
+- Sensibilidad
+- Memo de decisión
+
+[[Ver actividad completa](../../actividades/modulo-10/)]{.button}
+
+::: {.notes}
+Pide que escriban la formulación en papel antes de programar. Si no pueden explicar las restricciones en una frase, el modelo todavía no está claro. Revisa el estado de la solución y la holgura.
+:::
+
+## Ideas clave
+
+- El prescriptivo elige una acción bajo restricciones.
+- Formular es más importante que programar.
+- PuLP resuelve, pero la interpretación es humana.
+- La solución óptima depende de supuestos que deben explicitarse.
+
+## Próxima sesión
+
+### Sensibilidad y escenarios what-if
+
+- Precios sombra
+- Rangos de sensibilidad
+- Escenarios
+- Robustez y comunicación
+
+## Referencias
+
+- PuLP · Documentation
+- Google OR-Tools · Optimization
+- MIT OpenCourseWare · Linear Programming

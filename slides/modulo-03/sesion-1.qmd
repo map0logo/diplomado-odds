@@ -1,0 +1,151 @@
+---
+title: "Módulo 03 · Sesión 1"
+subtitle: "Estadística descriptiva para decisiones"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. La pregunta antes que la fórmula
+2. Tendencia central: media, mediana y moda
+3. Dispersión: por qué el promedio no basta
+4. Cuartiles, valores atípicos y distribuciones
+5. De número a insight
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Elegir medidas de resumen según el tipo de dato y la pregunta.
+- Interpretar dispersión, cuartiles y valores atípicos.
+- Leer distribuciones y detectar asimetrías.
+- Convertir un resumen estadístico en un hallazgo de negocio.
+
+## La pregunta antes que la fórmula
+
+Antes de calcular, define:
+
+- **¿Qué decisión quiero informar?** Precio, inventario, campaña, riesgo.
+- **¿Cuál es la unidad de análisis?** Cliente, transacción, tienda, mes.
+- **¿Qué comparación importa?** Entre segmentos, en el tiempo, contra una meta.
+- **¿Qué haría si el número fuera distinto?** Si no cambia nada, no es un buen indicador.
+
+> Un promedio sin contexto puede ser una respuesta precisa a una pregunta equivocada.
+
+## Tendencia central
+
+| Medida | Qué representa | Cuándo usarla |
+| :--- | :--- | :--- |
+| **Media** | Promedio aritmético | Datos simétricos, sin outliers extremos |
+| **Mediana** | Valor central al ordenar | Datos sesgados, ingresos, precios |
+| **Moda** | Valor más frecuente | Variables categóricas o picos |
+
+```python
+df["monto"].mean()
+df["monto"].median()
+df["plan"].mode()
+```
+
+## Dispersión: por qué el promedio no basta
+
+Dos tiendas pueden vender 100 en promedio, pero una vende 95–105 y la otra 20–180.
+
+- **Desviación estándar:** dispersión promedio respecto a la media.
+- **Rango:** máximo menos mínimo; sensible a outliers.
+- **Rango intercuartílico (IQR):** Q3 − Q1; robusto.
+- **Coeficiente de variación:** dispersión relativa a la media.
+
+> La dispersión cuenta el riesgo que el promedio esconde.
+
+## Cuartiles y valores atípicos
+
+```python
+df["monto"].describe()
+q1 = df["monto"].quantile(0.25)
+q3 = df["monto"].quantile(0.75)
+iqr = q3 - q1
+limite_inferior = q1 - 1.5 * iqr
+limite_superior = q3 + 1.5 * iqr
+
+atipicos = df[(df["monto"] < limite_inferior) | (df["monto"] > limite_superior)]
+```
+
+Un valor atípico no es automáticamente un error. Puede ser un cliente mayorista, una devolución o un fraude.
+
+## Distribuciones
+
+- **Simétrica:** media ≈ mediana.
+- **Sesgada a la derecha:** cola larga de valores altos; media > mediana.
+- **Sesgada a la izquierda:** cola larga de valores bajos; media < mediana.
+- **Multimodal:** varios picos; puede indicar segmentos ocultos.
+
+```python
+df["monto"].hist(bins=30)
+df.boxplot(column="monto", by="canal")
+```
+
+## De número a insight
+
+Una plantilla útil:
+
+> “El **50 %** de los clientes del plan Básico tiene una cuota inferior a **X**, mientras que en el plan Empresarial la mediana es **Y**. La diferencia sugiere **Z**, que podríamos probar con **W**.”
+
+Un insight debe incluir:
+
+1. Magnitud.
+2. Comparación.
+3. Interpretación.
+4. Acción o siguiente pregunta.
+
+## Ejercicio guiado
+
+Con el dataset de clientes:
+
+1. Calcula media, mediana y desviación de `cuota_mensual` y `uso_mensual_pct`.
+2. Compara la media y la mediana. ¿Hay sesgo?
+3. Calcula cuartiles y detecta atípicos con la regla IQR.
+4. Grafica un histograma y un boxplot por plan.
+5. Escribe dos hallazgos con la plantilla anterior.
+
+## Actividad del módulo
+
+### Del dato a la hipótesis
+
+- Estadística descriptiva
+- Análisis univariado y bivariado
+- Cinco hipótesis priorizadas
+
+[[Ver actividad completa](../../actividades/modulo-03/)]{.button}
+
+::: {.notes}
+Pide que compartan un hallazgo y lo reformulen como decisión. Si dicen “la media es 45”, pregunta “¿y qué hacemos con eso?”. El objetivo es instalar la costumbre de terminar en una acción o pregunta.
+:::
+
+## Ideas clave
+
+- La medida de resumen depende de la pregunta y de la distribución.
+- La dispersión es información, no ruido.
+- Un atípico puede ser un error o una oportunidad.
+- Un insight conecta magnitud, comparación, interpretación y acción.
+
+## Próxima sesión
+
+### Relaciones, segmentos e hipótesis
+
+- Análisis bivariado
+- Correlación y tablas cruzadas
+- Segmentos de negocio
+- Cómo formular hipótesis accionables
+
+## Referencias
+
+- Wheelan, C. *Naked Statistics*.
+- Pandas · Descriptive statistics
+- Seaborn · Distributions

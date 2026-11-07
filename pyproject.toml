@@ -1,0 +1,13 @@
+[project]
+name = "diplomado-odds"
+version = "1.0.0"
+description = "Sitio web y presentaciones del Diplomado en Organizaciones Dirigidas por Datos con Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["zensical==0.1.0"]
+
+[tool.uv]
+package = false

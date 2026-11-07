@@ -1,0 +1,171 @@
+---
+title: "Módulo 02 · Sesión 1"
+subtitle: "Series, DataFrames y carga de datos"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Por qué Pandas?
+2. Series y DataFrames
+3. Carga de datos desde archivos
+4. Inspección inicial
+5. Selección y filtros
+6. Ejercicio guiado con ventas
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar qué aporta Pandas frente a listas y hojas de cálculo.
+- Crear y manipular Series y DataFrames.
+- Cargar datos desde CSV y Excel.
+- Inspeccionar un dataset con `head`, `shape`, `info` y `describe`.
+- Seleccionar columnas, filas y aplicar filtros.
+
+## ¿Por qué Pandas?
+
+- Está diseñado para datos tabulares.
+- Permite limpiar, transformar, agrupar y unir datos con pocas líneas.
+- Se integra con NumPy, Matplotlib, scikit-learn y Streamlit.
+- Es el estándar de facto en análisis de datos con Python.
+
+> Una hoja de cálculo es visual; Pandas es reproducible. Esa diferencia importa cuando el análisis crece.
+
+## Series y DataFrames
+
+```python
+import pandas as pd
+
+serie = pd.Series([10, 20, 30], name="ventas")
+print(serie)
+
+datos = pd.DataFrame({
+    "producto": ["Café", "Té", "Chocolate"],
+    "precio": [5.0, 3.5, 4.5],
+    "unidades": [120, 80, 60],
+})
+print(datos)
+```
+
+- Una **Series** es una columna con índice.
+- Un **DataFrame** es una tabla de Series alineadas.
+- Cada columna tiene un tipo de dato.
+
+## Cargar datos
+
+```python
+import pandas as pd
+
+# CSV
+ventas = pd.read_csv("ventas.csv")
+
+# Excel
+clientes = pd.read_excel("clientes.xlsx", sheet_name="2025")
+
+# Separadores y codificación
+productos = pd.read_csv("productos.txt", sep=";", encoding="latin-1")
+```
+
+Revisa siempre:
+
+- ¿Cuántas filas y columnas llegaron?
+- ¿Los tipos son los esperados?
+- ¿Hay columnas vacías o valores raros?
+
+## Inspeccionar
+
+```python
+ventas.head()          # primeras filas
+ventas.tail()          # últimas filas
+ventas.shape           # (filas, columnas)
+ventas.columns         # nombres de columnas
+ventas.dtypes          # tipos de datos
+ventas.info()          # resumen y nulos
+ventas.describe()      # estadísticas numéricas
+```
+
+> La inspección no es un trámite: es la primera conversación con los datos.
+
+## Seleccionar y filtrar
+
+```python
+# Selección de columnas
+ventas["producto"]
+ventas[["producto", "monto"]]
+
+# Filtro booleano
+ventas[ventas["monto"] > 100]
+
+# Varias condiciones
+ventas[(ventas["region"] == "Centro") & (ventas["monto"] > 100)]
+
+# Ordenar
+ventas.sort_values("monto", ascending=False)
+```
+
+- `loc` selecciona por etiqueta.
+- `iloc` selecciona por posición.
+- Los filtros devuelven nuevas tablas.
+
+## Ejercicio guiado
+
+Con el archivo `ventas.csv`:
+
+1. Carga los datos y muestra las primeras cinco filas.
+2. Revisa dimensiones, tipos y nulos.
+3. Filtra las ventas del canal `Web`.
+4. Ordena por `monto` descendente.
+5. Calcula el monto total y el ticket promedio.
+6. Responde: ¿qué canal y qué producto concentran más ingresos?
+
+```python
+ventas = pd.read_csv("ventas.csv")
+ventas.head()
+ventas.info()
+web = ventas[ventas["canal"] == "Web"]
+web.sort_values("monto", ascending=False).head()
+```
+
+## Actividad del módulo
+
+### Depura el dataset de ventas
+
+- Diagnóstico de calidad
+- Limpieza y transformación
+- Bitácora de decisiones
+
+[[Ver actividad completa](../../actividades/modulo-02/)]{.button}
+
+::: {.notes}
+Pide que carguen el CSV de la actividad y reporten tres problemas de calidad antes de la próxima sesión. No resuelvas la limpieza todavía: el objetivo es que lleguen con preguntas.
+:::
+
+## Ideas clave
+
+- Pandas trabaja con Series y DataFrames.
+- Cargar es solo el inicio: hay que inspeccionar.
+- Los filtros y selecciones son la base del análisis.
+- Un dataset mal entendido produce conclusiones mal fundamentadas.
+
+## Próxima sesión
+
+### Limpieza y transformación con Pandas
+
+- Valores faltantes y duplicados
+- Tipos y formatos inconsistentes
+- Variables derivadas
+- Agrupaciones y tablas resumen
+
+## Referencias
+
+- Pandas · User Guide
+- Pandas · 10 minutes to pandas
+- Python Data Science Handbook

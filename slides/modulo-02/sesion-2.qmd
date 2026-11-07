@@ -1,0 +1,181 @@
+---
+title: "Módulo 02 · Sesión 2"
+subtitle: "Limpieza y transformación con Pandas"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Calidad de datos: qué significa y por qué importa
+2. Valores faltantes
+3. Duplicados y tipos
+4. Transformaciones y variables derivadas
+5. Agrupaciones y tablas resumen
+6. Bitácora de limpieza
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Diagnosticar problemas de calidad en un dataset.
+- Decidir cómo tratar valores faltantes y duplicados.
+- Corregir tipos y formatos inconsistentes.
+- Crear variables derivadas útiles para el análisis.
+- Documentar cada decisión de limpieza.
+
+## Calidad de datos
+
+| Dimensión | Pregunta |
+| :--- | :--- |
+| **Completitud** | ¿Faltan valores? |
+| **Unicidad** | ¿Hay duplicados? |
+| **Consistencia** | ¿Los formatos y unidades coinciden? |
+| **Validez** | ¿Los valores están en el rango esperado? |
+| **Exactitud** | ¿El dato refleja la realidad? |
+| **Oportunidad** | ¿Está disponible cuando se necesita? |
+
+> Limpiar no es “arreglar hasta que se vea bonito”. Es tomar decisiones defendibles.
+
+## Valores faltantes
+
+```python
+# Detectar
+ventas.isna().sum()
+ventas.isna().mean().sort_values(ascending=False)
+
+# Opciones
+ventas.dropna(subset=["cliente"])          # eliminar filas
+ventas["cliente"] = ventas["cliente"].fillna("Sin identificar")
+ventas["monto"] = ventas["monto"].fillna(ventas["monto"].median())
+```
+
+Preguntas antes de decidir:
+
+- ¿Por qué falta?
+- ¿La ausencia es informativa?
+- ¿Qué pierdo si elimino?
+- ¿Qué invento si imputo?
+
+## Duplicados y tipos
+
+```python
+# Duplicados exactos
+ventas.duplicated().sum()
+ventas = ventas.drop_duplicates()
+
+# Duplicados por clave
+ventas.duplicated(subset=["id_venta"]).sum()
+
+# Tipos
+ventas["fecha"] = pd.to_datetime(ventas["fecha"], errors="coerce")
+ventas["monto"] = pd.to_numeric(ventas["monto"], errors="coerce")
+```
+
+`errors="coerce"` convierte los valores inválidos en `NaT` o `NaN` para revisarlos, no para ignorarlos.
+
+## Transformar variables
+
+```python
+ventas = ventas.rename(columns={"monto_total": "monto"})
+
+ventas = ventas.assign(
+    monto_calculado=lambda df: df["cantidad"] * df["precio_unitario"],
+    anio=lambda df: df["fecha"].dt.year,
+    mes=lambda df: df["fecha"].dt.month,
+    dia_semana=lambda df: df["fecha"].dt.day_name(),
+)
+
+ventas["ticket"] = pd.cut(
+    ventas["monto"],
+    bins=[0, 50, 200, float("inf")],
+    labels=["Bajo", "Medio", "Alto"],
+)
+```
+
+## Agrupar y resumir
+
+```python
+resumen = (
+    ventas.groupby(["region", "canal"], as_index=False)
+    .agg(
+        ventas_totales=("monto", "sum"),
+        ticket_promedio=("monto", "mean"),
+        num_ventas=("id_venta", "count"),
+    )
+    .sort_values("ventas_totales", ascending=False)
+)
+print(resumen)
+```
+
+- `groupby` responde preguntas por categoría.
+- `agg` permite varias métricas a la vez.
+- `pivot_table` organiza la comparación en filas y columnas.
+
+## Documenta tus decisiones
+
+Una bitácora de limpieza debe incluir:
+
+| Campo | Ejemplo |
+| :--- | :--- |
+| **Problema** | 12 montos negativos |
+| **Decisión** | Marcar como inválidos y excluir del total |
+| **Justificación** | Una venta negativa no es una devolución identificada |
+| **Impacto** | Se excluyen 1.2 % de los registros |
+| **Responsable** | Analista de datos |
+
+Sin bitácora, la limpieza es irrepetible y difícil de auditar.
+
+## Ejercicio guiado
+
+Con el dataset de la actividad:
+
+1. Cuenta nulos y duplicados.
+2. Revisa los tipos de `fecha`, `monto` y `cantidad`.
+3. Normaliza los nombres de producto.
+4. Decide qué hacer con el cliente nulo y el monto negativo.
+5. Crea `año`, `mes` y `monto_valido`.
+6. Genera una tabla de ventas por sucursal.
+7. Escribe dos hallazgos de calidad.
+
+## Actividad del módulo
+
+### Depura el dataset de ventas
+
+- Dataset limpio en CSV
+- Bitácora de decisiones
+- Tres hallazgos de calidad
+
+[[Ver actividad completa](../../actividades/modulo-02/)]{.button}
+
+::: {.notes}
+Revisa la bitácora de un participante y pregunta: “Si otra persona recibe tu dataset, ¿podría reproducir tu limpieza?”. Enfatiza que la documentación es parte del entregable, no un anexo opcional.
+:::
+
+## Ideas clave
+
+- La calidad de datos tiene varias dimensiones y no se reduce a “nulos”.
+- Cada decisión de limpieza debe justificarse.
+- Las variables derivadas deben tener un propósito analítico.
+- `groupby` convierte filas en información de negocio.
+
+## Próxima sesión
+
+### Módulo 3 · Análisis exploratorio
+
+- Estadística descriptiva para decisiones
+- Distribuciones y valores atípicos
+- Relaciones y segmentos
+- Generación de hipótesis
+
+## Referencias
+
+- Pandas · Working with missing data
+- Pandas · Group by
+- Python Data Science Handbook

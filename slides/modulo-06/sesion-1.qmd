@@ -1,0 +1,144 @@
+---
+title: "Módulo 06 · Sesión 1"
+subtitle: "Modelos interpretables y explicabilidad"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Por qué necesitamos explicar?
+2. Interpretabilidad global y local
+3. Modelos interpretables
+4. Importancia de variables y dependencia parcial
+5. SHAP y LIME: intuición y límites
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar por qué la explicabilidad es una necesidad de negocio y gobernanza.
+- Distinguir explicaciones globales y locales.
+- Interpretar coeficientes, árboles e importancia de variables.
+- Usar SHAP/LIME a nivel conceptual.
+- Reconocer los límites de una explicación.
+
+## ¿Por qué necesitamos explicar?
+
+- **Confianza:** las personas aceptan mejor una decisión que comprenden.
+- **Depuración:** una explicación revela variables raras o fugas.
+- **Cumplimiento:** reguladores y clientes exigen razones.
+- **Equidad:** permite detectar tratos diferenciados.
+- **Aprendizaje:** convierte el modelo en conocimiento organizacional.
+
+> Un modelo opaco puede ser preciso y, aun así, ingobernable.
+
+## Interpretabilidad global y local
+
+| Tipo | Pregunta | Ejemplo |
+| :--- | :--- | :--- |
+| **Global** | ¿Cómo decide el modelo en general? | Variables más importantes |
+| **Local** | ¿Por qué decidió esto en este caso? | Factores de una solicitud rechazada |
+
+Ambas son necesarias:
+
+- Global para diseñar políticas y auditar.
+- Local para atender reclamos y explicar decisiones individuales.
+
+## Modelos interpretables
+
+- **Regresión lineal/logística:** coeficientes claros, supuestos fuertes.
+- **Árboles de decisión:** reglas visuales, riesgo de sobreajuste.
+- **Modelos basados en reglas:** fáciles de auditar, rígidos.
+- **Modelos aditivos generalizados (GAM):** flexibilidad moderada e interpretabilidad.
+
+> Empieza simple. La complejidad debe justificarse por una mejora real y medible.
+
+## Importancia y dependencia parcial
+
+- **Importancia por permutación:** mide cuánto empeora el modelo si se mezcla una variable.
+- **Dependencia parcial (PDP):** muestra el efecto promedio de una variable sobre la predicción.
+- **ICE:** muestra el efecto para observaciones individuales.
+
+Cuidados:
+
+- La importancia no indica dirección ni causalidad.
+- Variables correlacionadas pueden repartirse la importancia.
+- PDP promedia y puede ocultar heterogeneidad.
+
+## SHAP y LIME: intuición
+
+**SHAP** asigna a cada variable una contribución a la predicción, basada en teoría de juegos.
+
+- Global: importancia media absoluta.
+- Local: contribución de cada variable para un caso.
+
+**LIME** aproxima localmente el modelo con un modelo simple.
+
+- Explica una predicción concreta.
+- La explicación es local y aproximada.
+
+Ambos responden “¿qué influyó?”, no “¿qué pasaría si cambiara?” ni “¿es causal?”.
+
+## Ejemplo: explicar un modelo
+
+```python
+import shap
+
+explainer = shap.Explainer(modelo, X_train)
+shap_values = explainer(X_test)
+
+# Global
+shap.plots.bar(shap_values, max_display=8)
+
+# Local: primera observación
+shap.plots.waterfall(shap_values[0])
+```
+
+Lee el gráfico:
+
+- Valores positivos empujan la predicción hacia arriba.
+- Valores negativos la empujan hacia abajo.
+- La suma explica la diferencia respecto a la predicción base.
+
+## Actividad del módulo
+
+### Audita un modelo de crédito
+
+- Explicabilidad global y local
+- Análisis de equidad
+- Política de decisión
+
+[[Ver actividad completa](../../actividades/modulo-06/)]{.button}
+
+::: {.notes}
+Pide que expliquen una predicción sin usar la palabra “SHAP”. La prueba de comprensión es que un gerente entienda qué variables empujaron la decisión y qué se podría revisar.
+:::
+
+## Ideas clave
+
+- Explicar es una necesidad de confianza, depuración y cumplimiento.
+- Global y local responden preguntas distintas.
+- Los modelos simples suelen ser más fáciles de gobernar.
+- Una explicación no es una prueba de causalidad ni de equidad.
+
+## Próxima sesión
+
+### Sesgos, riesgos y decisiones
+
+- Sesgos por grupo
+- Fuga de datos y sobreajuste
+- Incertidumbre
+- Gobernanza y política de decisión
+
+## Referencias
+
+- Molnar, C. *Interpretable Machine Learning*
+- SHAP · Documentation
+- *Fairness and Machine Learning*

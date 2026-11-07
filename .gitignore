@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Generated slide decks (built by Quarto from slides/)
+/docs/presentaciones/modulo-*/
+
+# Quarto artifacts
+/slides/.quarto/
+/slides/modulo-*/mathjax-config.js
+
+# Zensical build output
+/site/
+
+# Python virtual environment
+/.venv/

@@ -1,0 +1,162 @@
+---
+title: "Módulo 01 · Sesión 1"
+subtitle: "Primeros pasos con Python y Google Colab"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Por qué Python para el análisis de datos?
+2. Google Colab en cinco minutos
+3. Variables, tipos y operadores
+4. Errores y depuración
+5. Ejercicio guiado: ficha de cliente
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Ejecutar celdas y organizar un notebook en Google Colab.
+- Crear variables y reconocer sus tipos de datos.
+- Usar operadores aritméticos, de comparación y f-strings.
+- Leer e interpretar mensajes de error básicos.
+
+## ¿Por qué Python?
+
+- Es legible: se parece más al pseudocódigo que a la jerga de máquina.
+- Tiene un ecosistema enorme para datos: Pandas, NumPy, scikit-learn, Streamlit.
+- Es versátil: sirve para automatizar, analizar, modelar y publicar.
+- Tiene una comunidad enorme y documentación en español.
+
+> No necesitas aprender todo el lenguaje. Necesitas aprender a resolver problemas con él.
+
+## Google Colab en cinco minutos
+
+1. Entra a [colab.research.google.com](https://colab.research.google.com/).
+2. Crea un **Nuevo notebook**.
+3. Haz doble clic en una celda y escribe código.
+4. Ejecuta con **Shift + Enter** o el botón ▶.
+5. Guarda en Drive o descarga el `.ipynb`.
+
+Consejos:
+
+- Una celda, una idea.
+- Ejecuta en orden para evitar estados confusos.
+- Reinicia el entorno si algo se comporta de forma extraña.
+
+## Variables y tipos
+
+```python
+nombre = "Ana"
+edad = 32
+salario = 1850.50
+activo = True
+
+print(nombre, type(nombre))
+print(edad, type(edad))
+print(salario, type(salario))
+print(activo, type(activo))
+```
+
+Salida esperada:
+
+```text
+Ana <class 'str'>
+32 <class 'int'>
+1850.5 <class 'float'>
+True <class 'bool'>
+```
+
+## Operadores y f-strings
+
+```python
+salario = 1850.50
+bono = 0.10
+total = salario * (1 + bono)
+
+print(f"Salario base: {salario:.2f}")
+print(f"Salario con bono: {total:.2f}")
+print("¿Supera 2000?", total > 2000)
+```
+
+- `+  -  *  /  //  %  **` para cálculo.
+- `>  <  >=  <=  ==  !=` para comparar.
+- `f"..."` para construir texto con variables.
+
+## Errores: tus aliados
+
+| Error | Qué significa | Ejemplo |
+| :--- | :--- | :--- |
+| `SyntaxError` | Hay un error de escritura o estructura | Falta un paréntesis |
+| `NameError` | Usas una variable que no existe | `print(edda)` |
+| `TypeError` | Mezclas tipos incompatibles | `"32" + 5` |
+| `ValueError` | El valor no es válido para la operación | `int("abc")` |
+
+Lee la **última línea** del error: suele indicar el problema. Luego revisa la línea señalada.
+
+## Ejercicio guiado: ficha de cliente
+
+Crea un programa que:
+
+1. Defina `nombre`, `plan`, `cuota`, `meses_activo` y `activo`.
+2. Calcule el pago anual (`cuota * 12`).
+3. Imprima una ficha con f-strings.
+4. Indique si el cliente es “valioso” cuando el pago anual supera 200.
+
+```python
+nombre = "Sofía"
+plan = "Profesional"
+cuota = 19.99
+meses_activo = 14
+activo = True
+
+pago_anual = cuota * 12
+print(f"Cliente: {nombre} | Plan: {plan}")
+print(f"Pago anual: {pago_anual:.2f}")
+print(f"¿Valioso? {pago_anual > 200}")
+```
+
+## Actividad del módulo
+
+### Automatiza un reporte operativo
+
+Calcula comisiones y alertas de cobranza con funciones y validación de datos.
+
+- Notebook reproducible
+- Reporte `reporte.txt`
+- Pruebas de casos límite
+
+[[Ver actividad completa](../../actividades/modulo-01/)]{.button}
+
+::: {.notes}
+Pide que abran la actividad y lean solo la situación de negocio. Pregunta qué datos necesitarían antes de escribir código. El objetivo es que lleguen a la sesión 2 con la estructura de datos creada.
+:::
+
+## Ideas clave
+
+- Un notebook es un laboratorio: ejecuta, observa y corrige.
+- Las variables tienen tipo y el tipo importa.
+- Los errores no son fracasos: son información para depurar.
+- La mejor forma de aprender es escribir código todos los días.
+
+## Próxima sesión
+
+### Lógica, funciones y automatización
+
+- Condicionales y bucles
+- Listas y diccionarios
+- Funciones reutilizables
+- Un script que automatiza un reporte real
+
+## Referencias
+
+- Documentación de Python en español
+- Google Colab
+- *Automate the Boring Stuff with Python*

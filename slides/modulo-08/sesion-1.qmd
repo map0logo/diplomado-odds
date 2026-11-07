@@ -1,0 +1,133 @@
+---
+title: "Módulo 08 · Sesión 1"
+subtitle: "Diseño de dashboards ejecutivos"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Un dashboard es una herramienta, no un adorno
+2. Audiencia y preguntas
+3. KPIs que importan
+4. Jerarquía visual y filtros
+5. Anti-patrones
+6. Prototipo en papel
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Diseñar un dashboard a partir de decisiones y preguntas.
+- Seleccionar KPIs relevantes y evitar vanity metrics.
+- Aplicar jerarquía visual, filtros y navegación.
+- Reconocer anti-patrones frecuentes.
+
+## Un dashboard es una herramienta
+
+Un dashboard ejecutivo debe permitir:
+
+- Ver el estado en segundos.
+- Detectar desviaciones.
+- Entender el contexto.
+- Decidir una acción.
+
+Si solo muestra datos, es un reporte. Si no cambia una conversación, es decoración.
+
+> La pregunta no es “¿qué gráficos pongo?”, sino “¿qué decisión debe facilitar?”.
+
+## Audiencia y preguntas
+
+| Audiencia | Necesita | No necesita |
+| :--- | :--- | :--- |
+| **Comité ejecutivo** | KPIs, tendencia, alertas | Detalle transaccional |
+| **Gerente de área** | Comparación, filtros, causas | Toda la base de datos |
+| **Analista** | Exploración, exportación | Resumen simplificado |
+
+Escribe las **cinco preguntas** que el dashboard debe responder en menos de dos minutos.
+
+## KPIs que importan
+
+Un buen KPI es:
+
+- **Relevante:** conectado a una decisión.
+- **Medible:** definición clara y datos confiables.
+- **Comparable:** contra meta, período o segmento.
+- **Accionable:** alguien puede hacer algo.
+- **Oportuno:** disponible cuando se decide.
+
+Evita vanity metrics: seguidores, clics sin conversión, totales sin contexto.
+
+## Jerarquía visual y filtros
+
+- **Arriba:** KPIs principales y alertas.
+- **Centro:** tendencia y comparaciones.
+- **Abajo:** detalle y segmentos.
+- **Filtros:** en una barra lateral o superior, visibles y con estado claro.
+- **Menos de 5–7 elementos** por pantalla.
+- **Consistencia:** mismos colores y escalas.
+
+## Anti-patrones
+
+| Anti-patrón | Por qué falla |
+| :--- | :--- |
+| Pared de gráficos | No hay jerarquía ni mensaje |
+| Muchos filtros | El usuario no sabe por dónde empezar |
+| Escalas inconsistentes | Las comparaciones engañan |
+| Sin contexto | Un número sin meta no dice nada |
+| Datos sin actualizar | Destruye la confianza |
+| Exceso de decimales | Ruido visual |
+
+## Prototipo en papel
+
+Antes de programar:
+
+1. Dibuja el layout en una hoja.
+2. Escribe el título y los KPIs.
+3. Define qué se ve sin filtros.
+4. Simula la reunión: ¿qué pregunta se responde?
+5. Pide a alguien que lo use y observa.
+
+> Un prototipo en papel cuesta minutos; un dashboard mal diseñado cuesta reuniones.
+
+## Actividad del módulo
+
+### Dashboard ejecutivo de ventas
+
+- Cinco KPIs
+- Filtros por región, canal y período
+- App publicada en Streamlit
+
+[[Ver actividad completa](../../actividades/modulo-08/)]{.button}
+
+::: {.notes}
+Pide que dibujen el dashboard en papel antes de abrir Streamlit. Revisa los prototipos y pregunta: “¿Qué harías distinto el lunes si vieras esto?”. Si no hay respuesta, falta una decisión.
+:::
+
+## Ideas clave
+
+- El dashboard se diseña desde la decisión, no desde los datos.
+- Menos KPIs bien elegidos valen más que muchos indicadores.
+- La jerarquía visual reduce el esfuerzo cognitivo.
+- El prototipo en papel es la forma más barata de iterar.
+
+## Próxima sesión
+
+### Construcción y publicación con Streamlit
+
+- Componentes básicos
+- Layout y filtros
+- Caché y rendimiento
+- Publicación y pruebas
+
+## Referencias
+
+- Streamlit · Documentation
+- Nielsen Norman Group · Dashboards
+- Streamlit · App Gallery

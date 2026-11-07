@@ -1,2 +1,174 @@
-# diplomado-odds
-Información y contenidos del Diplomado de Organizaciones Dirigidas por Datos con Python.
+# Diplomado en Organizaciones Dirigidas por Datos con Python
+
+Sitio web público, presentaciones y actividades del **Diplomado en Organizaciones Dirigidas por Datos con Python** de la Universidad de Los Andes. El programa forma profesionales capaces de convertir datos en decisiones mediante análisis descriptivo, predictivo y prescriptivo con Python.
+
+**Sitio publicado:** <https://map0logo.github.io/diplomado-odds/>
+
+## Contenido del repositorio
+
+- **Sitio web** construido con [Zensical](https://zensical.org/) `0.1.0`.
+- **26 presentaciones** creadas con [Quarto](https://quarto.org/) `1.11.9` y el tema [`reveal-clean`](https://github.com/grantmcdermott/quarto-revealjs-clean) `1.5.0` para Reveal.js.
+- **13 actividades de módulo** con contexto de negocio, datos, tareas, entregables y rúbricas.
+- **Programa completo:** objetivo, competencias, niveles, cronograma, evaluación y equipo docente.
+- **Publicación automática** en GitHub Pages mediante GitHub Actions.
+
+### Estructura curricular
+
+| Nivel | Módulos | Semanas | Horas |
+| :--- | :---: | :---: | :---: |
+| I · Fundamentos | 0 – 4 | 0 – 4 | 48 |
+| II · Predictivo | 5 – 8 | 5 – 8 | 48 |
+| III · Prescriptivo | 9 – 12 | 9 – 12 | 48 |
+| **Total** | **13** | **12 + inducción** | **144** |
+
+El **Módulo 0** se dicta en la **Semana 0 de inducción**. Las semanas 1 a 12 corresponden a los módulos 1 al 12. Cada módulo tiene dos presentaciones y una actividad.
+
+## Requisitos
+
+- Python 3.11 o superior.
+- [uv](https://docs.astral.sh/uv/) para gestionar el entorno y Zensical.
+- [Quarto CLI](https://quarto.org/docs/get-started/) `1.11.9` para renderizar las presentaciones.
+- Conexión a internet para cargar fuentes y, opcionalmente, MathJax.
+
+La extensión `reveal-clean` ya está incluida en `slides/_extensions/`, por lo que no necesitas instalarla de nuevo.
+
+## Inicio rápido
+
+```bash
+# 1. Instalar dependencias de Python
+uv sync
+
+# 2. Renderizar las 26 presentaciones
+make slides
+
+# 3. Construir el sitio
+make site
+
+# 4. Previsualizar en http://localhost:8000
+make serve
+```
+
+Para trabajar solo en el sitio sin re-renderizar las presentaciones:
+
+```bash
+make site-only
+make serve
+```
+
+Para limpiar los artefactos generados:
+
+```bash
+make clean
+```
+
+## Estructura del proyecto
+
+```text
+.
+├── docs/                          # Fuente del sitio Zensical
+│   ├── index.md                   # Portada
+│   ├── programa/                  # Programa, niveles, cronograma, evaluación, equipo
+│   ├── modulos/                   # 13 páginas de módulo
+│   ├── presentaciones/index.md    # Catálogo de las 26 presentaciones
+│   ├── actividades/               # Índice + 13 actividades
+│   ├── recursos/                  # Entorno, librerías, datasets y enlaces
+│   ├── assets/                    # Logo y favicon
+│   └── stylesheets/extra.css      # Identidad visual
+├── slides/                        # Fuente Quarto de las presentaciones
+│   ├── _quarto.yml                # Configuración del proyecto Quarto
+│   ├── _extensions/               # Tema reveal-clean (incluido)
+│   ├── assets/logo.svg            # Logo para las diapositivas
+│   └── modulo-XX/
+│       ├── sesion-1.qmd
+│       └── sesion-2.qmd
+├── zensical.toml                  # Configuración del sitio
+├── pyproject.toml                 # Dependencias de Python
+├── Makefile                       # Comandos de desarrollo
+└── .github/workflows/docs.yml     # Build y despliegue en GitHub Pages
+```
+
+Las presentaciones HTML se generan en `docs/presentaciones/modulo-XX/` y están ignoradas por Git. El sitio publicado las incluye porque GitHub Actions las renderiza antes de construir.
+
+## Editar el sitio
+
+- **Textos del programa:** `docs/programa/`.
+- **Páginas de módulo:** `docs/modulos/modulo-XX.md`.
+- **Actividades:** `docs/actividades/modulo-XX.md`.
+- **Portada:** `docs/index.md`.
+- **Navegación:** `nav` en `zensical.toml`.
+- **Colores, tipografía y estilos:** `docs/stylesheets/extra.css` y `[project.theme]` en `zensical.toml`.
+
+## Editar las presentaciones
+
+Cada presentación es un archivo Quarto independiente:
+
+```bash
+slides/modulo-01/sesion-1.qmd
+slides/modulo-01/sesion-2.qmd
+```
+
+Para renderizar una sola presentación:
+
+```bash
+cd slides
+quarto render modulo-01/sesion-1.qmd
+```
+
+El resultado se escribe en `docs/presentaciones/modulo-01/sesion-1.html`.
+
+### Agregar un módulo
+
+1. Crea `docs/modulos/modulo-XX.md` y `docs/actividades/modulo-XX.md`.
+2. Crea `slides/modulo-XX/sesion-1.qmd` y `sesion-2.qmd` a partir de otro módulo.
+3. Agrega las páginas al `nav` de `zensical.toml`.
+4. Agrega los enlaces en `docs/modulos/index.md`, `docs/actividades/index.md` y `docs/presentaciones/index.md`.
+5. Renderiza y valida:
+
+```bash
+make slides
+make check
+```
+
+### Solución de problemas
+
+- **`quarto: command not found`:** instala Quarto CLI `1.11.9` y verifica con `quarto --version`.
+- **La presentación no aparece en el sitio:** ejecuta `make slides` antes de `make site`; los HTML generados están ignorados por Git.
+- **`Invalid Date` en la portada de una presentación:** no agregues `date` con texto libre al frontmatter. El tema espera una fecha válida; el título ya incluye módulo y sesión.
+- **`mathjax-config.js` aparece en las carpetas de módulos:** es un recurso generado por Quarto y está ignorado por Git. Puedes eliminarlo con `make clean`.
+- **El sitio pesa ~100 MB:** cada presentación es autocontenida (`embed-resources: true`) para que pueda compartirse como un solo archivo HTML. Si necesitas aligerar el sitio, cambia a `embed-resources: false` o usa un CDN para Reveal.js.
+
+## Publicación en GitHub Pages
+
+El flujo de trabajo `.github/workflows/docs.yml` se ejecuta en cada push a `main`:
+
+1. Instala Zensical `0.1.0`.
+2. Instala Quarto `1.11.9`.
+3. Renderiza las presentaciones.
+4. Construye el sitio.
+5. Publica `site/` en GitHub Pages.
+
+Para habilitarlo:
+
+1. Ve a **Settings → Pages** en el repositorio.
+2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
+3. Haz push a `main` o ejecuta el workflow manualmente desde **Actions**.
+
+La URL esperada es <https://map0logo.github.io/diplomado-odds/>.
+
+## Tecnologías y créditos
+
+- **Zensical** `0.1.0` — generador de sitios estáticos.
+- **Quarto** `1.11.9` — renderizado de presentaciones y documentos.
+- **reveal-clean** `1.5.0` de Grant McDermott — tema minimalista para Reveal.js. Licencia MIT.
+- **Reveal.js** — motor de presentaciones HTML.
+- **Google Fonts** — tipografías Inter, JetBrains Mono y Roboto.
+
+## Contacto
+
+- Prof. Francisco Palm — [fpalm@ula.ve](mailto:fpalm@ula.ve)
+- Prof. Anavelyz Pérez — [anavelyz@gmail.com](mailto:anavelyz@gmail.com)
+- Prof. Vanessa Ramírez — [vanesa.alex1997@gmail.com](mailto:vanesa.alex1997@gmail.com)
+
+---
+
+© 2026 Universidad de Los Andes. Contenido educativo del Diplomado en Organizaciones Dirigidas por Datos con Python.

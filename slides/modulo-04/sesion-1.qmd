@@ -1,0 +1,147 @@
+---
+title: "Módulo 04 · Sesión 1"
+subtitle: "Principios de visualización efectiva"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Un gráfico es un argumento
+2. Cómo lee el ojo humano
+3. Elegir el gráfico correcto
+4. Color, ejes y escalas
+5. Visualizaciones engañosas
+6. Anatomía de un buen gráfico
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar por qué la visualización es un acto de comunicación.
+- Elegir el tipo de gráfico según la pregunta y los datos.
+- Aplicar principios de color, jerarquía y anotación.
+- Detectar visualizaciones engañosas o confusas.
+
+## Un gráfico es un argumento
+
+Un gráfico no muestra “todos los datos”: **selecciona, ordena y enfatiza**.
+
+- ¿Qué pregunta responde?
+- ¿Qué comparación permite?
+- ¿Qué estás dejando fuera?
+- ¿Qué conclusión sugiere?
+
+> Si el gráfico no cambia una idea, una pregunta o una decisión, probablemente sobra.
+
+## Cómo lee el ojo humano
+
+El ojo detecta primero:
+
+- Posición.
+- Longitud.
+- Ángulo.
+- Color.
+- Tamaño.
+
+Por eso las barras y las líneas suelen ser más precisas que los gráficos de área o 3D. La jerarquía visual debe guiar la mirada hacia el mensaje, no hacia la decoración.
+
+## Elegir el gráfico correcto
+
+| Pregunta | Gráfico recomendado |
+| :--- | :--- |
+| ¿Cómo se distribuye una variable? | Histograma, caja, violín |
+| ¿Cómo cambia en el tiempo? | Línea |
+| ¿Cómo se compara entre categorías? | Barras |
+| ¿Cómo se relacionan dos variables? | Dispersión |
+| ¿Cómo se compone un total? | Barras apiladas, treemap |
+| ¿Dónde está el foco? | Mapa de calor |
+
+## Color, ejes y escalas
+
+- Usa color con propósito: resaltar, agrupar o codificar.
+- Evita más de 5–7 colores categóricos.
+- Asegura contraste y no dependas solo del color.
+- No truncar ejes de barras.
+- Empezar el eje Y en cero cuando la magnitud importa.
+- Etiqueta unidades y fuente.
+
+> La accesibilidad no es un extra: es parte de que el mensaje llegue.
+
+## Visualizaciones engañosas
+
+| Práctica | Problema |
+| :--- | :--- |
+| Eje Y truncado en barras | Exagera diferencias |
+| Doble eje sin justificar | Sugiere relaciones falsas |
+| 3D y sombras | Distorsionan magnitudes |
+| Escalas inconsistentes | Impide comparar |
+| Promedios sin dispersión | Oculta variabilidad |
+| Cherry-picking temporal | Cambia la historia |
+
+## Anatomía de un buen gráfico
+
+1. **Título:** el hallazgo, no la variable.
+2. **Subtítulo:** contexto o período.
+3. **Ejes:** unidades, escala honesta.
+4. **Anotación:** el dato que importa.
+5. **Fuente:** origen y fecha.
+6. **Color:** énfasis, no decoración.
+
+> Un buen gráfico se entiende en cinco segundos y se cuestiona en cinco minutos.
+
+## Ejercicio guiado
+
+Observa estos dos gráficos del mismo dato:
+
+- Uno con eje truncado y colores arcoíris.
+- Otro con eje en cero, una sola categoría resaltada y título con mensaje.
+
+Responde:
+
+1. ¿Qué conclusión sugiere cada uno?
+2. ¿Cuál es más honesto?
+3. ¿Qué cambiarías del segundo?
+4. ¿Qué pregunta haría un gerente?
+
+## Actividad del módulo
+
+### Tablero de hallazgos para comité
+
+- Cuatro gráficos con propósito
+- Titulares que comunican
+- Una recomendación ejecutiva
+
+[[Ver actividad completa](../../actividades/modulo-04/)]{.button}
+
+::: {.notes}
+Pide que cada participante traiga un gráfico de su trabajo o de las actividades anteriores. En la sesión 2 lo criticarán con la rúbrica de la actividad. Advertir: criticar el gráfico, no a la persona.
+:::
+
+## Ideas clave
+
+- Visualizar es seleccionar y argumentar.
+- El tipo de gráfico se elige por la pregunta, no por moda.
+- El color y la escala deben servir al mensaje y ser honestos.
+- Un título con hallazgo ahorra interpretación.
+
+## Próxima sesión
+
+### Gráficos que comunican
+
+- Matplotlib y Seaborn
+- HoloViz e interactividad
+- Small multiples
+- Titulares, anotaciones y pruebas de claridad
+
+## Referencias
+
+- *Storytelling with Data*
+- Matplotlib · Gallery
+- Data Visualization Catalogue

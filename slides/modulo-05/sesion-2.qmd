@@ -1,0 +1,161 @@
+---
+title: "Módulo 05 · Sesión 2"
+subtitle: "Clasificación y evaluación de modelos"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Clasificación: cuándo y para qué
+2. Regresión logística
+3. Árboles de decisión
+4. Preprocesamiento y pipelines
+5. Matriz de confusión y métricas
+6. Elegir el umbral
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Distinguir problemas de regresión y clasificación.
+- Construir una regresión logística y un árbol de decisión.
+- Preparar variables categóricas y numéricas con un pipeline.
+- Evaluar con matriz de confusión, precisión, exhaustividad y F1.
+- Elegir un umbral según el costo de los errores.
+
+## Clasificación: cuándo y para qué
+
+La clasificación predice una **categoría** o probabilidad:
+
+- ¿Este cliente cancelará? (churn)
+- ¿Esta transacción es fraudulenta?
+- ¿Este lead convertirá?
+- ¿Este préstamo será pagado?
+
+La salida suele ser una probabilidad. El umbral convierte esa probabilidad en una decisión.
+
+## Regresión logística
+
+Modela la probabilidad de pertenecer a una clase:
+
+$$
+P(y=1 \mid x) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_1 + \cdots)}}
+$$
+
+- La salida está entre 0 y 1.
+- Los coeficientes se interpretan como cambios en el log-odds.
+- Es interpretable y buen punto de partida.
+- Funciona bien cuando la relación es aproximadamente monotónica.
+
+## Árboles de decisión
+
+- Dividen el espacio de variables en regiones.
+- Son fáciles de explicar visualmente.
+- Capturan relaciones no lineales e interacciones.
+- Pueden sobreajustarse si no se podan o limitan.
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+
+arbol = DecisionTreeClassifier(
+    max_depth=4, min_samples_leaf=20, random_state=42
+)
+arbol.fit(X_train, y_train)
+```
+
+## Preprocesamiento y pipelines {.smaller}
+
+```python
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+numericas = ["antiguedad_meses", "ticket_promedio", "tickets_soporte"]
+categoricas = ["canal"]
+
+preprocesador = ColumnTransformer([
+    ("num", StandardScaler(), numericas),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), categoricas),
+])
+
+modelo = Pipeline([
+    ("prep", preprocesador),
+    ("clf", LogisticRegression(max_iter=1000)),
+])
+```
+
+El pipeline evita fuga de información y hace el modelo reproducible.
+
+## Matriz de confusión
+
+|  | Predijo 0 | Predijo 1 |
+| :--- | :---: | :---: |
+| **Real 0** | Verdadero negativo | Falso positivo |
+| **Real 1** | Falso negativo | Verdadero positivo |
+
+- **Precisión:** de los que dije positivos, ¿cuántos lo eran?
+- **Exhaustividad (recall):** de los positivos reales, ¿cuántos detecté?
+- **F1:** media armónica de precisión y exhaustividad.
+- **Exactitud:** cuidado con clases desbalanceadas.
+
+## Elegir el umbral
+
+```python
+from sklearn.metrics import classification_report, confusion_matrix
+
+prob = modelo.predict_proba(X_test)[:, 1]
+pred_05 = (prob >= 0.5).astype(int)
+pred_03 = (prob >= 0.3).astype(int)
+
+print(confusion_matrix(y_test, pred_05))
+print(classification_report(y_test, pred_05))
+```
+
+Pregunta clave: **¿qué error es más costoso?**
+
+- Campaña de retención: quizá toleras más falsos positivos.
+- Detección de fraude: necesitas alto recall, pero controlar falsos positivos.
+
+## Actividad del módulo
+
+### Predice ventas y churn
+
+- Dos modelos y línea base
+- Métricas interpretadas
+- Model card y recomendación
+
+[[Ver actividad completa](../../actividades/modulo-05/)]{.button}
+
+::: {.notes}
+Pide que justifiquen el umbral elegido con un argumento de costo, no con 0.5 por defecto. Si no conocen el costo, que propongan un experimento para estimarlo.
+:::
+
+## Ideas clave
+
+- La clasificación produce probabilidades; el umbral produce decisiones.
+- Los árboles son interpretables pero pueden sobreajustarse.
+- El pipeline protege la reproducibilidad y evita fugas.
+- La métrica correcta depende del costo de cada error.
+
+## Próxima sesión
+
+### Módulo 6 · Explicabilidad
+
+- Interpretabilidad global y local
+- Importancia de variables y dependencia parcial
+- SHAP y LIME
+- Sesgos y riesgos
+
+## Referencias
+
+- scikit-learn · Supervised learning
+- *An Introduction to Statistical Learning*
+- Model Cards for Model Reporting

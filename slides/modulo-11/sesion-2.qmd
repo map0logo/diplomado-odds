@@ -1,0 +1,160 @@
+---
+title: "Módulo 11 · Sesión 2"
+subtitle: "Modelado, dashboard y propuesta prescriptiva"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Del brief al prototipo
+2. Selección y validación del modelo
+3. Dashboard para la decisión
+4. Recomendación prescriptiva
+5. Presentación ejecutiva
+6. Ensayo y preguntas difíciles
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Seleccionar un modelo adecuado al problema y a la audiencia.
+- Validar resultados y analizar errores.
+- Diseñar un dashboard que sostenga la recomendación.
+- Construir una propuesta prescriptiva priorizada.
+- Presentar el proyecto ante un comité.
+
+## Del brief al prototipo
+
+Checklist de avance:
+
+- [ ] Pregunta y decisión definidas.
+- [ ] Datos auditados y documentados.
+- [ ] EDA con hallazgos relevantes.
+- [ ] Modelo con línea base y métricas.
+- [ ] Dashboard con KPIs.
+- [ ] Recomendaciones priorizadas.
+- [ ] Riesgos y ética documentados.
+
+Si falta un elemento, ajusta el alcance antes de agregar complejidad.
+
+## Selección y validación del modelo
+
+Preguntas:
+
+- ¿El problema es descriptivo, predictivo o prescriptivo?
+- ¿Necesitas interpretabilidad o solo desempeño?
+- ¿Cuál es la línea base?
+- ¿Qué error es aceptable?
+- ¿Cómo se comporta en datos nuevos?
+- ¿Qué supuestos podrían fallar?
+
+> El modelo más complejo no es el mejor; el mejor es el que permite decidir con confianza razonable.
+
+## Análisis de errores
+
+No basta con una métrica global:
+
+- ¿Dónde se equivoca más el modelo?
+- ¿Hay segmentos con peor desempeño?
+- ¿Los errores son aleatorios o sistemáticos?
+- ¿Qué casos son de alto costo?
+- ¿Qué haría el usuario si el modelo falla?
+
+El análisis de errores suele producir mejores ideas que el tuning.
+
+## Dashboard para la decisión
+
+Tres preguntas, tres KPIs, una historia:
+
+1. ¿Cómo vamos?
+2. ¿Dónde está el problema?
+3. ¿Qué deberíamos hacer?
+
+El dashboard debe permitir responder esas preguntas en menos de dos minutos. Si no, simplifica.
+
+## Recomendación prescriptiva
+
+Una recomendación útil incluye:
+
+- Acción concreta.
+- Prioridad.
+- Responsable.
+- Costo estimado.
+- Impacto esperado.
+- Supuestos.
+- Indicador de seguimiento.
+
+Ejemplo: “Priorizar campaña de reactivación en el segmento de alto valor con 60–90 días de inactividad; costo estimado X; impacto esperado Y; medir recompra a 30 días”.
+
+## Presentación ejecutiva
+
+Estructura de 10 diapositivas:
+
+1. Contexto y decisión.
+2. Pregunta de negocio.
+3. Datos y método (breve).
+4. Hallazgo principal.
+5. Evidencia visual.
+6. Modelo y validación.
+7. Dashboard.
+8. Recomendación.
+9. Riesgos y ética.
+10. Llamado a la acción.
+
+Una diapositiva, una idea.
+
+## Ensayo y preguntas difíciles
+
+Prepara respuestas para:
+
+- ¿Por qué este modelo y no otro?
+- ¿Qué tan confiable es?
+- ¿Qué pasa si los datos cambian?
+- ¿Cómo afecta a los clientes?
+- ¿Cuánto cuesta implementarlo?
+- ¿Qué harías con más tiempo?
+
+Ensaya en voz alta, cronometra y pide retroalimentación.
+
+## Actividad del módulo
+
+### Proyecto final integrador
+
+- Repositorio reproducible
+- Dashboard publicado
+- Presentación y video
+
+[[Ver actividad completa](../../actividades/modulo-11/)]{.button}
+
+::: {.notes}
+Dedica la sesión a mentoría por equipos. Pide que cada uno muestre el dashboard y la recomendación, no el código. Da retroalimentación con la estructura de 10 diapositivas y detecta vacíos de evidencia.
+:::
+
+## Ideas clave
+
+- El alcance se ajusta a la evidencia disponible.
+- La validación incluye métricas y análisis de errores.
+- El dashboard debe sostener una historia de decisión.
+- La recomendación conecta análisis, acción, costo e impacto.
+
+## Próxima sesión
+
+### Módulo 12 · Narrativa y ética
+
+- Storytelling con datos
+- Estructura narrativa
+- Ética y gobernanza
+- Presentación final
+
+## Referencias
+
+- Cookiecutter Data Science
+- Ten Simple Rules for Reproducible Research
+- Data Ethics Canvas · ODI

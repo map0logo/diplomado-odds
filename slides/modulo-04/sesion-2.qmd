@@ -1,0 +1,180 @@
+---
+title: "Módulo 04 · Sesión 2"
+subtitle: "Gráficos que comunican"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Matplotlib: control total
+2. Seaborn: estadística visual
+3. HoloViz: interacción
+4. Small multiples
+5. Titulares y anotaciones
+6. Prueba de claridad
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Construir gráficos base con Matplotlib y Seaborn.
+- Elegir cuándo usar una visualización interactiva.
+- Comparar categorías con small multiples.
+- Escribir titulares y anotaciones que comunican.
+- Validar una visualización con una prueba de claridad.
+
+## Matplotlib: control total
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+ventas_por_mes.plot(kind="line", marker="o", ax=ax, color="#107895")
+
+ax.set_title("Las ventas crecieron 18 % en el último trimestre",
+             loc="left", fontsize=12, fontweight="bold")
+ax.set_xlabel("")
+ax.set_ylabel("Ventas (USD)")
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## Seaborn: estadística visual
+
+```python
+import seaborn as sns
+
+sns.set_theme(style="whitegrid", context="talk")
+
+ax = sns.barplot(
+    data=df,
+    x="plan",
+    y="churn",
+    errorbar=None,
+    palette=["#107895", "#f2b134", "#9a2515"],
+)
+ax.set_title("El plan Básico concentra la mayor tasa de cancelación",
+             loc="left")
+ax.set_xlabel("")
+ax.set_ylabel("Tasa de churn")
+sns.despine()
+```
+
+Seaborn es útil para explorar; para publicación, ajusta detalles.
+
+## HoloViz: interacción
+
+HoloViz agrupa herramientas para explorar datos de forma interactiva:
+
+- **Panel:** dashboards y apps.
+- **HoloViews:** visualizaciones declarativas.
+- **hvPlot:** gráficos interactivos con sintaxis similar a Pandas.
+
+```python
+import hvplot.pandas
+
+df.hvplot.scatter(
+    x="uso_mensual_pct",
+    y="cuota_mensual",
+    by="plan",
+    alpha=0.6,
+    title="Relación entre uso y cuota por plan",
+)
+```
+
+La interactividad es útil para explorar; para decidir, simplifica.
+
+## Small multiples
+
+Comparar muchas categorías en un solo gráfico suele ser caótico. Los **small multiples** repiten la misma escala en varios paneles.
+
+```python
+g = sns.FacetGrid(df, col="region", col_wrap=3, height=3)
+g.map_dataframe(sns.lineplot, x="mes", y="ventas")
+g.set_titles("{col_name}")
+g.set_axis_labels("", "Ventas")
+```
+
+Ventajas: comparación justa, sin líneas superpuestas, fácil de escanear.
+
+## Titulares y anotaciones
+
+**Antes:** “Ventas por mes”.
+
+**Después:** “Las ventas crecieron 18 % en el último trimestre”.
+
+**Antes:** una línea sin contexto.
+
+**Después:** una línea con una banda que marca la campaña y una anotación en el pico.
+
+> El título dice qué mirar; la anotación dice qué importa.
+
+## Prueba de claridad
+
+1. Muestra el gráfico durante **5 segundos**.
+2. Pregunta: ¿qué mensaje te llevas?
+3. Pregunta: ¿qué harías con esta información?
+4. Si la respuesta no coincide con tu mensaje, ajusta.
+5. Repite con alguien no técnico.
+
+Un gráfico que necesita una explicación larga no está terminado.
+
+## Ejercicio guiado
+
+Construye cuatro gráficos para el comité:
+
+1. Evolución mensual de ventas con una anotación de campaña.
+2. Comparación de churn por plan, resaltando el plan crítico.
+3. Relación entre uso y cuota, separada por plan.
+4. Small multiples de ventas por región.
+
+Para cada uno escribe:
+
+- Pregunta que responde.
+- Titular con el hallazgo.
+- Decisión que habilita.
+
+## Actividad del módulo
+
+### Tablero de hallazgos para comité
+
+- Lámina ejecutiva de una página
+- Cuatro gráficos con titulares
+- Guion de tres minutos
+
+[[Ver actividad completa](../../actividades/modulo-04/)]{.button}
+
+::: {.notes}
+Haz una prueba de claridad en vivo con un voluntario: muestra su lámina 5 segundos y pide que diga el mensaje. Si no lo capta, el problema es del diseño, no del público.
+:::
+
+## Ideas clave
+
+- Matplotlib da control; Seaborn acelera la exploración; HoloViz habilita interacción.
+- Small multiples comparan sin saturar.
+- El titular y la anotación son parte del gráfico.
+- La prueba de claridad es el control de calidad de la comunicación.
+
+## Próxima sesión
+
+### Módulo 5 · Modelado predictivo
+
+- Regresión lineal para pronósticos
+- Clasificación y evaluación
+- Preprocesamiento
+- Métricas y línea base
+
+## Referencias
+
+- Matplotlib · Gallery
+- Seaborn · Tutorial
+- HoloViz · Documentación

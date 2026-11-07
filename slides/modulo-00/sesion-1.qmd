@@ -1,0 +1,168 @@
+---
+title: "Módulo 00 · Sesión 1"
+subtitle: "¿Qué es una organización dirigida por datos?"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Una pregunta incómoda: ¿qué hace data-driven a una organización?
+2. Del dato a la decisión: vocabulario común
+3. Mitos frecuentes y señales de madurez
+4. El rol del liderazgo y la cultura
+5. Presentación de la actividad del módulo
+
+::: {.notes}
+Abre con una pregunta al grupo: ¿qué empresa conocen que se declare data-driven? Pide un ejemplo concreto de una decisión que haya cambiado por los datos. Guarda los ejemplos para retomarlos durante la sesión.
+:::
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar qué distingue a una organización dirigida por datos de una que solo usa datos.
+- Identificar los mitos que frenan la transformación.
+- Reconocer señales de madurez en una organización real.
+- Describir el rol del liderazgo en la cultura data-driven.
+
+## Una pregunta para empezar
+
+> **¿Una organización que usa dashboards es una organización dirigida por datos?**
+
+Discute con la persona de al lado:
+
+- ¿Qué evidencia usarías para responder?
+- ¿Qué cambiaría tu respuesta si los dashboards nadie los usa?
+
+::: {.notes}
+Recoge 3 o 4 respuestas. Lo importante no es llegar a una definición única, sino exponer que la herramienta no es la cultura. Cierra diciendo que la diferencia está en cómo se decide, no solo en cómo se reporta.
+:::
+
+# Bloque 1 · Del dato a la decisión {background-color="#107895"}
+
+## Dato, información, conocimiento y decisión
+
+| Nivel | Pregunta | Ejemplo |
+| :--- | :--- | :--- |
+| **Dato** | ¿Qué registramos? | Una venta de 120 USD el 3 de mayo |
+| **Información** | ¿Qué significa? | Las ventas del canal web cayeron 12 % en mayo |
+| **Conocimiento** | ¿Por qué ocurre? | La caída coincide con un cambio de checkout |
+| **Decisión** | ¿Qué hacemos? | Revertir el cambio y medir el efecto |
+
+La jerarquía no es automática: cada paso requiere contexto, análisis y responsabilidad.
+
+## ¿Qué es una organización dirigida por datos?
+
+Una organización dirigida por datos cumple tres condiciones:
+
+1. **Decisiones informadas:** usa evidencia para reducir incertidumbre, no para justificar lo que ya decidió.
+2. **Capacidad sostenida:** tiene datos, talento, procesos y gobernanza para sostener el uso.
+3. **Cultura y liderazgo:** directivos y equipos hacen preguntas, comparten datos y aprenden de los errores.
+
+> No es una empresa con más datos. Es una empresa que decide mejor por ellos.
+
+## Mitos frecuentes
+
+| Mito | Realidad |
+| :--- | :--- |
+| “Más datos siempre es mejor” | Datos sin calidad ni propósito aumentan el ruido. |
+| “Comprar la herramienta nos hace data-driven” | La herramienta habilita; la cultura y los procesos transforman. |
+| “Es un proyecto de TI” | Es una capacidad organizacional con liderazgo de negocio. |
+| “Necesitamos un científico de datos y listo” | Se necesitan roles, procesos, gobernanza y alfabetización. |
+| “Los datos hablan por sí solos” | Los datos requieren interpretación, contexto y juicio. |
+
+# Bloque 2 · Señales y casos {background-color="#107895"}
+
+## Seis señales de una organización data-driven
+
+- **Preguntas antes que respuestas:** se define la decisión y la métrica antes de analizar.
+- **Datos accesibles y confiables:** existe una fuente de verdad y se conoce su calidad.
+- **Decisiones documentadas:** se registra qué se decidió, con qué evidencia y qué se esperaba.
+- **Experimentación:** se prueban hipótesis y se mide el efecto.
+- **Capacidad distribuida:** no todo depende de un equipo central.
+- **Gobernanza y ética:** privacidad, seguridad y sesgos se gestionan explícitamente.
+
+## Dos arquetipos
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### La empresa que compra herramientas
+
+- Acumula dashboards y reportes
+- Mide todo, decide igual
+- No hay dueño de los datos
+- Los errores se ocultan
+- La transformación se agota en el piloto
+:::
+
+::: {.column width="50%"}
+### La que cambia decisiones
+
+- Empieza por una decisión valiosa
+- Define métricas y responsables
+- Documenta supuestos y resultados
+- Aprende de los experimentos
+- Escala lo que funciona
+:::
+
+::::
+
+::: {.notes}
+Pide al grupo que ubique a su organización en uno de los dos arquetipos. Insiste en que la diferencia no es tecnológica: es de comportamiento y gobernanza.
+:::
+
+## El rol del liderazgo
+
+El liderazgo data-driven no consiste en saber programar. Consiste en:
+
+- Patrocinar preguntas difíciles y proteger el tiempo para responderlas.
+- Exigir evidencia sin castigar el error bien documentado.
+- Alinear incentivos con métricas que importan, no con vanity metrics.
+- Invertir en datos, talento y gobernanza de forma sostenida.
+- Modelar la transparencia: decir qué no se sabe y qué se va a probar.
+
+## Actividad del módulo
+
+### Diagnóstico de madurez data-driven
+
+Evalúa una organización en seis dimensiones, identifica brechas y propone una hoja de ruta de 90 días.
+
+- Diagnóstico de 2 páginas
+- Radar de madurez
+- Presentación de 5 diapositivas
+
+[[Ver actividad completa](../../actividades/modulo-00/)]{.button}
+
+::: {.notes}
+Explica la diferencia entre una brecha y un quick win. Recomienda elegir una organización real para que el ejercicio tenga fricción útil. Recuerda que la actividad se evalúa con rúbrica.
+:::
+
+## Ideas clave
+
+- Data-driven es una forma de decidir, no una colección de herramientas.
+- El valor aparece cuando el dato cambia una pregunta, una decisión o una acción.
+- La madurez se construye en dimensiones: estrategia, datos, tecnología, talento, gobernanza y uso.
+- El liderazgo crea las condiciones; la cultura las sostiene.
+
+## Próxima sesión
+
+### Del dato a la decisión
+
+- El ecosistema de datos y sus capas
+- El ciclo de vida del dato
+- Análisis descriptivo, diagnóstico, predictivo y prescriptivo
+- Cómo diagnosticar la madurez y priorizar una hoja de ruta
+
+## Referencias
+
+- Davenport, T. *Analytics 3.0*. Harvard Business Review, 2013.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*.
+- McKinsey & Company. *Insights on data transformation*.

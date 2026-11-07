@@ -1,0 +1,146 @@
+---
+title: "Módulo 10 · Sesión 2"
+subtitle: "Sensibilidad y escenarios what-if"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Qué pasa si...?
+2. Precios sombra
+3. Rangos de sensibilidad
+4. Escenarios y comparación
+5. Robustez de la decisión
+6. Comunicar la recomendación
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Interpretar precios sombra y rangos de sensibilidad.
+- Construir escenarios what-if y comparar resultados.
+- Evaluar la robustez de una recomendación.
+- Comunicar una decisión prescriptiva con supuestos y límites.
+
+## ¿Qué pasa si...?
+
+Los parámetros de un modelo son estimaciones. La sensibilidad responde:
+
+- ¿Cuánto cambia la solución si cambia un parámetro?
+- ¿Qué restricción es realmente crítica?
+- ¿Qué rango de valores mantiene la misma decisión?
+- ¿Qué escenario rompe el plan?
+
+> Un modelo sin análisis de sensibilidad es una promesa sin letra pequeña.
+
+## Precios sombra
+
+El **precio sombra** (dual value) indica cuánto mejora la función objetivo si se relaja una restricción en una unidad.
+
+Ejemplo:
+
+- Si el precio sombra del horno es 2.50 USD por hora, una hora adicional de horno aportaría hasta 2.50 USD de margen.
+- Si el costo de esa hora es mayor, no conviene.
+- Si la restricción tiene holgura, el precio sombra es cero.
+
+## Rangos de sensibilidad
+
+- **Allowable increase/decrease:** rango en el que el precio sombra se mantiene.
+- Fuera de ese rango, la base óptima cambia.
+- No confundir sensibilidad con predicción: es un análisis local.
+
+Pregunta práctica: **¿qué parámetro monitorearíamos para saber si la decisión sigue siendo válida?**
+
+## Escenarios
+
+```python
+escenarios = {
+    "base": {"horno": 420, "harina": 800, "precio_pan": 1.20},
+    "horno_limitado": {"horno": 380, "harina": 800, "precio_pan": 1.20},
+    "harina_caro": {"horno": 420, "harina": 700, "precio_pan": 1.20},
+    "pan_premium": {"horno": 420, "harina": 800, "precio_pan": 1.38},
+}
+
+for nombre, params in escenarios.items():
+    # reconstruir y resolver el modelo con params
+    ...
+    print(nombre, margen, produccion)
+```
+
+## Robustez
+
+Una decisión es robusta si:
+
+- Funciona razonablemente bien en varios escenarios.
+- No depende de un supuesto extremo.
+- Tiene un plan de contingencia.
+- Se puede monitorear y ajustar.
+
+A veces la solución óptima es frágil y una solución un poco peor es más segura.
+
+## Comunicar la recomendación
+
+Estructura:
+
+1. **Decisión propuesta:** qué hacer.
+2. **Valor esperado:** margen o beneficio.
+3. **Restricción crítica:** qué limita.
+4. **Supuestos:** precios, demanda, recursos.
+5. **Sensibilidad:** qué cambia la decisión.
+6. **Riesgos y monitoreo.**
+
+> El comité no necesita ver el código; necesita entender por qué esta es la mejor decisión disponible.
+
+## Ejercicio guiado
+
+Con el modelo de producción:
+
+1. Identifica la restricción activa.
+2. Calcula el efecto de ±10 % en cada recurso.
+3. Simula una caída de demanda de tortas de 20 %.
+4. Simula un aumento de precio del pan de 15 %.
+5. Compara márgenes y producción.
+6. Escribe una recomendación de una página.
+
+## Actividad del módulo
+
+### Optimiza el mix de producción
+
+- Modelo y solución
+- Sensibilidad y escenarios
+- Recomendación ejecutiva
+
+[[Ver actividad completa](../../actividades/modulo-10/)]{.button}
+
+::: {.notes}
+Pide que expliquen el precio sombra sin usar la palabra “dual”. Si no pueden, aún no lo entienden. Conecta con la decisión: “¿cuánto pagarías por una hora extra de horno?”.
+:::
+
+## Ideas clave
+
+- La sensibilidad muestra qué tan frágil es la solución.
+- El precio sombra valora los recursos escasos.
+- Los escenarios convierten la incertidumbre en opciones.
+- La recomendación debe incluir supuestos, límites y monitoreo.
+
+## Próxima sesión
+
+### Módulo 11 · Proyecto final
+
+- Definición del problema
+- Hoja de ruta
+- Modelado y dashboard
+- Presentación ejecutiva
+
+## Referencias
+
+- PuLP · Documentation
+- Google OR-Tools · Optimization
+- MIT OpenCourseWare · Linear Programming

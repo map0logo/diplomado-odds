@@ -1,0 +1,149 @@
+---
+title: "Módulo 11 · Sesión 1"
+subtitle: "Definición del problema y hoja de ruta"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. El proyecto final: expectativas y entregables
+2. De la queja a la pregunta analítica
+3. Stakeholders y decisión
+4. Métricas de éxito
+5. Auditoría de datos
+6. Hoja de ruta y ética
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Convertir una situación de negocio en una pregunta analítica.
+- Identificar stakeholders, decisión y criterios de éxito.
+- Auditar la disponibilidad y calidad de los datos.
+- Diseñar una hoja de ruta con hitos, riesgos y consideraciones éticas.
+
+## El proyecto final
+
+El proyecto integra todo el diplomado:
+
+- Análisis descriptivo y EDA.
+- Modelo predictivo.
+- Dashboard ejecutivo.
+- Recomendación prescriptiva.
+- Narrativa y ética.
+
+Entregables: repositorio, dashboard, presentación de 10 diapositivas, video de 5 minutos y resumen ejecutivo.
+
+## De la queja a la pregunta
+
+| Queja | Pregunta analítica |
+| :--- | :--- |
+| “Estamos perdiendo clientes” | ¿Qué clientes tienen mayor probabilidad de cancelar y por qué? |
+| “El inventario cuesta demasiado” | ¿Qué nivel de inventario minimiza costo y quiebres? |
+| “Las ventas no crecen” | ¿Qué segmentos y canales explican la caída y dónde hay potencial? |
+| “El marketing no funciona” | ¿Qué campañas generan retorno y en qué segmentos? |
+
+Una buena pregunta define **población**, **resultado** y **decisión**.
+
+## Stakeholders y decisión
+
+Responde:
+
+- ¿Quién decide?
+- ¿Qué decisión tomará?
+- ¿Cuándo la tomará?
+- ¿Qué evidencia necesita?
+- ¿Qué pasa si no hay análisis?
+
+Sin stakeholder y decisión, el proyecto se convierte en un ejercicio técnico sin impacto.
+
+## Métricas de éxito
+
+| Nivel | Ejemplo |
+| :--- | :--- |
+| **Negocio** | Reducir churn 3 puntos en 6 meses |
+| **Producto** | Aumentar activación 10 % |
+| **Modelo** | Recall ≥ 0.75 con precisión ≥ 0.50 |
+| **Proceso** | Entregar el dashboard en 2 semanas |
+
+Define una métrica principal y una de control. Evita optimizar una métrica que dañe otra.
+
+## Auditoría de datos
+
+Antes de modelar, verifica:
+
+- **Disponibilidad:** ¿los datos existen y son accesibles?
+- **Cobertura:** ¿representan la población?
+- **Calidad:** nulos, duplicados, consistencia.
+- **Permisos:** ¿podemos usarlos y publicarlos?
+- **Historial:** ¿hay suficiente para el modelo?
+- **Sesgos:** ¿qué grupos están subrepresentados?
+
+## Hoja de ruta
+
+| Semana | Hito | Evidencia |
+| :--- | :--- | :--- |
+| 11.1 | Brief del problema | 1 página |
+| 11.2 | Datos y EDA | Notebook |
+| 11.3 | Modelo | Métricas y model card |
+| 11.4 | Dashboard | App publicada |
+| 12.1 | Recomendación | Memo prescriptivo |
+| 12.2 | Presentación | Deck y ensayo |
+
+Añade riesgos y plan de contingencia.
+
+## Ética desde el inicio
+
+Preguntas tempranas:
+
+- ¿Los datos son personales o sensibles?
+- ¿Hay consentimiento?
+- ¿Qué grupos podrían ser perjudicados?
+- ¿Cómo se explicará la decisión?
+- ¿Quién revisa y aprueba?
+- ¿Qué no vamos a hacer con estos datos?
+
+> La ética no es un anexo al final; es una decisión de diseño.
+
+## Actividad del módulo
+
+### Proyecto final integrador
+
+- Brief de una página
+- Repositorio y dashboard
+- Presentación y video
+
+[[Ver actividad completa](../../actividades/modulo-11/)]{.button}
+
+::: {.notes}
+Haz una ronda de 60 segundos por proyecto: pregunta de negocio, decisión y stakeholder. Si no pueden responder las tres en un minuto, el alcance es demasiado amplio. Pide que recorten.
+:::
+
+## Ideas clave
+
+- El proyecto empieza por una decisión, no por un dataset.
+- La pregunta debe definir población, resultado y decisión.
+- Las métricas de negocio y de modelo deben estar alineadas.
+- La ética y los permisos se evalúan antes de modelar.
+
+## Próxima sesión
+
+### Modelado, dashboard y propuesta prescriptiva
+
+- Selección y validación del modelo
+- Dashboard para la decisión
+- Recomendaciones y priorización
+- Presentación ejecutiva
+
+## Referencias
+
+- Cookiecutter Data Science
+- Ten Simple Rules for Reproducible Research
+- Data Ethics Canvas · ODI

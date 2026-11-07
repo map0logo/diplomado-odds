@@ -1,0 +1,144 @@
+[project]
+site_name = "Diplomado en Organizaciones Dirigidas por Datos"
+site_url = "https://map0logo.github.io/diplomado-odds/"
+site_description = "Diplomado de 144 horas para liderar organizaciones dirigidas por datos con Python. Fundamentos, analítica predictiva, dashboards y análisis prescriptivo."
+site_author = "Francisco Palm, Anavelyz Pérez y Vanessa Ramírez"
+copyright = "&copy; 2026 Universidad de Los Andes · Diplomado en Organizaciones Dirigidas por Datos"
+
+repo_url = "https://github.com/map0logo/diplomado-odds"
+repo_name = "map0logo/diplomado-odds"
+edit_uri = "edit/main/docs/"
+
+extra_css = ["stylesheets/extra.css"]
+
+nav = [
+  { "Inicio" = "index.md" },
+  { "Programa" = [
+    "programa/index.md",
+    { "Nivel I · Fundamentos" = "programa/nivel-1.md" },
+    { "Nivel II · Predictivo" = "programa/nivel-2.md" },
+    { "Nivel III · Prescriptivo" = "programa/nivel-3.md" },
+    "programa/cronograma.md",
+    "programa/evaluacion.md",
+    "programa/equipo.md",
+  ] },
+  { "Módulos" = [
+    "modulos/index.md",
+    { "Módulo 0 · Introducción" = "modulos/modulo-00.md" },
+    { "Módulo 1 · Python" = "modulos/modulo-01.md" },
+    { "Módulo 2 · Pandas" = "modulos/modulo-02.md" },
+    { "Módulo 3 · EDA" = "modulos/modulo-03.md" },
+    { "Módulo 4 · Visualización" = "modulos/modulo-04.md" },
+    { "Módulo 5 · Modelado predictivo" = "modulos/modulo-05.md" },
+    { "Módulo 6 · Explicabilidad" = "modulos/modulo-06.md" },
+    { "Módulo 7 · Series de tiempo" = "modulos/modulo-07.md" },
+    { "Módulo 8 · Dashboards" = "modulos/modulo-08.md" },
+    { "Módulo 9 · Técnicas avanzadas" = "modulos/modulo-09.md" },
+    { "Módulo 10 · Prescriptivo" = "modulos/modulo-10.md" },
+    { "Módulo 11 · Proyecto final" = "modulos/modulo-11.md" },
+    { "Módulo 12 · Narrativa y ética" = "modulos/modulo-12.md" },
+  ] },
+  { "Presentaciones" = "presentaciones/index.md" },
+  { "Actividades" = [
+    "actividades/index.md",
+    { "Módulo 0 · Diagnóstico" = "actividades/modulo-00.md" },
+    { "Módulo 1 · Automatización" = "actividades/modulo-01.md" },
+    { "Módulo 2 · Limpieza" = "actividades/modulo-02.md" },
+    { "Módulo 3 · EDA" = "actividades/modulo-03.md" },
+    { "Módulo 4 · Visualización" = "actividades/modulo-04.md" },
+    { "Módulo 5 · Modelos" = "actividades/modulo-05.md" },
+    { "Módulo 6 · Auditoría" = "actividades/modulo-06.md" },
+    { "Módulo 7 · Pronóstico" = "actividades/modulo-07.md" },
+    { "Módulo 8 · Dashboard" = "actividades/modulo-08.md" },
+    { "Módulo 9 · Segmentos" = "actividades/modulo-09.md" },
+    { "Módulo 10 · Optimización" = "actividades/modulo-10.md" },
+    { "Módulo 11 · Proyecto" = "actividades/modulo-11.md" },
+    { "Módulo 12 · Data story" = "actividades/modulo-12.md" },
+  ] },
+  { "Recursos" = "recursos/index.md" },
+]
+
+[project.theme]
+language = "es"
+logo = "assets/logo.svg"
+favicon = "assets/favicon.svg"
+font.text = "Inter"
+font.code = "JetBrains Mono"
+
+features = [
+  "announce.dismiss",
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+# Paleta clara
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "deep orange"
+toggle.icon = "lucide/sun"
+toggle.name = "Cambiar a modo oscuro"
+
+# Paleta oscura
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "deep orange"
+toggle.icon = "lucide/moon"
+toggle.name = "Usar preferencia del sistema"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/map0logo/diplomado-odds"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:fpalm@ula.ve,anavelyz@gmail.com,vanesa.alex1997@gmail.com?subject=Informaci%C3%B3n%20Diplomado%20ODD"

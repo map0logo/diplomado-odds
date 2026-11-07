@@ -1,0 +1,151 @@
+---
+title: "Módulo 09 · Sesión 2"
+subtitle: "Sistemas de recomendación y selección de técnicas"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Qué recomendar y para qué?
+2. Enfoques: popularidad, contenido y colaboración
+3. Cold start y evaluación
+4. Riesgos: sesgo y privacidad
+5. Árbol de selección de técnicas
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Distinguir tipos de sistemas de recomendación.
+- Elegir un enfoque según datos y objetivo.
+- Evaluar un recomendador con métricas sencillas.
+- Reconocer cold start, sesgos y riesgos de personalización.
+
+## ¿Qué recomendar y para qué?
+
+Un recomendador puede sugerir:
+
+- Productos o contenido.
+- Próxima mejor acción comercial.
+- Ofertas o planes.
+- Contenido educativo.
+
+La pregunta clave: **¿qué métrica de negocio debería mejorar?** Conversión, recompra, ticket, retención o satisfacción.
+
+## Enfoques
+
+| Enfoque | Idea | Datos necesarios |
+| :--- | :--- | :--- |
+| **Popularidad** | Recomendar lo más vendido | Transacciones |
+| **Basado en contenido** | Similitud entre productos | Atributos de producto |
+| **Colaborativo** | Usuarios similares compran cosas similares | Matriz usuario–ítem |
+| **Híbrido** | Combina señales | Varias fuentes |
+
+Empieza simple: popularidad por segmento suele superar a un colaborativo mal implementado.
+
+## Cold start y evaluación
+
+**Cold start:**
+
+- Usuario nuevo: no hay historial.
+- Producto nuevo: no hay interacciones.
+- Solución: popularidad, contenido, onboarding, reglas.
+
+**Evaluación:**
+
+- **Offline:** precision@k, recall@k, NDCG.
+- **Online:** A/B testing, conversión, recompra.
+- **Cualitativa:** relevancia percibida.
+
+> Un recomendador offline perfecto puede fallar online. La métrica final es de negocio.
+
+## Riesgos
+
+- **Sesgo de popularidad:** lo popular se vuelve más popular.
+- **Filter bubble:** se limita la diversidad.
+- **Privacidad:** usar historial sensible sin consentimiento.
+- **Feedback loops:** el modelo aprende de sus propias recomendaciones.
+- **Falta de explicación:** “¿por qué me recomiendan esto?”.
+
+## Árbol de selección de técnicas
+
+| Objetivo | Datos | Técnica sugerida |
+| :--- | :--- | :--- |
+| Describir el estado actual | Tabla | EDA, KPIs |
+| Predecir un valor continuo | Histórico + variables | Regresión |
+| Predecir una clase | Etiquetas | Clasificación |
+| Descubrir grupos | Variables de comportamiento | Clustering |
+| Recomendar ítems | Interacciones | Popularidad, contenido, colaborativo |
+| Optimizar una decisión | Restricciones | Programación lineal |
+
+## Ejemplo: recomendador simple
+
+```python
+# Popularidad por segmento
+populares = (
+    transacciones.groupby(["segmento", "producto"])
+    .size()
+    .reset_index(name="compras")
+    .sort_values(["segmento", "compras"], ascending=[True, False])
+)
+
+def recomendar(segmento, top=3):
+    return (
+        populares[populares["segmento"] == segmento]
+        .head(top)["producto"]
+        .tolist()
+    )
+```
+
+## Validación con el negocio
+
+Pregunta a marketing y ventas:
+
+1. ¿La recomendación es relevante para el segmento?
+2. ¿Tenemos inventario y margen?
+3. ¿Respeta consentimiento y privacidad?
+4. ¿Cómo mediremos el éxito?
+5. ¿Qué haremos si el recomendador se equivoca?
+
+## Actividad del módulo
+
+### Segmenta y recomienda
+
+- Perfiles de segmento
+- Campaña por segmento
+- Recomendador y riesgos
+
+[[Ver actividad completa](../../actividades/modulo-09/)]{.button}
+
+::: {.notes}
+Pide que conecten cada segmento con una recomendación y un KPI. Si la recomendación es la misma para todos, el segmento no está aportando valor. Cierra con la pregunta de privacidad y consentimiento.
+:::
+
+## Ideas clave
+
+- El recomendador se diseña para una métrica de negocio.
+- Popularidad y contenido son bases sólidas antes de la colaboración.
+- Cold start y evaluación online son desafíos centrales.
+- La personalización tiene riesgos de sesgo y privacidad.
+
+## Próxima sesión
+
+### Módulo 10 · Análisis prescriptivo
+
+- Optimización y programación lineal
+- PuLP
+- Sensibilidad
+- Escenarios what-if
+
+## Referencias
+
+- Google · Recommender Systems
+- scikit-learn · Clustering
+- *Fairness and Machine Learning*

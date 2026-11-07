@@ -1,0 +1,147 @@
+---
+title: "Módulo 06 · Sesión 2"
+subtitle: "Sesgos, riesgos y decisiones"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Cuando el modelo falla
+2. Tipos de sesgo
+3. Fuga de datos y sobreajuste
+4. Incertidumbre y calibración
+5. Gobernanza de modelos
+6. De la explicación a la política
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Identificar modos típicos de falla de un modelo.
+- Reconocer sesgos históricos, de representación, de medición y proxy.
+- Detectar fuga de información y sobreajuste.
+- Diseñar controles de gobernanza y una política de decisión.
+
+## Cuando el modelo falla
+
+Los modelos no fallan solo por mala programación. Fallan por:
+
+- Problema mal formulado.
+- Datos que no representan la realidad.
+- Métricas que no reflejan el costo.
+- Uso fuera del contexto previsto.
+- Falta de monitoreo cuando el mundo cambia.
+
+> El riesgo no termina cuando el modelo se despliega: empieza ahí.
+
+## Tipos de sesgo
+
+| Sesgo | Origen | Ejemplo |
+| :--- | :--- | :--- |
+| **Histórico** | Decisiones pasadas discriminatorias | Préstamos negados a un grupo |
+| **Representación** | Datos incompletos | Poca presencia de zonas rurales |
+| **Medición** | Variables registradas de forma desigual | Ingresos no declarados |
+| **Proxy** | Variable sustituta correlacionada | Código postal como proxy de etnia |
+
+Un modelo puede ser “objetivo” y reproducir desigualdades.
+
+## Fuga de datos y sobreajuste
+
+**Fuga de datos:** usar información que no estará disponible al predecir.
+
+- Incluir variables posteriores al evento.
+- Escalar antes de dividir train/test.
+- Usar el target para construir una variable.
+
+**Sobreajuste:** el modelo memoriza el ruido.
+
+- Métricas perfectas en train y pobres en test.
+- Demasiadas variables para pocos datos.
+- Árboles sin poda.
+
+## Incertidumbre y calibración
+
+- Una probabilidad de 0.8 no siempre significa 80 % de acierto.
+- **Calibración:** qué tan bien coinciden probabilidades y frecuencias.
+- **Extrapolación:** predecir fuera del rango observado es riesgoso.
+- **Intervalos:** comunican un rango, no una certeza.
+
+Pregunta clave: **¿qué decisión toma alguien con esta probabilidad y qué pasa si está mal?**
+
+## Gobernanza de modelos
+
+Un sistema mínimo de gobernanza incluye:
+
+- **Inventario:** qué modelos existen y para qué.
+- **Documentación:** model card, datos, métricas, límites.
+- **Aprobación:** quién autoriza el uso y con qué controles.
+- **Monitoreo:** deriva de datos, desempeño y quejas.
+- **Revisión humana:** cuándo se escala una decisión.
+- **Auditoría:** trazabilidad y evidencia.
+
+## De la explicación a la política
+
+Una política de decisión responde:
+
+1. ¿Qué casos se automatizan?
+2. ¿Qué casos requieren revisión humana?
+3. ¿Qué explicación se entrega al usuario?
+4. ¿Cómo se apela una decisión?
+5. ¿Qué métricas se monitorean y con qué frecuencia?
+6. ¿Quién es responsable cuando algo falla?
+
+> La explicabilidad sin política es un ejercicio técnico; con política, es gobernanza.
+
+## Ejercicio guiado: caso crédito
+
+Con el modelo de la actividad:
+
+1. Identifica una variable que podría ser proxy de un grupo protegido.
+2. Compara la tasa de aprobación entre grupos.
+3. Calcula falsos negativos por grupo.
+4. Escribe una regla de revisión humana.
+5. Redacta una explicación de una decisión individual.
+6. Define un indicador de monitoreo mensual.
+
+## Actividad del módulo
+
+### Audita un modelo de crédito
+
+- Explicabilidad y equidad
+- Matriz de riesgos
+- Política de decisión
+
+[[Ver actividad completa](../../actividades/modulo-06/)]{.button}
+
+::: {.notes}
+Pide que diferencien “el modelo es injusto” de “el modelo reproduce una injusticia histórica”. La segunda afirmación exige analizar datos y contexto, no solo el algoritmo. Cierra con la pregunta: ¿quién responde?
+:::
+
+## Ideas clave
+
+- Los modelos fallan por datos, formulación, métricas y uso.
+- El sesgo puede entrar por historia, representación, medición o proxies.
+- La fuga de datos produce métricas optimistas y decisiones malas.
+- La gobernanza convierte la explicabilidad en responsabilidad.
+
+## Próxima sesión
+
+### Módulo 7 · Series de tiempo
+
+- Componentes de una serie
+- Descomposición y estacionariedad
+- Modelos de pronóstico
+- Backtesting y escenarios
+
+## Referencias
+
+- Molnar, C. *Interpretable Machine Learning*
+- *Fairness and Machine Learning*
+- Model Cards for Model Reporting

@@ -1,0 +1,157 @@
+---
+title: "Módulo 03 · Sesión 2"
+subtitle: "Relaciones, segmentos e hipótesis"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Univariado vs. bivariado
+2. Correlación y sus trampas
+3. Tablas cruzadas y agrupaciones
+4. Segmentos de negocio
+5. De hallazgo a hipótesis accionable
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Formular preguntas bivariadas y elegir la visualización adecuada.
+- Interpretar correlaciones sin confundirlas con causalidad.
+- Construir tablas cruzadas y agrupaciones por segmentos.
+- Transformar hallazgos en hipótesis falsables y priorizadas.
+
+## Univariado vs. bivariado
+
+| Enfoque | Pregunta | Ejemplo |
+| :--- | :--- | :--- |
+| **Univariado** | ¿Cómo se distribuye una variable? | Distribución de la cuota mensual |
+| **Bivariado** | ¿Cómo se relacionan dos variables? | Churn según uso y plan |
+| **Multivariado** | ¿Cómo interactúan varias? | Churn según plan, uso y antigüedad |
+
+> El salto de univariado a bivariado es el salto de “qué pasa” a “por qué podría estar pasando”.
+
+## Correlación y sus trampas
+
+```python
+df[["uso_mensual_pct", "churn"]].corr()
+df.groupby("plan")["churn"].mean()
+```
+
+- **Pearson:** relación lineal.
+- **Spearman:** relación monótona, más robusta a outliers.
+- Correlación no implica causalidad.
+- Una tercera variable puede explicar ambas.
+- Un coeficiente global puede ocultar relaciones por segmento.
+
+## El cuarteto de Anscombe
+
+Cuatro datasets con la misma media, varianza y correlación, pero formas muy distintas.
+
+> Siempre visualiza antes de concluir. El número no reemplaza al gráfico.
+
+**Moraleja:** la estadística descriptiva es el mapa; el gráfico es el territorio.
+
+## Tablas cruzadas y agrupaciones
+
+```python
+pd.crosstab(df["plan"], df["churn"], normalize="index")
+
+resumen = (
+    df.groupby("plan")
+      .agg(
+          clientes=("cliente_id", "count"),
+          churn_rate=("churn", "mean"),
+          uso_promedio=("uso_mensual_pct", "mean"),
+          tickets_promedio=("tickets_soporte", "mean"),
+      )
+      .sort_values("churn_rate", ascending=False)
+)
+print(resumen)
+```
+
+## Segmentos de negocio
+
+Segmenta por variables que el negocio pueda accionar:
+
+- **Producto o plan:** lo que compra.
+- **Canal:** cómo interactúa.
+- **Región:** dónde está.
+- **Cohorte:** cuándo llegó.
+- **Comportamiento:** uso, tickets, frecuencia.
+
+Un segmento útil es **distinto**, **medible** y **accionable**.
+
+## De hallazgo a hipótesis
+
+Una hipótesis accionable tiene cuatro partes:
+
+1. **Observación:** “Los clientes del plan Básico cancelan más”.
+2. **Explicación propuesta:** “Podría deberse a menor uso percibido”.
+3. **Prueba:** “Comparar churn por nivel de uso dentro del plan”.
+4. **Acción:** “Probar una campaña de activación para nuevos clientes Básico”.
+
+Sin prueba y acción, es solo una opinión.
+
+## Priorización impacto/esfuerzo
+
+| | Bajo esfuerzo | Alto esfuerzo |
+| :--- | :--- | :--- |
+| **Alto impacto** | Quick wins | Proyectos estratégicos |
+| **Bajo impacto** | Rellenos | Evitar |
+
+Pregunta clave: **¿qué hipótesis, si se confirma, cambiaría una decisión esta semana?**
+
+## Ejercicio guiado
+
+Con el dataset de clientes:
+
+1. Calcula la tasa de churn por plan y por rango de uso.
+2. Compara uso y tickets entre quienes cancelan y quienes no.
+3. Construye una tabla cruzada plan × churn.
+4. Identifica dos segmentos con comportamientos distintos.
+5. Formula cinco hipótesis con las cuatro partes.
+6. Ubícalas en la matriz impacto/esfuerzo.
+
+## Actividad del módulo
+
+### Del dato a la hipótesis
+
+- Tres hallazgos principales
+- Cinco hipótesis priorizadas
+- Memo de una página
+
+[[Ver actividad completa](../../actividades/modulo-03/)]{.button}
+
+::: {.notes}
+Revisa una hipótesis y pregúntale al autor: “¿Qué dato te haría rechazarla?”. Si no puede responder, la hipótesis no es falsable. Ese es el criterio central de la actividad.
+:::
+
+## Ideas clave
+
+- El análisis bivariado responde preguntas de relación, no de causa.
+- La correlación puede ocultar segmentos y terceras variables.
+- Un segmento debe ser distinto, medible y accionable.
+- Una hipótesis sin prueba ni acción no es útil para decidir.
+
+## Próxima sesión
+
+### Módulo 4 · Visualización
+
+- Principios de visualización efectiva
+- Elección de gráficos
+- Color, ejes y anotaciones
+- Comunicación de hallazgos
+
+## Referencias
+
+- Wheelan, C. *Naked Statistics*.
+- Anscombe's quartet
+- Pandas · Group by

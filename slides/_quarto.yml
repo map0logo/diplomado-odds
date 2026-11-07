@@ -1,0 +1,45 @@
+project:
+  type: default
+  output-dir: ../docs/presentaciones
+  render:
+    - "modulo-*/*.qmd"
+
+format:
+  clean-revealjs:
+    embed-resources: true
+    slide-number: true
+    footer: "Diplomado ODD · Universidad de Los Andes"
+    lang: es
+    code-overflow: wrap
+    include-in-header:
+      text: |
+        <style>
+        .reveal section[data-background-color] h1,
+        .reveal section[data-background-color] h2,
+        .reveal section[data-background-color] h3,
+        .reveal section[data-background-color] p,
+        .reveal section[data-background-color] li,
+        .reveal section[data-background-color] strong {
+          color: #ffffff !important;
+        }
+        .reveal section[data-background-color] .alert {
+          color: #f6c453 !important;
+        }
+        .reveal pre code {
+          font-size: 0.72em;
+          line-height: 1.35;
+        }
+        .reveal section[data-background-color] .footer {
+          color: rgba(255, 255, 255, 0.65) !important;
+        }
+        .reveal section[data-background-color] .slide-number {
+          color: rgba(255, 255, 255, 0.75) !important;
+        }
+        .reveal .footer {
+          font-size: 0.38em;
+          color: #777777;
+        }
+        </style>
+
+execute:
+  enabled: false

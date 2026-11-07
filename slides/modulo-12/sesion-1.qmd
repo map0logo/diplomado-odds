@@ -1,0 +1,161 @@
+---
+title: "Módulo 12 · Sesión 1"
+subtitle: "Storytelling con datos"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Los datos no hablan solos
+2. Audiencia y mensaje clave
+3. Estructura: situación, complicación, resolución
+4. Diseño de diapositivas
+5. Visualización persuasiva y honesta
+6. Entrega y manejo de preguntas
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Definir audiencia, mensaje y llamado a la acción.
+- Estructurar una narrativa de datos en cinco diapositivas.
+- Diseñar diapositivas con una idea por slide.
+- Presentar con claridad y responder preguntas difíciles.
+
+## Los datos no hablan solos
+
+Un análisis se convierte en decisión cuando:
+
+- Alguien lo entiende.
+- Alguien confía en él.
+- Alguien sabe qué hacer.
+
+La narrativa no es adornar: es ordenar la evidencia para que la decisión sea inevitable.
+
+> Si el comité recuerda un número pero no la acción, la historia falló.
+
+## Audiencia y mensaje clave
+
+Antes de diseñar, responde:
+
+- ¿Quién decide?
+- ¿Qué sabe del tema?
+- ¿Qué le preocupa?
+- ¿Qué necesita para decidir?
+- ¿Qué acción quieres?
+
+Escribe el mensaje clave en **una frase de menos de 20 palabras**.
+
+## Estructura narrativa
+
+| Parte | Pregunta | Ejemplo |
+| :--- | :--- | :--- |
+| **Situación** | ¿Dónde estamos? | Churn estable en 8 % |
+| **Complicación** | ¿Qué cambió? | Subió a 12 % en el plan Básico |
+| **Resolución** | ¿Qué proponemos? | Campaña de activación y ajuste de onboarding |
+
+No empieces por la metodología. Empieza por la tensión que requiere una decisión.
+
+## Diseño de diapositivas
+
+- Una idea por diapositiva.
+- Título con mensaje, no con tema.
+- Un gráfico principal, no cinco.
+- Texto mínimo; el detalle va en el anexo.
+- Contraste y jerarquía.
+- Consistencia visual.
+
+**Antes:** “Resultados del modelo”.
+**Después:** “El plan Básico explica 62 % del churn total”.
+
+## Visualización persuasiva y honesta
+
+Técnicas legítimas:
+
+- Resaltar el dato clave.
+- Ordenar por magnitud.
+- Anotar el contexto.
+- Comparar contra una referencia.
+- Usar small multiples.
+
+Límites:
+
+- No truncar ejes para exagerar.
+- No ocultar incertidumbre.
+- No seleccionar períodos convenientes.
+- No confundir correlación con causa.
+
+## Entrega
+
+- Empieza con la conclusión.
+- Habla más lento de lo que crees.
+- Usa pausas para enfatizar.
+- Mira a la audiencia, no a la pantalla.
+- Prepara una versión de 3 minutos y otra de 10.
+- Termina con una petición concreta.
+
+> La diapositiva es un apoyo; tú eres la historia.
+
+## Manejo de preguntas
+
+- Escucha completa antes de responder.
+- Repite la pregunta para confirmar.
+- Responde con evidencia y reconoce límites.
+- Si no sabes, dilo y propone cómo averiguarlo.
+- No te pongas defensivo.
+- Ten un anexo con detalles técnicos.
+
+## Ejercicio guiado
+
+Construye una historia de cinco diapositivas:
+
+1. Contexto y decisión.
+2. Complicación.
+3. Evidencia principal.
+4. Recomendación.
+5. Ética, riesgos y llamado a la acción.
+
+Ensaya en 3 minutos y recibe retroalimentación.
+
+## Actividad del módulo
+
+### Data story y comité de ética
+
+- Deck de 5 diapositivas
+- Checklist ética
+- Pitch de 3 minutos
+
+[[Ver actividad completa](../../actividades/modulo-12/)]{.button}
+
+::: {.notes}
+Haz una práctica de 3 minutos por participante. Cronometra y da una sola mejora por persona: claridad del mensaje, evidencia o llamado a la acción. Evita comentarios genéricos.
+:::
+
+## Ideas clave
+
+- La narrativa ordena la evidencia para facilitar una decisión.
+- Audiencia y mensaje clave se definen antes del diseño.
+- Situación, complicación y resolución es una estructura robusta.
+- La persuasión es compatible con la honestidad.
+
+## Próxima sesión
+
+### Ética, presentación final y hoja de ruta
+
+- Privacidad y consentimiento
+- Transparencia y equidad
+- Gobernanza
+- Presentación final y cierre
+
+## Referencias
+
+- *Storytelling with Data*
+- Data Ethics Canvas · ODI
+- *Fairness and Machine Learning*

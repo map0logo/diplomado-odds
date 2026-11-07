@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Diplomado ODD · identidad visual
+   ========================================================================== */
+
+:root {
+  --odd-teal: #107895;
+  --odd-teal-soft: #e6f2f5;
+  --odd-amber: #f2b134;
+  --odd-brick: #9a2515;
+  --odd-ink: #131516;
+  --odd-border: rgba(19, 21, 22, 0.12);
+  --odd-shadow: 0 10px 30px rgba(19, 21, 22, 0.08);
+}
+
+[data-md-color-scheme="slate"] {
+  --odd-teal: #5bc8dd;
+  --odd-teal-soft: rgba(91, 200, 221, 0.12);
+  --odd-amber: #f6c453;
+  --odd-brick: #e88a7b;
+  --odd-border: rgba(255, 255, 255, 0.14);
+  --odd-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.md-grid {
+  max-width: 1280px;
+}
+
+/* Portada ----------------------------------------------------------------- */
+
+.odd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 2.2rem 0 1rem;
+}
+
+.odd-eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--odd-teal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.odd-hero h1 {
+  margin: 0.2rem 0 1rem;
+  font-size: clamp(2.15rem, 4.6vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.odd-lead {
+  max-width: 46rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.odd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.odd-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.odd-stat {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--odd-border);
+  border-radius: 0.9rem;
+  background: var(--md-default-bg-color);
+  box-shadow: var(--odd-shadow);
+}
+
+.odd-stat strong {
+  display: block;
+  color: var(--odd-teal);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.odd-stat span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* Secciones --------------------------------------------------------------- */
+
+.odd-section {
+  margin-top: 3.2rem;
+}
+
+.odd-section > h2 {
+  margin-bottom: 0.4rem;
+}
+
+.odd-section-lead {
+  max-width: 52rem;
+  margin-top: 0;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Píldoras de metadatos --------------------------------------------------- */
+
+.odd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.7rem 0 1.4rem;
+}
+
+.odd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid var(--odd-border);
+  border-radius: 999px;
+  background: var(--odd-teal-soft);
+  color: var(--odd-teal);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+[data-md-color-scheme="slate"] .odd-pill {
+  color: var(--odd-teal);
+}
+
+/* Tarjetas de docentes ---------------------------------------------------- */
+
+.odd-teachers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.odd-teacher {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--odd-border);
+  border-radius: 0.9rem;
+  background: var(--md-default-bg-color);
+}
+
+.odd-teacher__avatar {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--odd-teal), #0b566b);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.odd-teacher h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+}
+
+.odd-teacher p {
+  margin: 0.2rem 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.odd-teacher a {
+  font-size: 0.82rem;
+}
+
+/* Avisos y bloques -------------------------------------------------------- */
+
+.odd-note {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--odd-amber);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--odd-amber) 12%, transparent);
+}
+
+.odd-note p {
+  margin: 0.25rem 0;
+}
+
+.odd-route {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.odd-route__step {
+  position: relative;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--odd-border);
+  border-radius: 0.9rem;
+  background: var(--md-default-bg-color);
+}
+
+.odd-route__step span {
+  color: var(--odd-teal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.odd-route__step h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+.odd-route__step p {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* Ajustes responsive ------------------------------------------------------ */
+
+@media screen and (max-width: 900px) {
+  .odd-hero {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    padding-top: 1rem;
+  }
+
+  .odd-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .odd-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .odd-hero h1 {
+    font-size: 2.15rem;
+  }
+}
+
+/* Tablas y detalles ------------------------------------------------------- */
+
+.md-typeset table:not([class]) {
+  font-size: 0.78rem;
+}
+
+@media screen and (max-width: 700px) {
+  .md-typeset table:not([class]) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rubric-table table,
+  .rubric-table thead,
+  .rubric-table tbody,
+  .rubric-table tr,
+  .rubric-table th,
+  .rubric-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .rubric-table thead {
+    display: none;
+  }
+
+  .rubric-table tr {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--odd-border);
+    border-radius: 0.65rem;
+    background: var(--md-default-bg-color);
+  }
+
+  .rubric-table td {
+    padding: 0.3rem 0;
+    border: none;
+  }
+
+  .rubric-table td:nth-child(2)::before,
+  .rubric-table td:nth-child(3)::before {
+    display: block;
+    margin: 0.45rem 0 0.2rem;
+    color: var(--odd-teal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .rubric-table td:nth-child(2)::before {
+    content: "Logro alto (4–3)";
+  }
+
+  .rubric-table td:nth-child(3)::before {
+    content: "Logro bajo (2–1)";
+  }
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.8rem;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--odd-teal);
+}

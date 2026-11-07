@@ -1,0 +1,189 @@
+---
+title: "Módulo 01 · Sesión 2"
+subtitle: "Lógica, funciones y automatización"
+author:
+  - name: "Prof. Vanessa Ramírez"
+    email: "vanesa.alex1997@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Condicionales: decisiones en el código
+2. Bucles: repetir sin copiar
+3. Listas y diccionarios: representar registros
+4. Funciones: encapsular lógica
+5. Ejercicio guiado: comisiones y alertas
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Escribir condicionales para implementar reglas de negocio.
+- Recorrer colecciones con bucles y acumular resultados.
+- Representar registros con listas y diccionarios.
+- Crear funciones con parámetros, retorno y documentación.
+- Validar datos antes de procesarlos.
+
+## Recap: lo que ya sabes
+
+```python
+nombre = "Ana"
+salario = 1850.50
+bono = 0.10
+total = salario * (1 + bono)
+print(f"{nombre}: {total:.2f}")
+```
+
+Hoy pasaremos de una instrucción aislada a un **programa que toma decisiones y repite tareas**.
+
+## Condicionales
+
+```python
+monto = 12500
+meta = 10000
+
+if monto > meta:
+    comision = monto * 0.05
+elif monto == meta:
+    comision = monto * 0.03
+else:
+    comision = monto * 0.03
+
+print(f"Comisión: {comision:.2f}")
+```
+
+- `if` evalúa una condición.
+- `elif` permite casos intermedios.
+- `else` cubre el resto.
+- La indentación define el bloque.
+
+## Bucles
+
+```python
+ventas = [12500, 8200, 15800, 6400]
+total = 0
+
+for monto in ventas:
+    total += monto
+    print(f"Venta: {monto:,.0f}")
+
+print(f"Total: {total:,.0f}")
+print(f"Promedio: {total / len(ventas):,.2f}")
+```
+
+- `for` recorre una colección.
+- `while` repite mientras se cumpla una condición.
+- Cuidado con los bucles infinitos y los índices fuera de rango.
+
+## Listas y diccionarios
+
+```python
+ventas = [
+    {"vendedor": "Ana", "monto": 12500, "meta": 10000, "dias_vencido": 0},
+    {"vendedor": "Luis", "monto": 8200, "meta": 10000, "dias_vencido": 12},
+]
+
+for venta in ventas:
+    print(venta["vendedor"], venta["monto"])
+```
+
+- Una **lista** mantiene orden y permite recorrer.
+- Un **diccionario** representa un registro con campos nombrados.
+- Una lista de diccionarios es una tabla simple.
+
+## Funciones
+
+```python
+def calcular_comision(monto, meta):
+    """Devuelve la comisión según la regla de negocio."""
+    if monto <= 0:
+        return 0
+    if monto > meta:
+        return monto * 0.05
+    return monto * 0.03
+
+print(calcular_comision(12500, 10000))
+print(calcular_comision(8200, 10000))
+```
+
+Ventajas: reutilización, pruebas, claridad y menor duplicación.
+
+## De script a automatización
+
+Todo script confiable sigue un ciclo:
+
+1. **Entrada:** recibe datos y valida su estructura.
+2. **Proceso:** aplica reglas y calcula resultados.
+3. **Salida:** genera un reporte legible y verificable.
+4. **Registro:** deja rastro de errores y decisiones.
+
+> Automatizar no es escribir más código: es eliminar trabajo repetitivo sin perder control.
+
+## Errores comunes
+
+| Error | Consecuencia | Prevención |
+| :--- | :--- | :--- |
+| No validar montos negativos | Comisiones absurdas | Validar al inicio |
+| Usar `=` en lugar de `==` | Asignación en vez de comparación | Revisar condiciones |
+| Modificar una lista mientras se recorre | Resultados inconsistentes | Copiar o construir otra lista |
+| Funciones sin retorno | `None` inesperado | Usar `return` explícito |
+| No probar casos límite | Errores en producción | Probar 0, meta exacta, negativos |
+
+## Ejercicio guiado
+
+Implementa y prueba:
+
+```python
+def estado_cobranza(dias):
+    if dias == 0:
+        return "Al día"
+    if dias <= 30:
+        return "En riesgo"
+    return "Crítico"
+
+for dias in [0, 12, 30, 31]:
+    print(dias, estado_cobranza(dias))
+```
+
+Luego intégralo al reporte de ventas y agrega una alerta por vendedor.
+
+## Actividad del módulo
+
+### Automatiza un reporte operativo
+
+- Funciones de comisión y cobranza
+- Validación de registros inválidos
+- Reporte de texto y totales
+
+[[Ver actividad completa](../../actividades/modulo-01/)]{.button}
+
+::: {.notes}
+Haz una revisión rápida de la función de comisión: pide a dos participantes que lean su código y expliquen los casos límite. Si hay tiempo, muestra cómo guardar el reporte con `open(..., "w")`.
+:::
+
+## Ideas clave
+
+- Los condicionales convierten reglas de negocio en código.
+- Los bucles eliminan la copia y el error manual.
+- Las funciones hacen el código reutilizable y testeable.
+- Validar es parte del programa, no un extra.
+
+## Próxima sesión
+
+### Módulo 2 · Pandas
+
+- Series y DataFrames
+- Carga de datos desde CSV y Excel
+- Inspección y filtros
+- Limpieza y transformación
+
+## Referencias
+
+- Documentación de Python: estructuras de control y funciones
+- Google Colab
+- *Automate the Boring Stuff with Python*

@@ -1,0 +1,189 @@
+---
+title: "Módulo 08 · Sesión 2"
+subtitle: "Construcción y publicación con Streamlit"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Streamlit en 10 minutos
+2. Componentes básicos
+3. Layout y filtros
+4. Caché y rendimiento
+5. Publicación
+6. Pruebas con usuarios
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Construir una app básica con Streamlit.
+- Integrar métricas, gráficos y filtros.
+- Mejorar el rendimiento con caché.
+- Publicar la app en Streamlit Community Cloud.
+- Validarla con usuarios reales.
+
+## Streamlit en 10 minutos
+
+```python
+import streamlit as st
+
+st.set_page_config(page_title="Ventas", layout="wide")
+st.title("Dashboard de ventas")
+st.caption("Actualizado al último cierre semanal")
+
+st.metric("Ventas", "$1.2M", "+8.4 %")
+st.metric("Margen", "32 %", "-1.2 pp")
+```
+
+Ejecuta localmente:
+
+```bash
+streamlit run app.py
+```
+
+Streamlit vuelve a ejecutar el script en cada interacción.
+
+## Componentes básicos
+
+```python
+import plotly.express as px
+
+st.dataframe(df.head(20))
+st.metric("Ticket promedio", f"${ticket:.2f}", delta="+3.1 %")
+
+fig = px.line(ventas, x="fecha", y="ventas", color="canal")
+st.plotly_chart(fig, use_container_width=True)
+
+opcion = st.selectbox("Región", ["Todas", "Centro", "Norte", "Sur"])
+```
+
+- `st.metric` para KPIs.
+- `st.dataframe` para tablas.
+- `st.plotly_chart` para gráficos interactivos.
+- `st.selectbox`, `st.multiselect`, `st.date_input` para filtros.
+
+## Layout y filtros
+
+```python
+with st.sidebar:
+    st.header("Filtros")
+    region = st.multiselect("Región", df["region"].unique())
+    canal = st.selectbox("Canal", ["Todos"] + list(df["canal"].unique()))
+    fechas = st.date_input("Período", [inicio, fin])
+
+filtrado = df[
+    df["region"].isin(region if region else df["region"].unique())
+    & (df["canal"].isin([canal] if canal != "Todos" else df["canal"].unique()))
+]
+```
+
+Mantén los filtros visibles y muestra el estado actual.
+
+## Caché y rendimiento
+
+```python
+@st.cache_data
+def cargar_datos(ruta):
+    return pd.read_csv(ruta, parse_dates=["fecha"])
+
+@st.cache_data
+def calcular_kpis(df):
+    return df.groupby("region").agg(
+        ventas=("ventas", "sum"),
+        margen=("margen", "mean"),
+    )
+```
+
+- La caché evita recalcular en cada interacción.
+- No cachees datos que cambian en tiempo real.
+- Limpia la caché si cambias la lógica.
+
+## Publicación
+
+1. Sube el proyecto a GitHub.
+2. Entra a [share.streamlit.io](https://share.streamlit.io/).
+3. Conecta el repositorio y selecciona `app.py`.
+4. Configura dependencias en `requirements.txt`.
+5. Usa `st.secrets` para credenciales, nunca en el código.
+6. Prueba la URL pública en otro dispositivo.
+
+## Pruebas con usuarios
+
+Pide a un usuario que:
+
+1. Responda tres preguntas usando el dashboard.
+2. Diga en voz alta qué busca y qué no encuentra.
+3. Intente cambiar un filtro y volver al estado inicial.
+4. Explique qué acción tomaría.
+
+Registra:
+
+- Tiempo para responder.
+- Errores de interpretación.
+- Ajustes necesarios.
+
+## Ejemplo de app {.smaller}
+
+```python
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+st.set_page_config(page_title="Ventas RetailMax", layout="wide")
+st.title("Ventas semanales")
+df = pd.read_csv("ventas_semanales.csv", parse_dates=["fecha"])
+
+with st.sidebar:
+    region = st.multiselect("Región", sorted(df["region"].unique()))
+
+filtrado = df[df["region"].isin(region)] if region else df
+st.metric("Ventas", f"${filtrado['ventas'].sum():,.0f}")
+
+fig = px.line(filtrado.groupby("fecha", as_index=False)["ventas"].sum(),
+              x="fecha", y="ventas")
+st.plotly_chart(fig, use_container_width=True)
+```
+
+## Actividad del módulo
+
+### Dashboard ejecutivo de ventas
+
+- App publicada
+- Repositorio y README
+- Prueba de usabilidad
+
+[[Ver actividad completa](../../actividades/modulo-08/)]{.button}
+
+::: {.notes}
+Recuerda que la app debe publicarse antes de la entrega. Si alguien tiene problemas con Community Cloud, que documente el error y use una alternativa local con instrucciones claras. La reproducibilidad también se evalúa.
+:::
+
+## Ideas clave
+
+- Streamlit permite pasar de notebook a app con poco código.
+- Los filtros y la caché mejoran la experiencia.
+- Publicar es parte del entregable, no un extra.
+- La prueba con usuarios revela lo que el diseñador no ve.
+
+## Próxima sesión
+
+### Módulo 9 · Técnicas avanzadas
+
+- Segmentación con K-Means
+- RFM y perfilamiento
+- Sistemas de recomendación
+- Selección de técnicas
+
+## Referencias
+
+- Streamlit · Documentation
+- Streamlit · App Gallery
+- Plotly · Express

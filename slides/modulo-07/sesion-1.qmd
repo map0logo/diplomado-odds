@@ -1,0 +1,146 @@
+---
+title: "Módulo 07 · Sesión 1"
+subtitle: "Componentes y exploración de series temporales"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Por qué el tiempo importa?
+2. Componentes: tendencia, estacionalidad, ciclos y ruido
+3. Visualizar una serie
+4. Descomposición
+5. Estacionariedad y transformaciones
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar por qué una serie temporal requiere métodos distintos.
+- Identificar tendencia, estacionalidad, ciclos y ruido.
+- Descomponer una serie e interpretar sus componentes.
+- Evaluar estacionariedad y aplicar transformaciones básicas.
+
+## ¿Por qué el tiempo importa?
+
+En datos transversales, las observaciones son (idealmente) independientes. En una serie temporal, **el pasado informa el futuro**:
+
+- Autocorrelación.
+- Tendencias.
+- Estacionalidad.
+- Cambios de régimen.
+
+Ignorar el tiempo produce pronósticos que parecen razonables pero fallan en la práctica.
+
+## Componentes de una serie
+
+| Componente | Qué es | Ejemplo |
+| :--- | :--- | :--- |
+| **Tendencia** | Dirección de largo plazo | Crecimiento sostenido de demanda |
+| **Estacionalidad** | Patrón que se repite en un período fijo | Pico de ventas en diciembre |
+| **Ciclo** | Fluctuación de largo plazo no fija | Ciclo económico |
+| **Ruido** | Variación irregular | Eventos aleatorios |
+
+> La estacionalidad se repite; el ciclo no tiene una frecuencia fija.
+
+## Visualizar una serie
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+demanda = pd.read_csv("demanda.csv", parse_dates=["fecha"])
+demanda = demanda.set_index("fecha")
+
+fig, ax = plt.subplots(figsize=(10, 4.5))
+demanda["demanda"].plot(ax=ax, color="#107895")
+ax.set_title("La demanda crece y tiene un pico estacional anual", loc="left")
+ax.set_ylabel("Unidades")
+ax.grid(axis="y", alpha=0.3)
+plt.show()
+```
+
+Siempre grafica antes de modelar.
+
+## Descomposición
+
+```python
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+resultado = seasonal_decompose(
+    demanda["demanda"], model="additive", period=12
+)
+resultado.plot()
+```
+
+- **Aditiva:** los componentes se suman; la estacionalidad tiene amplitud constante.
+- **Multiplicativa:** los componentes se multiplican; la amplitud crece con el nivel.
+- Prueba ambas y elige la que tenga sentido de negocio.
+
+## Estacionariedad
+
+Una serie es estacionaria cuando su media, varianza y autocorrelación no cambian con el tiempo.
+
+- Muchos modelos clásicos suponen estacionariedad.
+- La tendencia y la estacionalidad la rompen.
+- Transformaciones: diferenciación, logaritmo, media móvil.
+
+```python
+from statsmodels.tsa.stattools import adfuller
+
+resultado = adfuller(demanda["demanda"].dropna())
+print("p-value:", resultado[1])
+```
+
+Un p-value bajo sugiere estacionariedad; interpreta con contexto.
+
+## Errores al leer series
+
+- **Serie demasiado corta:** no alcanza para estimar estacionalidad.
+- **Definiciones cambiantes:** el dato no significa lo mismo en todo el período.
+- **Outliers no tratados:** distorsionan tendencia y pronóstico.
+- **Cambios de régimen:** pandemia, regulación, competencia.
+- **Confundir estacionalidad con tendencia.**
+
+## Actividad del módulo
+
+### Pronóstico de demanda
+
+- Exploración y descomposición
+- Modelos y backtesting
+- Recomendación de inventario
+
+[[Ver actividad completa](../../actividades/modulo-07/)]{.button}
+
+::: {.notes}
+Pide que describan la serie en una frase antes de usar cualquier modelo: “crece, tiene pico en diciembre y un outlier en 2023”. Si no pueden, aún no la entienden.
+:::
+
+## Ideas clave
+
+- El tiempo introduce dependencia y cambia el enfoque de modelado.
+- Los componentes se identifican visualizando y descomponiendo.
+- La estacionalidad se repite; el ciclo es irregular.
+- La estacionariedad es un supuesto que se evalúa, no se asume.
+
+## Próxima sesión
+
+### Modelos de pronóstico y escenarios
+
+- Medias móviles y suavizamiento
+- Holt-Winters
+- ARIMA/SARIMA
+- Backtesting e intervalos
+
+## Referencias
+
+- Hyndman, R. *Forecasting: Principles and Practice*
+- Statsmodels · Time Series Analysis
+- Prophet · Documentation

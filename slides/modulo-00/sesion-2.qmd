@@ -1,0 +1,154 @@
+---
+title: "Módulo 00 · Sesión 2"
+subtitle: "Del dato a la decisión"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. El ecosistema de datos y sus capas
+2. El ciclo de vida del dato
+3. Los cuatro tipos de análisis
+4. Madurez data-driven y hoja de ruta
+5. Cierre de la actividad del módulo
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Describir las capas del ecosistema de datos y sus interacciones.
+- Explicar el ciclo de vida del dato y los puntos donde suele romperse.
+- Distinguir análisis descriptivo, diagnóstico, predictivo y prescriptivo.
+- Usar un marco de madurez para priorizar acciones.
+
+## Recap de la sesión anterior
+
+- Data-driven es una forma de decidir, no una herramienta.
+- La madurez tiene dimensiones y no se compra.
+- El liderazgo y la cultura son condiciones necesarias.
+
+> Hoy bajamos de la definición al funcionamiento: ¿cómo fluye el dato y dónde se convierte en decisión?
+
+# Bloque 1 · El ecosistema de datos {background-color="#107895"}
+
+## Las capas del ecosistema
+
+| Capa | Propósito | Ejemplos |
+| :--- | :--- | :--- |
+| **Fuentes** | Capturar el dato | CRM, ERP, web, sensores, encuestas |
+| **Ingesta** | Mover y preparar | ETL/ELT, APIs, archivos, streaming |
+| **Almacenamiento** | Persistir y organizar | Data warehouse, data lake, bases operacionales |
+| **Gobierno** | Asegurar calidad y uso | Catálogo, linaje, accesos, políticas |
+| **Analítica** | Analizar y modelar | BI, notebooks, modelos, experimentación |
+| **Consumo** | Habilitar la acción | Dashboards, apps, alertas, decisiones |
+
+## El ciclo de vida del dato
+
+| Etapa | Pregunta clave |
+| :--- | :--- |
+| **Captura** | ¿Qué dato necesitamos y con qué calidad? |
+| **Integración** | ¿Cómo lo unimos sin perder contexto? |
+| **Almacenamiento** | ¿Dónde vive y quién puede acceder? |
+| **Análisis** | ¿Qué pregunta responde y con qué método? |
+| **Comunicación** | ¿Cómo se presenta a quien decide? |
+| **Acción** | ¿Qué decisión habilita y cómo se mide? |
+
+## ¿Dónde se rompe el ciclo?
+
+- **Captura:** se mide lo que es fácil, no lo que importa.
+- **Integración:** cada área tiene su versión de la verdad.
+- **Almacenamiento:** no hay dueño, linaje ni control de acceso.
+- **Análisis:** se responde la pregunta equivocada con precisión.
+- **Comunicación:** el hallazgo no llega o no se entiende.
+- **Acción:** no se decide nada y el ciclo no aprende.
+
+> Un ecosistema maduro no es el que tiene más piezas, sino el que cierra el ciclo.
+
+# Bloque 2 · Tipos de análisis y madurez {background-color="#107895"}
+
+## Cuatro tipos de análisis
+
+| Tipo | Pregunta | Producto | Ejemplo |
+| :--- | :--- | :--- | :--- |
+| **Descriptivo** | ¿Qué pasó? | Reportes, KPIs | Ventas por región |
+| **Diagnóstico** | ¿Por qué pasó? | Explicaciones, hipótesis | Caída por cambio de checkout |
+| **Predictivo** | ¿Qué podría pasar? | Pronósticos, probabilidades | Churn probable |
+| **Prescriptivo** | ¿Qué deberíamos hacer? | Recomendaciones, optimización | Mix de producción óptimo |
+
+Los tipos se acumulan: no se puede prescribir sin predecir y no se puede predecir sin describir.
+
+## La escalera de valor
+
+1. **Reportar:** saber qué pasó, con datos confiables.
+2. **Explicar:** entender causas y relaciones.
+3. **Predecir:** anticipar comportamientos y demanda.
+4. **Prescribir:** elegir la mejor acción bajo restricciones.
+5. **Aprender:** medir el efecto y actualizar el sistema.
+
+> Cada peldaño requiere capacidades distintas. Saltarse pasos suele producir soluciones frágiles.
+
+## Seis dimensiones de madurez
+
+| Dimensión | Pregunta de diagnóstico |
+| :--- | :--- |
+| **Estrategia y liderazgo** | ¿Los datos están en la agenda y tienen sponsor? |
+| **Datos y calidad** | ¿Hay fuentes confiables y dueños? |
+| **Tecnología** | ¿El ecosistema permite integrar y escalar? |
+| **Talento y cultura** | ¿Las personas saben usar y cuestionar datos? |
+| **Gobernanza y ética** | ¿Hay políticas, accesos y controles? |
+| **Uso en decisiones** | ¿Las decisiones se documentan con evidencia? |
+
+## Hoja de ruta de 90 días
+
+Para cada acción define:
+
+- **Problema:** qué brecha resuelve.
+- **Acción:** qué se hará concretamente.
+- **Responsable:** quién lidera.
+- **Indicador:** cómo se sabrá si funcionó.
+- **Hito:** cuándo se revisa.
+
+Regla práctica: **dos o tres acciones bien ejecutadas** valen más que un plan de veinte.
+
+## Actividad del módulo
+
+### Diagnóstico de madurez data-driven
+
+- Puntúa las seis dimensiones con evidencia.
+- Construye un radar de madurez.
+- Propón una hoja de ruta de 90 días.
+
+[[Ver actividad completa](../../actividades/modulo-00/)]{.button}
+
+::: {.notes}
+Recuerda que la actividad pide evidencia, no opiniones. Sugiere que cada puntaje tenga al menos una cita, documento u observación. Pide que identifiquen el riesgo de implementación más probable.
+:::
+
+## Ideas clave
+
+- El ecosistema de datos es un sistema sociotécnico, no solo una arquitectura.
+- El ciclo de vida se rompe con más frecuencia en las personas y los procesos que en la tecnología.
+- Los tipos de análisis se acumulan y se eligen según la decisión.
+- La madurez se diagnostica con evidencia y se mejora con prioridades.
+
+## Próxima sesión
+
+### Módulo 1 · Fundamentos de Python
+
+- Primeros pasos con Python y Google Colab
+- Variables, tipos y operadores
+- Errores y depuración
+- Tu primer programa útil
+
+## Referencias
+
+- DAMA International. *DAMA-DMBOK*.
+- Davenport, T. y Harris, J. *Competing on Analytics*.
+- McKinsey & Company. *The data-driven enterprise of 2025*.

@@ -1,0 +1,157 @@
+---
+title: "Módulo 07 · Sesión 2"
+subtitle: "Modelos de pronóstico y escenarios"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Línea base: naive y media móvil
+2. Holt-Winters
+3. ARIMA/SARIMA
+4. Backtesting
+5. Intervalos y escenarios
+6. De pronóstico a decisión
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Construir líneas base de pronóstico.
+- Aplicar Holt-Winters y ARIMA/SARIMA.
+- Evaluar pronósticos con backtesting.
+- Comunicar intervalos y escenarios para decidir.
+
+## Línea base
+
+Antes de un modelo complejo, prueba lo simple:
+
+| Método | Regla |
+| :--- | :--- |
+| **Naive** | El próximo valor es el último observado |
+| **Naive estacional** | El próximo valor es el mismo mes del año anterior |
+| **Media móvil** | Promedio de las últimas k observaciones |
+
+Si un modelo sofisticado no supera la línea base, no justifica su complejidad.
+
+## Holt-Winters
+
+Descompone la serie en:
+
+- **Nivel:** valor base.
+- **Tendencia:** dirección.
+- **Estacionalidad:** patrón repetido.
+
+```python
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
+modelo = ExponentialSmoothing(
+    train,
+    trend="add",
+    seasonal="add",
+    seasonal_periods=12,
+).fit()
+
+pronostico = modelo.forecast(6)
+```
+
+Útil para series con tendencia y estacionalidad estables.
+
+## ARIMA/SARIMA
+
+Componentes:
+
+- **AR (p):** usa valores pasados.
+- **I (d):** diferenciación para estacionariedad.
+- **MA (q):** usa errores pasados.
+- **SARIMA:** añade estacionalidad.
+
+```python
+from statsmodels.tsa.arima.model import ARIMA
+
+modelo = ARIMA(train, order=(1, 1, 1)).fit()
+pronostico = modelo.forecast(6)
+```
+
+`auto-ARIMA` busca órdenes automáticamente, pero valida con backtesting.
+
+## Backtesting
+
+Un solo corte train/test puede engañar. El **backtesting** evalúa varios orígenes:
+
+```python
+from sklearn.metrics import mean_absolute_error
+
+errores = []
+for corte in range(36, 48):
+    train = serie[:corte]
+    test = serie[corte:corte+1]
+    pred = modelo_entrenado(train).forecast(1)
+    errores.append(mean_absolute_error(test, pred))
+```
+
+Métricas: MAE, RMSE, MAPE. Compara siempre contra la línea base.
+
+## Intervalos y escenarios
+
+Un pronóstico puntual es una ilusión de certeza. Comunica:
+
+- **Intervalo de confianza:** rango esperado bajo el modelo.
+- **Escenario base:** supuestos normales.
+- **Escenario optimista/pesimista:** cambios de demanda, precio o capacidad.
+- **Punto de ruptura:** qué tendría que pasar para invalidar el plan.
+
+> La decisión no es “cuál será la demanda”, sino “cuánto inventario tolera este nivel de incertidumbre”.
+
+## De pronóstico a decisión
+
+Preguntas para el comité:
+
+1. ¿Cuál es el costo de quedarse corto?
+2. ¿Cuál es el costo de tener exceso?
+3. ¿Qué escenario estamos dispuestos a tolerar?
+4. ¿Qué señal monitoreamos para ajustar?
+5. ¿Cuándo revisamos el pronóstico?
+
+## Actividad del módulo
+
+### Pronóstico de demanda
+
+- Comparación de modelos
+- Backtesting
+- Escenarios e inventario
+
+[[Ver actividad completa](../../actividades/modulo-07/)]{.button}
+
+::: {.notes}
+Pide que presenten el pronóstico como un rango y una recomendación, no como una cifra única. Pregunta: “Si el pronóstico se equivoca 20 %, ¿qué hacemos?”. Esa respuesta es la decisión.
+:::
+
+## Ideas clave
+
+- La línea base es obligatoria.
+- Holt-Winters y ARIMA cubren muchos casos clásicos.
+- El backtesting estima el desempeño fuera de muestra.
+- La incertidumbre se comunica y se traduce en decisiones.
+
+## Próxima sesión
+
+### Módulo 8 · Dashboards
+
+- Diseño de dashboards ejecutivos
+- KPIs y jerarquía visual
+- Streamlit
+- Publicación y pruebas
+
+## Referencias
+
+- Hyndman, R. *Forecasting: Principles and Practice*
+- Statsmodels · Time Series Analysis
+- Prophet · Documentation

@@ -1,0 +1,144 @@
+---
+title: "Módulo 12 · Sesión 2"
+subtitle: "Ética, presentación final y hoja de ruta"
+author:
+  - name: "Prof. Anavelyz Pérez"
+    email: "anavelyz@gmail.com"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. Ética en datos: por qué ahora
+2. Privacidad y consentimiento
+3. Transparencia y equidad
+4. Gobernanza y regulación
+5. Presentación final
+6. Hoja de ruta personal y cierre
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Evaluar riesgos de privacidad, transparencia y equidad.
+- Aplicar una checklist ética a un proyecto de datos.
+- Presentar el proyecto final con una narrativa responsable.
+- Diseñar una hoja de ruta para seguir aprendiendo.
+
+## Ética en datos: por qué ahora
+
+Los sistemas de datos afectan personas:
+
+- Deciden quién recibe crédito, empleo o atención.
+- Priorizan recursos escasos.
+- Perfilan comportamientos.
+- Pueden amplificar desigualdades.
+
+La ética no es un obstáculo técnico; es parte de la calidad de la decisión.
+
+## Privacidad y consentimiento
+
+- **Minimización:** recoge solo lo necesario.
+- **Propósito:** usa los datos para lo que se consintió.
+- **Anonimización:** elimina o enmascara identificadores.
+- **Seguridad:** controla accesos y cifra.
+- **Retención:** elimina cuando ya no se necesita.
+- **Transparencia:** explica qué haces con los datos.
+
+> “Tenemos los datos” no significa “podemos usarlos para cualquier cosa”.
+
+## Transparencia y equidad
+
+- **Transparencia:** documenta decisiones, fuentes y límites.
+- **Explicabilidad:** permite entender una decisión individual.
+- **Equidad:** evalúa impactos por grupo.
+- **Accountability:** define quién responde.
+- **Participación:** incorpora voces afectadas.
+
+La equidad no es un único número; es una conversación con evidencia.
+
+## Gobernanza y regulación
+
+Elementos mínimos:
+
+- Políticas de datos y privacidad.
+- Roles y responsabilidades.
+- Inventario de datos y modelos.
+- Evaluaciones de impacto.
+- Auditorías y monitoreo.
+- Canal de reclamaciones.
+- Cumplimiento normativo aplicable.
+
+## Checklist ética
+
+- [ ] ¿Tenemos permiso para usar estos datos?
+- [ ] ¿Minimizamos datos personales?
+- [ ] ¿Los datos representan a los grupos afectados?
+- [ ] ¿Evaluamos sesgos y impactos diferenciados?
+- [ ] ¿Podemos explicar una decisión individual?
+- [ ] ¿Hay revisión humana para casos críticos?
+- [ ] ¿Documentamos límites y supuestos?
+- [ ] ¿Hay un responsable y un canal de apelación?
+
+## Presentación final
+
+Recuerda:
+
+- 10 diapositivas, una idea por slide.
+- Empieza por la decisión, no por la metodología.
+- Un gráfico principal por hallazgo.
+- Explicita límites y riesgos.
+- Termina con una petición concreta.
+- Anexo con detalle técnico.
+
+La evaluación considera claridad, evidencia, ética y orientación a la acción.
+
+## Hoja de ruta personal
+
+Próximos 90 días:
+
+1. Un proyecto aplicado en tu organización.
+2. Una habilidad técnica a profundizar.
+3. Una práctica de comunicación.
+4. Una comunidad o red de aprendizaje.
+5. Un hábito de documentación y ética.
+
+> El diplomado termina; la práctica de decidir con datos continúa.
+
+## Cierre del diplomado
+
+- Los datos son un medio, no un fin.
+- La calidad de la decisión importa más que la sofisticación del modelo.
+- La comunicación y la ética son parte del trabajo técnico.
+- La organización aprende cuando documenta, experimenta y ajusta.
+
+## Actividad del módulo
+
+### Data story y comité de ética
+
+- Presentación final
+- Checklist ética
+- Retroalimentación por pares
+
+[[Ver actividad completa](../../actividades/modulo-12/)]{.button}
+
+::: {.notes}
+Cierra con una ronda de compromisos: cada participante escribe una acción concreta para los próximos 30 días. Pide que la comparta con el grupo. El cierre debe ser práctico, no solo emotivo.
+:::
+
+## Ideas clave
+
+- La ética se integra al diseño, no se añade al final.
+- Privacidad, transparencia y equidad son responsabilidades compartidas.
+- La gobernanza necesita roles, políticas y monitoreo.
+- La hoja de ruta personal convierte el aprendizaje en práctica.
+
+## Referencias
+
+- Data Ethics Canvas · ODI
+- *Fairness and Machine Learning*
+- *Storytelling with Data*

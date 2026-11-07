@@ -1,0 +1,173 @@
+---
+title: "Módulo 09 · Sesión 1"
+subtitle: "Segmentación de clientes con K-Means"
+author:
+  - name: "Prof. Francisco Palm"
+    email: "fpalm@ula.ve"
+    affiliations: "Universidad de Los Andes"
+format:
+  clean-revealjs:
+    logo: "../assets/logo.svg"
+    title-logo: "../assets/logo.svg"
+---
+
+## En esta sesión
+
+1. ¿Por qué segmentar?
+2. Aprendizaje no supervisado
+3. K-Means: intuición y supuestos
+4. Escalado y selección de variables
+5. Elegir k: codo y silueta
+6. Perfilar y accionar
+
+## Resultados de aprendizaje
+
+Al finalizar la sesión, podrás:
+
+- Explicar cuándo la segmentación aporta valor de negocio.
+- Aplicar K-Means con variables escaladas.
+- Elegir el número de clusters con criterios cuantitativos y de negocio.
+- Perfilar segmentos y traducirlos en acciones comerciales.
+
+## ¿Por qué segmentar?
+
+No todos los clientes tienen el mismo valor, necesidad ni comportamiento.
+
+La segmentación permite:
+
+- Asignar presupuesto de marketing con criterio.
+- Personalizar mensajes y ofertas.
+- Detectar clientes en riesgo.
+- Diseñar productos o servicios diferenciados.
+- Evitar tratar a todos igual.
+
+> Un segmento no es un grupo estadístico: es un grupo sobre el que se puede actuar.
+
+## Aprendizaje no supervisado
+
+- No hay etiqueta objetivo.
+- Buscamos estructura en los datos.
+- El resultado se interpreta, no se valida contra una verdad única.
+- La calidad depende de las variables elegidas y del contexto.
+
+Técnicas: K-Means, jerárquico, DBSCAN, mezclas gaussianas.
+
+## K-Means: intuición
+
+1. Se eligen k centroides iniciales.
+2. Cada punto se asigna al centroide más cercano.
+3. Se recalculan los centroides.
+4. Se repite hasta converger.
+
+Supuestos y límites:
+
+- Clusters aproximadamente esféricos.
+- Sensible a la escala.
+- Sensible a outliers.
+- Hay que elegir k.
+- El resultado puede variar con la inicialización (`n_init`).
+
+## Escalado y selección de variables
+
+```python
+from sklearn.preprocessing import StandardScaler
+
+variables = ["recencia", "frecuencia", "monto"]
+X = df[variables]
+X_esc = StandardScaler().fit_transform(X)
+```
+
+- Si una variable tiene mayor escala, domina la distancia.
+- Estandariza o normaliza según el caso.
+- Incluye variables relevantes para la acción, no solo las disponibles.
+- Evita variables redundantes o con fuga.
+
+## Elegir k: codo y silueta
+
+```python
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+inercias = []
+siluetas = []
+for k in range(2, 9):
+    km = KMeans(n_clusters=k, n_init=10, random_state=42)
+    etiquetas = km.fit_predict(X_esc)
+    inercias.append(km.inertia_)
+    siluetas.append(silhouette_score(X_esc, etiquetas))
+```
+
+- **Codo:** punto donde la mejora se aplana.
+- **Silueta:** qué tan bien separados están los clusters (-1 a 1).
+- El número final también debe ser interpretable y accionable.
+
+## Perfilar y accionar
+
+Para cada cluster:
+
+| Campo | Pregunta |
+| :--- | :--- |
+| **Tamaño** | ¿Cuántos clientes? |
+| **Valor** | ¿Cuánto aportan? |
+| **Comportamiento** | ¿Qué compran y cómo? |
+| **Recencia** | ¿Cuándo fue su última compra? |
+| **Acción** | ¿Qué campaña o servicio? |
+| **KPI** | ¿Cómo mediremos el éxito? |
+
+Nombres útiles: “Fieles de alto valor”, “Ocasionales en riesgo”, “Dormidos”.
+
+## Ejemplo en Python
+
+```python
+import pandas as pd
+
+perfil = (
+    df.assign(cluster=etiquetas)
+      .groupby("cluster")
+      .agg(
+          clientes=("cliente_id", "count"),
+          recencia=("recencia", "mean"),
+          frecuencia=("frecuencia", "mean"),
+          monto=("monto", "mean"),
+          valor_total=("monto", "sum"),
+      )
+      .sort_values("valor_total", ascending=False)
+)
+print(perfil)
+```
+
+## Actividad del módulo
+
+### Segmenta y recomienda
+
+- RFM y K-Means
+- Perfiles y campaña
+- Recomendador simple
+
+[[Ver actividad completa](../../actividades/modulo-09/)]{.button}
+
+::: {.notes}
+Pide que nombren los clusters antes de ver los promedios. Luego comparen nombres con perfiles. Si el nombre no coincide con los datos, el segmento no está bien interpretado.
+:::
+
+## Ideas clave
+
+- Segmentar sirve si cambia una acción.
+- K-Means es simple, pero sensible a escala, outliers y k.
+- El número de clusters se elige con métricas y criterio de negocio.
+- El perfilamiento es donde el clustering se vuelve útil.
+
+## Próxima sesión
+
+### Recomendación y selección de técnicas
+
+- Sistemas de recomendación
+- Cold start y evaluación
+- Árbol de selección
+- Riesgos y validación
+
+## Referencias
+
+- scikit-learn · Clustering
+- RFM Analysis · guía
+- Google · Recommender Systems
