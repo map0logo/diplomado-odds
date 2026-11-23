@@ -13,7 +13,7 @@ Las **26 presentaciones** del diplomado fueron elaboradas con [Quarto](https://q
 
 | Módulo | Sesión 1 | Sesión 2 | Docente |
 | :---: | :--- | :--- | :---: |
-| **00** | [¿Qué es una organización dirigida por datos?](modulo-00/sesion-1.html){ target="_blank" rel="noopener" } | [Del dato a la decisión](modulo-00/sesion-2.html){ target="_blank" rel="noopener" } | FP |
+| **00** | [¿Qué es una organización dirigida por datos? Y por qué Python importa](modulo-00/sesion-1.html){ target="_blank" rel="noopener" } | [Del dato a la decisión: el ecosistema, el ciclo y el papel de Python](modulo-00/sesion-2.html){ target="_blank" rel="noopener" } | FP |
 | **01** | [Primeros pasos con Python y Google Colab](modulo-01/sesion-1.html){ target="_blank" rel="noopener" } | [Lógica, funciones y automatización](modulo-01/sesion-2.html){ target="_blank" rel="noopener" } | VR |
 | **02** | [Series, DataFrames y carga de datos](modulo-02/sesion-1.html){ target="_blank" rel="noopener" } | [Limpieza y transformación con Pandas](modulo-02/sesion-2.html){ target="_blank" rel="noopener" } | VR |
 | **03** | [Estadística descriptiva para decisiones](modulo-03/sesion-1.html){ target="_blank" rel="noopener" } | [Relaciones, segmentos e hipótesis](modulo-03/sesion-2.html){ target="_blank" rel="noopener" } | FP |

@@ -14,7 +14,7 @@ description: "Marco conceptual para entender qué significa ser una organizació
 
 ## Enfoque del módulo
 
-Este módulo abre el diplomado con una pregunta incómoda: ¿una organización que usa dashboards es realmente una organización dirigida por datos? A partir de casos y evidencia, se distinguen las señales de una transformación real de las de una adopción superficial. El módulo instala el vocabulario común que se usará en los tres niveles: dato, información, conocimiento, decisión, ecosistema, gobernanza y madurez.
+Este módulo abre el diplomado con una pregunta incómoda: ¿una organización que usa dashboards es realmente una organización dirigida por datos? A partir de casos y evidencia, se distinguen las señales de una transformación real de las de una adopción superficial. El módulo instala el vocabulario común que se usará en los tres niveles: dato, información, conocimiento, decisión, ecosistema, gobernanza y madurez. La primera sesión conecta esa cultura con Python como herramienta para hacer operables las señales de madurez; la segunda recorre el ecosistema, el ciclo de vida y los cuatro tipos de análisis con ejemplos de código.
 
 ## Resultados de aprendizaje
 
@@ -22,12 +22,13 @@ Al finalizar este módulo, el participante será capaz de:
 
 - Distinguir una organización data-driven de una que solo usa datos de forma aislada.
 - Describir los componentes del ecosistema de datos y sus interacciones.
+- Explicar qué aporta Python a las señales de madurez y qué no puede aportar.
 - Ubicar los tipos de análisis (descriptivo, diagnóstico, predictivo y prescriptivo) en el ciclo de decisión.
 - Diagnosticar el nivel de madurez de datos de una organización y priorizar brechas.
 
 ## Conceptos clave
 
-`Dato, información, conocimiento y decisión` · `Ecosistema de datos` · `Cultura y liderazgo data-driven` · `Ciclo de vida del dato` · `Tipos de análisis` · `Modelo de madurez`
+`Dato, información, conocimiento y decisión` · `Ecosistema de datos` · `Cultura y liderazgo data-driven` · `Ciclo de vida del dato` · `Tipos de análisis` · `Modelo de madurez` · `Python como habilitador`
 
 ## Sesiones de la semana
 
@@ -36,13 +37,14 @@ Este módulo se dicta en dos sesiones de tres horas académicas. La primera prio
 <div class="grid" markdown>
 
 <div class="odd-route__step" markdown>
-### Sesión 1 · ¿Qué es una organización dirigida por datos?
+### Sesión 1 · ¿Qué es una organización dirigida por datos? Y por qué Python importa
 
-**Del discurso a la práctica**
+**Del discurso a la práctica, con Python como habilitador**
 
 - El recorrido desde el dato hasta la decisión
 - Definiciones, mitos y señales de madurez
-- Casos de éxito y fracaso en transformaciones de datos
+- El papel de Python en las seis señales de madurez
+- Un mini-laboratorio: del dato a la decisión con código
 - El rol del liderazgo y de la cultura
 
 [:octicons-arrow-right-24: Ver presentación](../presentaciones/modulo-00/sesion-1.html){ target="_blank" rel="noopener" }
@@ -51,10 +53,11 @@ Este módulo se dicta en dos sesiones de tres horas académicas. La primera prio
 <div class="odd-route__step" markdown>
 ### Sesión 2 · Del dato a la decisión
 
-**Ecosistema, ciclo de vida y tipos de análisis**
+**El ecosistema, el ciclo de vida y el papel de Python**
 
 - Fuentes, almacenamiento, gobierno, analítica y consumo
 - Ciclo de vida del dato: captura, integración, análisis y acción
+- Python en cada capa del ecosistema
 - Análisis descriptivo, diagnóstico, predictivo y prescriptivo
 - Diagnóstico de madurez y hoja de ruta inicial
 
@@ -77,13 +80,15 @@ Evalúa una organización en seis dimensiones, identifica brechas y propone una 
 
 1. ¿Qué decisiones de tu organización se toman hoy con datos y cuáles con intuición?
 2. ¿Qué dimensiones del ecosistema están más débiles: datos, tecnología, talento, gobernanza o cultura?
-3. ¿Cómo evitar que el diagnóstico se convierta en un ejercicio teórico sin impacto?
+3. ¿Qué puede y qué no puede hacer Python por una organización data-driven?
+4. ¿Cómo evitar que el diagnóstico se convierta en un ejercicio teórico sin impacto?
 
 ## Recursos para profundizar
 
 - [Thomas Davenport · Analytics 3.0](https://hbr.org/2013/12/analytics-30)
 - [McKinsey · Insights on data transformation](https://www.mckinsey.com/capabilities/quantumblack/our-insights)
 - [DAMA International · Data Management Body of Knowledge](https://www.dama.org/)
+- [Stack Overflow · Developer Survey 2025](https://survey.stackoverflow.co/2025)
 
 ## Navegación del nivel
 

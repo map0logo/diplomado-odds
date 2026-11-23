@@ -1,6 +1,6 @@
 ---
 title: "Módulo 00 · Sesión 2"
-subtitle: "Del dato a la decisión"
+subtitle: "Del dato a la decisión: el ecosistema, el ciclo y el papel de Python"
 author:
   - name: "Prof. Francisco Palm"
     email: "fpalm@ula.ve"
@@ -9,15 +9,35 @@ format:
   clean-revealjs:
     logo: "../assets/logo.svg"
     title-logo: "../assets/logo.svg"
+    slide-number: true
+    transition: slide
+    footer: "Diplomado Python · Organizaciones dirigidas por datos"
 ---
+
+## Agenda de la sesión (3 horas)
+
+| Tiempo | Bloque | Formato |
+| :--- | :--- | :--- |
+| 0:00 – 0:15 | Apertura y recap | Quiz rápido + gancho |
+| 0:15 – 0:55 | **Bloque 1** · El ecosistema de datos y su ciclo de vida | Exposición + 2 actividades |
+| 0:55 – 1:05 | Pausa | ☕ |
+| 1:05 – 1:35 | **Bloque 2** · Python en cada capa del ecosistema | Demo + laboratorio 1 |
+| 1:35 – 2:15 | **Bloque 3** · Los cuatro tipos de análisis | Clasificación + laboratorio 2 |
+| 2:15 – 2:50 | **Bloque 4** · Madurez y hoja de ruta | Laboratorio 3 + taller + revisión cruzada |
+| 2:50 – 3:00 | Cierre | Ticket de salida y próxima sesión |
+
+::: {.notes}
+Los tiempos son una guía. Si necesitas recortar, reduce la revisión cruzada del Bloque 4 a 5 minutos o convierte el laboratorio 2 en demostración. Los tres laboratorios se hacen en Google Colab con datos simulados; el grupo aún no conoce Python, así que se trabaja copiando, ejecutando y prediciendo resultados, no programando desde cero. Eso se aprende a partir del Módulo 1.
+:::
 
 ## En esta sesión
 
 1. El ecosistema de datos y sus capas
 2. El ciclo de vida del dato
-3. Los cuatro tipos de análisis
-4. Madurez data-driven y hoja de ruta
-5. Cierre de la actividad del módulo
+3. **Python como pegamento del ecosistema**
+4. Los cuatro tipos de análisis
+5. Madurez data-driven y hoja de ruta
+6. Cierre de la actividad del módulo
 
 ## Resultados de aprendizaje
 
@@ -25,7 +45,9 @@ Al finalizar la sesión, podrás:
 
 - Describir las capas del ecosistema de datos y sus interacciones.
 - Explicar el ciclo de vida del dato y los puntos donde suele romperse.
+- **Ubicar qué papel puede cumplir Python en cada capa y en cada etapa.**
 - Distinguir análisis descriptivo, diagnóstico, predictivo y prescriptivo.
+- **Reconocer cada tipo de análisis en un fragmento de código.**
 - Usar un marco de madurez para priorizar acciones.
 
 ## Recap de la sesión anterior
@@ -33,8 +55,36 @@ Al finalizar la sesión, podrás:
 - Data-driven es una forma de decidir, no una herramienta.
 - La madurez tiene dimensiones y no se compra.
 - El liderazgo y la cultura son condiciones necesarias.
+- **Python no crea la cultura, pero hace operables las señales de madurez.**
 
 > Hoy bajamos de la definición al funcionamiento: ¿cómo fluye el dato y dónde se convierte en decisión?
+
+## Quiz de arranque · 5 min {.smaller}
+
+**Actividad 0 · votación en vivo (Mentimeter, Slido o tarjetas)**
+
+1. Un dashboard que nadie usa, ¿qué dice de la organización? *(herramienta ≠ cultura)*
+2. ¿Qué peldaño es "explicar por qué cayeron las ventas"? *(dato, información, conocimiento o decisión)*
+3. Verdadero o falso: "Python es lo que nos vuelve data-driven".
+4. ¿Cuál de las seis señales te pareció más difícil de lograr en tu organización?
+
+::: {.notes}
+Respuestas: 1) la herramienta no basta, falta uso y decisión; 2) conocimiento; 3) falso, habilita las prácticas pero no sustituye la cultura. La pregunta 4 es abierta: úsala para retomar los resultados de la auditoría exprés de la sesión anterior.
+:::
+
+## El gancho · "ventas_final_v7_DEFINITIVO.xlsx"
+
+Un gerente pide una cifra de ventas. Comercial responde 480; Finanzas, 455; Almacén, 462.
+
+- ¿Quién tiene razón?
+- ¿Dónde pudo originarse la diferencia?
+- ¿Cuánto cuesta, en tiempo y confianza, resolverlo **cada mes**?
+
+**En esta sesión veremos por qué ocurre y qué se puede hacer, a nivel de organización y con código.**
+
+::: {.notes}
+Deja que el grupo exprese situaciones reales. Casi todos tendrán una historia de "dos versiones de la verdad". No resuelvas ahora: es el problema que atravesará el Bloque 1 (integración y gobierno) y el laboratorio 1 (calidad y unión de datos).
+:::
 
 # Bloque 1 · El ecosistema de datos {background-color="#107895"}
 
@@ -48,6 +98,24 @@ Al finalizar la sesión, podrás:
 | **Gobierno** | Asegurar calidad y uso | Catálogo, linaje, accesos, políticas |
 | **Analítica** | Analizar y modelar | BI, notebooks, modelos, experimentación |
 | **Consumo** | Habilitar la acción | Dashboards, apps, alertas, decisiones |
+
+## Actividad 1 · Mapa del ecosistema de mi organización {.smaller}
+
+**15 min · equipos de 3–4 (mezclando sectores)**
+
+En una hoja grande, Miro o Padlet, dibujen las seis capas y ubiquen en cada una **lo que realmente existe** en la organización de uno de ustedes:
+
+- ¿Qué fuentes generan datos? ¿Quién las captura?
+- ¿Cómo se mueven (a mano, por archivo, automáticamente)?
+- ¿Dónde viven (Excel en una laptop, base de datos, nube)?
+- ¿Quién gobierna la calidad y el acceso?
+- ¿Cómo llega el análisis a quien decide?
+
+Marquen en **rojo** la capa más débil y en **verde** la más sólida.
+
+::: {.notes}
+Verás muchos "Excel en correo electrónico" y "WhatsApp" como ingesta y consumo. No los juzgues: es el punto de partida real de la mayoría. Pide que dos equipos presenten su capa roja en 1 minuto. Guarda las fotos: servirán como evidencia para la actividad del módulo.
+:::
 
 ## El ciclo de vida del dato
 
@@ -71,7 +139,147 @@ Al finalizar la sesión, podrás:
 
 > Un ecosistema maduro no es el que tiene más piezas, sino el que cierra el ciclo.
 
-# Bloque 2 · Tipos de análisis y madurez {background-color="#107895"}
+## Actividad 2 · Autopsia de un ciclo roto {.smaller}
+
+**10 min · mismos equipos**
+
+Cada equipo recibe un caso (hipotético). Identifiquen **en qué etapa se rompió** el ciclo y **qué hubiera evitado el fallo**.
+
+| Caso | Síntoma |
+| :--- | :--- |
+| A | Dos áreas reportan cifras distintas del mismo indicador. |
+| B | Un dashboard costoso se abre tres veces al mes. |
+| C | Quien calculaba un indicador se fue y nadie sabe cómo se hacía. |
+| D | Se mide la satisfacción con una encuesta que contestan solo los clientes contentos. |
+| E | El análisis es excelente, pero nadie tiene autoridad para actuar. |
+
+::: {.notes}
+Respuestas orientativas: A) integración (y gobierno); B) comunicación y acción; C) almacenamiento y gobierno (sin documentación ni linaje); D) captura (sesgo de selección); E) acción. Pregunta final: ¿cuál de estas fallas es tecnológica y cuál es de personas o procesos? Casi todas son de procesos; esa es la idea clave del bloque.
+:::
+
+# Pausa · 10 minutos {background-color="#555555"}
+
+# Bloque 2 · Python en cada capa del ecosistema {background-color="#107895"}
+
+## Python como pegamento {.smaller}
+
+Python no reemplaza a las demás piezas: **las conecta**.
+
+| Capa | Qué puede hacer Python | Herramientas habituales |
+| :--- | :--- | :--- |
+| **Fuentes** | Leer Excel, CSV, bases de datos y APIs | pandas, requests |
+| **Ingesta** | Limpiar y transformar de forma repetible | pandas, Polars |
+| **Almacenamiento** | Guardar y consultar datos | SQLAlchemy, DuckDB, Parquet |
+| **Gobierno** | Verificar calidad en cada carga | pandera, Great Expectations |
+| **Analítica** | Estadística, modelos y experimentos | scipy, statsmodels, scikit-learn |
+| **Consumo** | Gráficos, informes y aplicaciones | matplotlib, Plotly, Streamlit, Quarto |
+
+*No hace falta conocerlas todas: en el Módulo 1 empezamos por lo esencial.*
+
+::: {.notes}
+Ubica en esta tabla la capa roja de la Actividad 1 de cada equipo: ¿qué fila de Python la atacaría? Aclara que los nombres son orientativos: lo importante es que un solo lenguaje cubre todo el recorrido, lo que reduce la fricción entre equipos (analistas, ingeniería, finanzas).
+:::
+
+## Qué cambia cuando el ciclo es código
+
+| Con archivos y manualidad | Con un proceso en Python |
+| :--- | :--- |
+| Se repite a mano cada mes | Se ejecuta de nuevo con un clic |
+| Los errores se descubren tarde | Los controles de calidad corren en cada carga |
+| Nadie sabe qué pasos se hicieron | El código **es** la documentación |
+| Depende de una persona | Cualquiera puede leerlo, revisarlo y ejecutarlo |
+| Hay varias versiones de la verdad | Una sola fuente y un único cálculo |
+
+## Laboratorio 1 · Del archivo caótico a la tabla confiable {.smaller}
+
+**Actividad 3 · 20 min · Google Colab**
+
+Recuperamos el problema de las "dos versiones de la verdad" con dos tablas pequeñas, simuladas, que contienen errores típicos:
+
+- un **duplicado** y **valores nulos**,
+- una **ciudad** escrita de tres formas distintas,
+- una **venta** de un cliente que no existe en la tabla de clientes.
+
+En cada paso: **primero predice** qué mostrará la celda; luego ejecútala.
+
+::: {.notes}
+Prepara el cuaderno de antemano, compartido en solo lectura. Plan B sin conexión: proyecta tú el código y pide predicciones. Insiste en que en el laboratorio no se entiende todo: se observa qué hace el código y qué problema resuelve. El aprendizaje de la sintaxis viene después.
+:::
+
+## Paso 1 · Datos con errores y un control de calidad {.smaller}
+
+```python
+import pandas as pd
+
+ventas = pd.DataFrame({
+    "id_venta": [1, 2, 2, 3, 4, 5],
+    "cliente": ["C01", "C02", "C02", "C03", "C09", "C04"],
+    "fecha": ["2026-05-03", "2026-05-04", "2026-05-04",
+              "2026-05-06", "2026-05-07", None],
+    "monto": [120.0, 85.5, 85.5, None, 40.0, 300.0],
+})
+clientes = pd.DataFrame({
+    "cliente": ["C01", "C02", "C03", "C04"],
+    "ciudad": ["Mérida", "merida ", "MÉRIDA", "Caracas"],
+})
+
+def reporte_calidad(df):
+    return pd.Series({
+        "filas": len(df),
+        "duplicados": int(df.duplicated().sum()),
+        "nulos": int(df.isna().sum().sum()),
+    })
+
+reporte_calidad(ventas)
+```
+
+## Paso 2 · Limpiar y normalizar
+
+```python
+ventas = ventas.drop_duplicates()
+ventas["fecha"] = pd.to_datetime(ventas["fecha"])
+
+clientes["ciudad"] = (
+    clientes["ciudad"]
+    .str.normalize("NFKD").str.encode("ascii", "ignore").str.decode("ascii")
+    .str.strip().str.title()
+)
+clientes
+```
+
+**¿Cuántas ciudades distintas había? ¿Cuántas quedan?**
+
+## Paso 3 · Integrar y detectar huérfanos
+
+```python
+unido = ventas.merge(clientes, on="cliente", how="left", indicator=True)
+
+# Ventas de clientes que no existen en la tabla de clientes
+unido[unido["_merge"] == "left_only"]
+```
+
+**¿Qué etapa del ciclo falló?** ¿Y quién debería ser el dueño de ese dato?
+
+::: {.notes}
+Resultado: la venta de C09 aparece sin ciudad. No es un error de código: es un problema de gobierno (¿se registró mal el cliente? ¿falta crearlo?). Cierra con la reflexión: Python detecta la inconsistencia; resolverla requiere una persona con responsabilidad sobre el dato.
+:::
+
+## Cuando Python también se rompe
+
+- El script que **solo corre en la laptop de una persona**.
+- Código **sin comentarios**, sin versiones, sin nadie que lo revise.
+- Resultados que se aceptan **porque salieron de un programa**.
+- Análisis que nadie puede **reproducir** seis meses después.
+
+**Buenas prácticas desde el inicio:** código legible, control de versiones, revisión por pares, datos y supuestos documentados.
+
+> La automatización sin gobierno solo fabrica errores más rápido.
+
+::: {.notes}
+Es el contrapeso honesto del bloque. Conéctalo con el caso C de la autopsia (la persona que se fue). Anticipa que el diplomado enseñará estas prácticas (Git, documentación, revisión) a lo largo de los módulos.
+:::
+
+# Bloque 3 · Tipos de análisis {background-color="#107895"}
 
 ## Cuatro tipos de análisis
 
@@ -94,6 +302,130 @@ Los tipos se acumulan: no se puede prescribir sin predecir y no se puede predeci
 
 > Cada peldaño requiere capacidades distintas. Saltarse pasos suele producir soluciones frágiles.
 
+## Actividad 4 · ¿Qué tipo de pregunta es? {.smaller}
+
+**8 min · en parejas**
+
+Clasifica cada pregunta (D = descriptivo, G = diagnóstico, P = predictivo, R = prescriptivo) y di **qué dato necesitarías**:
+
+1. ¿Cuántos pedidos tuvimos por mes el año pasado?
+2. ¿Por qué aumentaron las devoluciones en el segundo trimestre?
+3. ¿Cuántas unidades venderemos en diciembre?
+4. ¿Cuánto inventario conviene comprar para minimizar costos sin quedarnos sin stock?
+5. ¿Qué clientes tienen mayor probabilidad de no volver?
+6. ¿Qué proveedor tuvo más retrasos?
+
+::: {.notes}
+Respuestas: 1 D, 2 G, 3 P, 4 R, 5 P, 6 D. Después pide a cada pareja una pregunta de **su propia organización** para cada tipo. Provoca el debate: la frontera entre diagnóstico y predicción no siempre es nítida.
+:::
+
+## Laboratorio 2 · Los cuatro tipos en pocas líneas {.smaller}
+
+**Actividad 5 · 20 min · Google Colab**
+
+Con datos de ventas mensuales de tres regiones (simulados), recorremos los cuatro tipos de análisis con **la misma herramienta**:
+
+| Tipo | Qué haremos |
+| :--- | :--- |
+| Descriptivo | Totales de ventas por región |
+| Diagnóstico | ¿Se relacionan las ventas con los días sin stock? |
+| Predictivo | Proyectar tres meses con la tendencia |
+| Prescriptivo | Elegir qué producir con recursos limitados |
+
+**Pregunta en cada paso:** ¿qué decisión podría cambiar este resultado?
+
+## Paso 1 · Generar los datos
+
+```python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(11)
+base = {"Andes": 100, "Centro": 150, "Oriente": 80}
+
+v = pd.DataFrame({
+    "mes": np.tile(np.arange(1, 13), 3),
+    "region": np.repeat(list(base), 12),
+})
+v["dias_sin_stock"] = np.where(
+    (v["region"] == "Oriente") & (v["mes"] >= 8),
+    rng.integers(6, 11, len(v)), rng.integers(0, 3, len(v)))
+v["ventas"] = [base[r] * (1 + 0.03 * m) * rng.normal(1, 0.05) * (1 - 0.03 * d)
+               for r, m, d in zip(v["region"], v["mes"], v["dias_sin_stock"])]
+```
+
+## Paso 2 · Descriptivo y diagnóstico
+
+```python
+# Descriptivo: ¿qué pasó?
+v.groupby("region")["ventas"].sum().round(0)
+
+# Diagnóstico: ¿se relaciona con los días sin stock?
+v[["ventas", "dias_sin_stock"]].corr().round(2)
+```
+
+**La correlación es negativa:** cuando hay más días sin stock, las ventas tienden a bajar.
+
+> Es una **hipótesis**, no una prueba. ¿Qué haría falta para confirmarla?
+
+::: {.notes}
+Recuerda el cierre de la sesión 1: correlación no es causalidad. Aquí la correlación es moderada (alrededor de -0,4 con esta semilla) y mezcla regiones y meses; pide al grupo que proponga cómo aislar el efecto (comparar la región Oriente antes y después, un experimento, datos adicionales).
+:::
+
+## Paso 3 · Predictivo
+
+```python
+total = v.groupby("mes")["ventas"].sum()
+
+pendiente, intercepto = np.polyfit(total.index, total.values, 1)
+meses_futuros = np.array([13, 14, 15])
+
+(pendiente * meses_futuros + intercepto).round(0)
+```
+
+**¿Qué supuesto hace este pronóstico?** (La tendencia seguirá igual.) **¿Cuándo dejaría de ser válido?**
+
+::: {.notes}
+Es un modelo deliberadamente simple. El objetivo es entender que predecir es proyectar supuestos, no adivinar. Pregunta: si el desabastecimiento en Oriente continúa o se corrige, ¿cambia el pronóstico? Anticipa los modelos de aprendizaje automático, que se verán más adelante en el diplomado.
+:::
+
+## Paso 4 · Prescriptivo
+
+Producir dos productos, A y B, con **100 horas** de trabajo y **80 kg** de materia prima:
+
+| | Margen | Horas | Materia prima |
+| :--- | :---: | :---: | :---: |
+| Producto A | 40 | 2 | 1 |
+| Producto B | 30 | 1 | 2 |
+
+```python
+from scipy.optimize import linprog
+
+res = linprog(c=[-40, -30],               # maximizar = minimizar el negativo
+              A_ub=[[2, 1], [1, 2]],       # horas y materia prima por unidad
+              b_ub=[100, 80],              # recursos disponibles
+              bounds=[(0, None), (0, None)])
+
+res.x, -res.fun
+```
+
+**¿Qué recomienda el modelo?** (40 de A, 20 de B, margen total de 2 200.) ¿Qué supuestos debe validar una persona antes de actuar?
+
+::: {.notes}
+Aquí está el "mix de producción óptimo" de la tabla de los cuatro tipos. No expliques linprog en detalle: basta con que vean que una recomendación formal surge de datos, objetivo y restricciones. El criterio humano (calidad, demanda real, plazos) sigue siendo imprescindible.
+:::
+
+## Qué aprendimos del laboratorio
+
+- Un solo lenguaje recorrió **los cuatro tipos** de análisis.
+- El **descriptivo** es la base; sin datos confiables, los demás se vuelven frágiles.
+- **Predecir y prescribir** exigen supuestos explícitos y revisión humana.
+- Cada resultado fue útil **solo si** habilitaba una decisión.
+
+> Los tipos de análisis no se eligen por sofisticación, sino por la decisión que se quiere mejorar.
+
+# Bloque 4 · Madurez y hoja de ruta {background-color="#107895"}
+
 ## Seis dimensiones de madurez
 
 | Dimensión | Pregunta de diagnóstico |
@@ -104,6 +436,38 @@ Los tipos se acumulan: no se puede prescribir sin predecir y no se puede predeci
 | **Talento y cultura** | ¿Las personas saben usar y cuestionar datos? |
 | **Gobernanza y ética** | ¿Hay políticas, accesos y controles? |
 | **Uso en decisiones** | ¿Las decisiones se documentan con evidencia? |
+
+## Laboratorio 3 · Tu radar de madurez {.smaller}
+
+**Actividad 6 · 10 min · Google Colab**
+
+Prometimos construir el radar con código. Cambia los puntajes por los de **tu organización** (escala de 0 a 3) y ejecuta.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+dims   = ["Estrategia", "Datos", "Tecnología", "Talento", "Gobernanza", "Uso"]
+actual = [2, 1, 2, 1, 0, 1]      # <- cambia estos valores
+meta   = [3, 2, 2, 2, 1, 2]      # <- y la meta a 90 días
+
+ang = np.linspace(0, 2 * np.pi, len(dims), endpoint=False).tolist()
+ang += ang[:1]
+
+fig, ax = plt.subplots(subplot_kw={"polar": True}, figsize=(5, 5))
+for datos, nombre in [(actual, "Hoy"), (meta, "Meta a 90 días")]:
+    vals = datos + datos[:1]
+    ax.plot(ang, vals, label=nombre)
+    ax.fill(ang, vals, alpha=0.2)
+ax.set_xticks(ang[:-1]); ax.set_xticklabels(dims)
+ax.set_ylim(0, 3); ax.set_yticks([0, 1, 2, 3])
+ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1))
+plt.show()
+```
+
+::: {.notes}
+Este es el radar de madurez que pide la actividad del módulo; si lo generan hoy, ya tienen uno de los tres entregables. Si dispones de los puntajes del taller de diagnóstico de la sesión 1, proyecta el radar promedio del grupo (los valores se pueden promediar en una hoja de cálculo y pegarlos en la celda). Para quienes terminen antes: agregar una tercera serie o guardar la imagen con plt.savefig.
+:::
 
 ## Hoja de ruta de 90 días
 
@@ -117,6 +481,40 @@ Para cada acción define:
 
 Regla práctica: **dos o tres acciones bien ejecutadas** valen más que un plan de veinte.
 
+## Actividad 7 · Priorizar: impacto y esfuerzo {.smaller}
+
+**10 min · individual, luego en parejas**
+
+Lista **5 acciones** posibles para cerrar tus brechas y ubícalas en la matriz. Elige **máximo tres**.
+
+| | **Poco esfuerzo** | **Mucho esfuerzo** |
+| :--- | :--- | :--- |
+| **Alto impacto** | ✅ Hacer ya (quick wins) | 🎯 Planificar con sponsor |
+| **Bajo impacto** | 🤔 Hacer si sobra tiempo | ❌ Descartar |
+
+Para cada acción elegida, completa: problema, acción, responsable, indicador y hito. **Marca cuáles usarían Python** (automatizar un reporte, validar datos, analizar una encuesta).
+
+::: {.notes}
+Los quick wins con Python suelen ser: automatizar un reporte mensual, consolidar archivos de varias áreas, o incorporar un control de calidad básico. Insiste en que una acción sin responsable ni indicador no es una acción, es una intención.
+:::
+
+## Revisión cruzada · 10 min {.smaller}
+
+**Actividad 8 · en parejas**
+
+Intercambien su radar y su hoja de ruta. Quien revisa responde con la rúbrica de la actividad del módulo:
+
+1. ¿Cada puntaje tiene una **evidencia** (cita, documento, observación)?
+2. ¿Las acciones atacan las **brechas** más grandes del radar?
+3. ¿Cada acción tiene **responsable, indicador y hito**?
+4. ¿Cuál es el **riesgo de implementación** más probable y cómo se mitigaría?
+
+Devuelvan **una fortaleza y una mejora** concreta.
+
+::: {.notes}
+Es el "cierre de la actividad del módulo" de la agenda original. Pasea y escucha: la calidad de la evidencia es el punto más frecuente de mejora. Los comentarios útiles son específicos ("el puntaje de gobernanza no tiene evidencia"), no generales ("está bien").
+:::
+
 ## Actividad del módulo
 
 ### Diagnóstico de madurez data-driven
@@ -128,7 +526,7 @@ Regla práctica: **dos o tres acciones bien ejecutadas** valen más que un plan 
 [[Ver actividad completa](../../actividades/modulo-00/)]{.button}
 
 ::: {.notes}
-Recuerda que la actividad pide evidencia, no opiniones. Sugiere que cada puntaje tenga al menos una cita, documento u observación. Pide que identifiquen el riesgo de implementación más probable.
+Recuerda que la actividad pide evidencia, no opiniones. Sugiere que cada puntaje tenga al menos una cita, documento u observación. Pide que identifiquen el riesgo de implementación más probable. Aclara la fecha de entrega y que el código del laboratorio 3 puede reutilizarse tal cual para el radar.
 :::
 
 ## Ideas clave
@@ -137,6 +535,20 @@ Recuerda que la actividad pide evidencia, no opiniones. Sugiere que cada puntaje
 - El ciclo de vida se rompe con más frecuencia en las personas y los procesos que en la tecnología.
 - Los tipos de análisis se acumulan y se eligen según la decisión.
 - La madurez se diagnostica con evidencia y se mejora con prioridades.
+- **Python conecta todas las capas y los cuatro tipos de análisis, pero solo con gobierno y criterio humano genera valor.**
+
+## Cierre · Ticket de salida {.smaller}
+
+**5 min · tarjeta o formulario**
+
+1. ¿En qué capa del ecosistema está **tu mayor oportunidad**?
+2. ¿Qué etapa del ciclo se rompe más en tu organización?
+3. ¿Qué tarea concreta te gustaría automatizar primero con Python?
+4. Una duda que te llevas hacia el Módulo 1.
+
+::: {.notes}
+Úsalo para calibrar el Módulo 1: si la mayoría quiere automatizar reportes y consolidar archivos, lleva los primeros ejercicios hacia pandas y Excel desde el inicio. Lee algunas respuestas anónimas en voz alta.
+:::
 
 ## Próxima sesión
 
@@ -147,8 +559,38 @@ Recuerda que la actividad pide evidencia, no opiniones. Sugiere que cada puntaje
 - Errores y depuración
 - Tu primer programa útil
 
+**Antes de la sesión:** entra a colab.research.google.com con tu cuenta de Google y vuelve a ejecutar el laboratorio 1 o el 3 con tus propios datos de ejemplo (sin información sensible).
+
 ## Referencias
 
 - DAMA International. *DAMA-DMBOK*.
 - Davenport, T. y Harris, J. *Competing on Analytics*.
 - McKinsey & Company. *The data-driven enterprise of 2025*.
+
+# Apéndice · Recursos para ampliar {background-color="#555555"}
+
+## Ecosistema, ciclo de vida y gobierno de datos {.smaller}
+
+- Reis, J. y Housley, M. *Fundamentals of Data Engineering*: el "ciclo de vida de la ingeniería de datos".
+- Kimball, R. y Ross, M. *The Data Warehouse Toolkit*: referencia clásica de modelado.
+- DAMA International. *DAMA-DMBOK*: la "rueda" del gobierno de datos.
+- Redman, T. *Getting in Front on Data*: calidad de datos desde el origen.
+- Dehghani, Z. *Data Mesh*: propuesta para distribuir la propiedad de los datos (lectura avanzada).
+- Kleppmann, M. *Designing Data-Intensive Applications* (lectura avanzada).
+
+## Tipos de análisis y toma de decisiones {.smaller}
+
+- Davenport, T., Harris, J. y Morison, R. *Analytics at Work* (modelo DELTA de madurez).
+- Provost, F. y Fawcett, T. *Data Science for Business*.
+- Modelo de "ascenso analítico" de Gartner (descriptivo, diagnóstico, predictivo y prescriptivo).
+- Hubbard, D. *How to Measure Anything*: cuantificar lo que parece intangible.
+- Duke, A. *Thinking in Bets*: decidir bajo incertidumbre y documentar decisiones.
+
+## Practicar con Python y datos {.smaller}
+
+- **Kaggle Learn:** microcursos *Python*, *Pandas*, *Data Cleaning* y *Intro to Machine Learning*.
+- McKinney, W. *Python for Data Analysis*: limpieza, transformación y unión de datos (edición abierta en línea).
+- VanderPlas, J. *Python Data Science Handbook* (gratuito en línea).
+- Documentación de pandas (*10 minutes to pandas*), DuckDB, pandera y Great Expectations.
+- Streamlit y Quarto: del análisis a una aplicación o un informe reproducible.
+- **Datos para practicar:** Our World in Data, Banco Mundial y CEPALSTAT.

@@ -39,6 +39,31 @@ format:
           font-size: 0.38em;
           color: #777777;
         }
+        .reveal .worksheet > table {
+          width: 100% !important;
+          table-layout: fixed;
+          margin: 1rem 0;
+        }
+        .reveal .worksheet-2 > table th:first-child,
+        .reveal .worksheet-2 > table td:first-child {
+          width: 45%;
+        }
+        .reveal .worksheet-3 > table th:first-child,
+        .reveal .worksheet-3 > table td:first-child {
+          width: 35%;
+        }
+        .reveal .worksheet-3 > table th:nth-child(2),
+        .reveal .worksheet-3 > table td:nth-child(2) {
+          width: 12%;
+        }
+        .reveal .worksheet > table th,
+        .reveal .worksheet > table td {
+          padding: 0.5em 0.7em;
+          border: 1px solid rgba(19, 21, 22, 0.18);
+        }
+        .reveal .worksheet > table td {
+          height: 2.1em;
+        }
         </style>
 
 execute:

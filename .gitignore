@@ -233,3 +233,8 @@ __marimo__/
 
 # Recursos generados por Quarto para las presentaciones
 /docs/presentaciones/images/
+
+# Artefactos de renderizado junto a las fuentes
+/slides/modulo-*/*.html
+/slides/modulo-*/*.md
+/slides/modulo-*/*_files/

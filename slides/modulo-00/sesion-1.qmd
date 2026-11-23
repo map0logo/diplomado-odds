@@ -1,6 +1,6 @@
 ---
 title: "Módulo 00 · Sesión 1"
-subtitle: "¿Qué es una organización dirigida por datos y por qué Python?"
+subtitle: "¿Qué es una organización dirigida por datos? Y por qué Python importa"
 author:
   - name: "Prof. Francisco Palm"
     email: "fpalm@ula.ve"
@@ -10,43 +10,103 @@ format:
     logo: "../assets/logo.svg"
     title-logo: "../assets/logo.svg"
     slide-number: true
-    show-slide-number: all
     transition: slide
+    footer: "Diplomado Python · Organizaciones dirigidas por datos"
 ---
+
+## Agenda de la sesión (3 horas)
+
+| Tiempo | Bloque | Formato |
+| :--- | :--- | :--- |
+| 0:00 – 0:20 | Apertura: quiénes somos y por qué estamos aquí | Diálogo + sondeo |
+| 0:20 – 0:50 | **Bloque 1** · Del dato a la decisión | Exposición + actividad |
+| 0:50 – 1:20 | **Bloque 2** · Mitos y señales de madurez | Votación + trabajo en parejas |
+| 1:20 – 1:30 | Pausa | ☕ |
+| 1:30 – 2:10 | **Bloque 3** · Python: el motor de la decisión | Demo + mini-laboratorio |
+| 2:10 – 2:50 | **Bloque 4** · Liderazgo, cultura y diagnóstico | Casos + taller + plenaria |
+| 2:50 – 3:00 | Cierre y actividad del módulo | Ticket de salida |
+
+::: {.notes}
+Los tiempos son una guía. Si el grupo se enciende en el Bloque 2, recorta la actividad opcional de Gapminder o acorta la plenaria del Bloque 4 (la actividad de diagnóstico se retoma en la actividad del módulo). El Bloque 3 es la pieza nueva y el hilo del diplomado: protégelo.
+:::
 
 ## En esta sesión
 
 1. Una pregunta incómoda: ¿qué hace data-driven a una organización?
 2. Del dato a la decisión: vocabulario común
 3. Mitos frecuentes y señales de madurez
-4. El rol del liderazgo y la cultura
-5. Presentación de la actividad del módulo
+4. **Python como habilitador de una organización dirigida por datos**
+5. El rol del liderazgo y la cultura
+6. Presentación de la actividad del módulo
 
 ::: {.notes}
-Bienvenida al grupo. Explicar que esta sesión de 3 horas combina discusión estratégica, demostración técnica y trabajo práctico. El objetivo es desmitificar la tecnología y entender cómo los datos —potenciados por Python— cambian las decisiones reales del negocio.
-
 Abre con una pregunta al grupo: ¿qué empresa conocen que se declare data-driven? Pide un ejemplo concreto de una decisión que haya cambiado por los datos. Guarda los ejemplos para retomarlos durante la sesión.
 :::
 
 ## Resultados de aprendizaje
 
-Al finalizar esta sesión, serás capaz de:
+Al finalizar la sesión, podrás:
 
-* **Distinguir** una organización genuinamente guiada por datos de una que solo acumula reportes o herramientas.
-* **Superar** los mitos culturales y el efecto HiPPO mediante marcos de experimentación.
-* **Argumentar** el valor estratégico de Python frente a las hojas de cálculo tradicionales (reproducibilidad, gobernanza y escala).
-* **Diagnosticar** el nivel de madurez de una organización en seis dimensiones clave.
-* **Diseñar** una hoja de ruta de impacto a 90 días orientada a decisiones de negocio.
+- Explicar qué distingue a una organización dirigida por datos de una que solo usa datos.
+- Identificar los mitos que frenan la transformación.
+- Reconocer señales de madurez en una organización real.
+- **Explicar qué aporta Python a cada señal de madurez, y qué no puede aportar.**
+- **Recorrer con código la ruta dato → información → conocimiento → decisión.**
+- Describir el rol del liderazgo en la cultura data-driven.
+
+## Quiénes estamos en la sala
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**27 participantes inscritos**
+
+- 63 % egresados de la ULA
+- 63 % residen en Mérida
+- 70 % tiene entre 25 y 44 años
+- Contaduría, ingeniería, administración, economía, sistemas, salud, educación y logística
+:::
+
+::: {.column width="50%"}
+**Sus organizaciones**
+
+- Servicios: 12 · Comercio: 3 · Industria y agroindustria: 4 · Tecnología: 1 · Otros: 7
+- Mediana empresa: 9
+- Emprendimiento personal: 7
+- Pequeña empresa: 6
+- Gran empresa: 5
+:::
+
+::::
+
+> Es un grupo multidisciplinario: la mayoría **no** viene de la programación. Esa es una fortaleza.
 
 ::: {.notes}
-Pedir a los participantes que tengan en mente su propia organización o una que conozcan bien; la usaremos para los ejercicios de autodiagnóstico a lo largo de las 3 horas.
+Datos agregados del formulario de inscripción; no muestres nombres ni datos individuales. Invita a la gente a ubicarse: "¿quién se reconoce en estos números?". Dato útil: la diversidad de sectores permite formar equipos mixtos en las actividades.
+:::
+
+## Lo que ustedes dijeron
+
+Mayor desafío gerencial declarado en el formulario (clasificación orientativa):
+
+| Tema | Aprox. |
+| :--- | :---: |
+| Tecnología, automatización e IA | 1 de cada 3 |
+| Tomar decisiones con evidencia | 1 de cada 4 |
+| Organizar y confiar en los datos | 1 de cada 4 |
+| Desafíos de negocio (precios, inventarios, ventas, crecimiento) | 1 de cada 4 |
+
+**Pregunta para el grupo:** ¿qué tienen en común estos desafíos? ¿Cuántos se resuelven *solo* con una herramienta?
+
+::: {.notes}
+Una respuesta puede tocar varios temas, por eso no suman 100 %. Cita frases anónimas si quieres (por ejemplo, "dejar de trabajar a ciegas" o "decisiones por presentimientos"). Mensaje a sembrar: muchos esperan que la solución sea tecnológica; el hilo de la sesión es que Python es un habilitador, no la transformación. Retomarás esta diapositiva en el Bloque 3.
 :::
 
 ## Una pregunta para empezar
 
 > **¿Una organización que usa dashboards es una organización dirigida por datos?**
 
-Preguntas generadoras:
+Discute con la persona de al lado:
 
 - ¿Qué evidencia usarías para responder?
 - ¿Qué cambiaría tu respuesta si los dashboards nadie los usa?
@@ -55,16 +115,21 @@ Preguntas generadoras:
 Recoge 3 o 4 respuestas. Lo importante no es llegar a una definición única, sino exponer que la herramienta no es la cultura. Cierra diciendo que la diferencia está en cómo se decide, no solo en cómo se reporta.
 :::
 
-## La autopsia de una decisión
+## Calentamiento · La autopsia de una decisión {.smaller}
 
-**Piensa en una decisión importante tomada en tu entorno laboral durante el último año:**
+**Actividad 0 · 8 min · individual → parejas → plenaria**
 
-* ¿Se tomó basada en evidencia empírica o en la opinión de la persona de mayor jerarquía?
-* ¿Qué datos habrían cambiado radicalmente el curso de acción de haber estado disponibles a tiempo?
-* ¿Los dashboards existentes aportaron claridad o solo ruido?
+Piensa en una decisión importante que hayas tomado en tu trabajo o emprendimiento, esta semana o durante el último año. En una tarjeta, panel digital (Mentimeter, Padlet) o el chat, escribe:
+
+1. La decisión y el resultado que esperabas.
+2. ¿En qué te basaste? **Dato · Experiencia · Intuición · Presión de alguien**
+3. ¿Qué dato habría cambiado radicalmente el curso de acción si hubiera estado disponible a tiempo?
+4. ¿Los dashboards o reportes existentes aportaron claridad o solo ruido?
+
+Guardaremos las respuestas para el cierre: volveremos a ellas después de ver el papel de Python.
 
 ::: {.notes}
-Dedicar 8-10 minutos a debate en parejas y pedir 2 o 3 intervenciones en plenaria. Resaltar cómo en la mayoría de los casos las decisiones fallidas no ocurren por falta de datos, sino por sesgos, jerarquía o falta de un proceso claro de interpretación.
+Dedica 8-10 minutos a la discusión en parejas y pide 2 o 3 intervenciones en plenaria. Sin juicio: la intuición experta es legítima; el problema es no saber cuándo se usa cada cosa. Guarda las respuestas para el ticket de salida ("¿qué dato habría cambiado esa decisión?").
 :::
 
 # Bloque 1 · Del dato a la decisión {background-color="#107895"}
@@ -73,12 +138,31 @@ Dedicar 8-10 minutos a debate en parejas y pedir 2 o 3 intervenciones en plenari
 
 | Nivel | Pregunta | Ejemplo |
 | :--- | :--- | :--- |
-| **Dato** | ¿Qué registramos? | Venta de $120 el 3 de mayo a las 14:32 h |
-| **Información** | ¿Qué significa? | Las ventas del canal web cayeron un 12 % en mayo |
-| **Conocimiento** | ¿Por qué ocurre? | La caída coincide con problemas con la pasarela de pago móvil |
-| **Decisión** | ¿Qué hacemos? | Revertir el pago móvil si es necesario, lanzar prueba A/B y monitorear |
+| **Dato** | ¿Qué registramos? | Una venta de 120 USD el 3 de mayo |
+| **Información** | ¿Qué significa? | Las ventas del canal web cayeron 12 % en mayo |
+| **Conocimiento** | ¿Por qué ocurre? | La caída coincide con un cambio de checkout |
+| **Decisión** | ¿Qué hacemos? | Revertir el cambio y medir el efecto |
 
-La jerarquía no es automática: cada paso requiere contexto, método científico y responsabilidad compartida.
+La jerarquía no es automática: cada paso requiere contexto, análisis y responsabilidad.
+
+## Actividad 1 · La escalera de tu organización {.smaller}
+
+**10 min · equipos de 3 (mezclando sectores)**
+
+Elijan **un dato** que su organización registra (una factura, un ingreso a laboratorio, un pedido, una consulta) y suban la escalera:
+
+| Peldaño | Su respuesta |
+| :--- | :--- |
+| Dato | ¿Qué registran? |
+| Información | ¿Qué significa al resumirlo? |
+| Conocimiento | ¿Qué explicaría el patrón? |
+| Decisión | ¿Qué cambiaría si lo supieran a tiempo? |
+
+**Preguntas de control:** ¿en qué peldaño se queda atascada su organización? ¿Quién es responsable de subir al siguiente?
+
+::: {.notes}
+Pasea por los equipos. El atasco más común es entre información y conocimiento (se reporta pero no se explica) o entre conocimiento y decisión (se entiende pero no se actúa). Pide a dos equipos que compartan en 1 minuto cada uno. Anota los peldaños donde se atascan: los usarás en el Bloque 3 para mostrar dónde ayuda Python.
+:::
 
 ## ¿Qué es una organización dirigida por datos?
 
@@ -90,21 +174,45 @@ Una organización dirigida por datos cumple tres condiciones:
 
 > No es una empresa con más datos. Es una empresa que decide mejor por ellos.
 
-## Mitos frecuentes
+## Cuando la intuición falla {.smaller}
 
-| Mito común | Realidad organizacional |
-| :--- | :--- |
-| *«Más volumen de datos siempre es mejor»* | Datos sin calidad ni propósito aumentan los costos y el ruido. |
-| *«Comprar la plataforma X nos hace data-driven»* | La tecnología habilita; los procesos y la cultura transforman. |
-| *«La analítica es un proyecto del área de TI»* | Es una capacidad estratégica liderada por las áreas de negocio. |
-| *«Contratemos un científico de datos estrella»* | Se necesitan roles, procesos, gobernanza y alfabetización. |
-| *«Los datos son objetivos y hablan por sí solos»* | Los datos requieren contextualización, hipótesis y juicio humano ético. |
+**Actividad opcional · 5 min · "Test de ignorancia" de Gapminder**
+
+- Proyecta algunas preguntas del test de Gapminder (gapminder.org) y vota con tarjetas.
+- Compara el resultado del grupo con el azar y con las respuestas correctas.
+- Conclusión: tener opinión no es tener evidencia; incluso personas muy preparadas se equivocan de forma sistemática.
 
 ::: {.notes}
-Repasar rápidamente cada mito pidiendo a los participantes que levanten la mano si han vivido alguno en carne propia.
+Úsala si vas adelantado de tiempo o si el grupo está muy convencido de que "con la experiencia basta". Conecta con Hans Rosling y *Factfulness*. Si no hay conexión estable, salta a la siguiente diapositiva.
 :::
 
-# Bloque 2 · Señales y casos {background-color="#107895"}
+# Bloque 2 · Mitos y señales de madurez {background-color="#107895"}
+
+## Mitos frecuentes
+
+| Mito | Realidad |
+| :--- | :--- |
+| “Más datos siempre es mejor” | Datos sin calidad ni propósito aumentan el ruido. |
+| “Comprar la herramienta nos hace data-driven” | La herramienta habilita; la cultura y los procesos transforman. |
+| “Es un proyecto de TI” | Es una capacidad organizacional con liderazgo de negocio. |
+| “Necesitamos un científico de datos y listo” | Se necesitan roles, procesos, gobernanza y alfabetización. |
+| “Los datos hablan por sí solos” | Los datos requieren interpretación, contexto y juicio. |
+
+## Actividad 2 · Mito o realidad {.smaller}
+
+**10 min · votación en vivo**
+
+Lee cada frase; el grupo vota con tarjetas (verde = realidad, rojo = mito) o con Mentimeter. Después de cada voto, una persona justifica con un ejemplo de su organización.
+
+1. “Si tenemos un dashboard, ya decidimos con datos.”
+2. “Los datos de Excel no sirven para analítica seria.”
+3. “Un buen modelo compensa datos mal registrados.”
+4. “La IA generativa hace innecesario entender los datos.”
+5. “Medir más indicadores mejora la gestión.”
+
+::: {.notes}
+Respuestas orientativas: 1) mito; 2) mito, Excel es válido, el problema es la reproducibilidad y la escala (retomar en el Bloque 3); 3) mito (basura entra, basura sale); 4) mito, la IA produce respuestas plausibles que hay que verificar; 5) mito, salvo que cada indicador tenga una decisión asociada. Premia los desacuerdos: son la parte pedagógica.
+:::
 
 ## Seis señales de una organización data-driven
 
@@ -115,32 +223,51 @@ Repasar rápidamente cada mito pidiendo a los participantes que levanten la mano
 - **Capacidad distribuida:** no todo depende de un equipo central.
 - **Gobernanza y ética:** privacidad, seguridad y sesgos se gestionan explícitamente.
 
+## Actividad 3 · Auditoría exprés {.smaller}
+
+**10 min · en parejas**
+
+Puntúa tu organización de **0 a 3** en cada señal (0 = no existe, 1 = esporádico, 2 = habitual en algunas áreas, 3 = práctica general). Escribe **una evidencia** por puntaje.
+
+<div class="worksheet worksheet-3" markdown>
+
+| Señal | Puntaje | Evidencia |
+| :--- | :---: | :--- |
+| Preguntas antes que respuestas | | |
+| Datos accesibles y confiables | | |
+| Decisiones documentadas | | |
+| Experimentación | | |
+| Capacidad distribuida | | |
+| Gobernanza y ética | | |
+
+</div>
+
+::: {.notes}
+Pide que marquen su señal más fuerte y su brecha más grande; las usarán en el Bloque 3 (¿qué señal podría reforzar Python?) y en la actividad del módulo. Aclara que el puntaje sin evidencia no vale: es una opinión.
+:::
+
 ## Dos arquetipos
 
 :::: {.columns}
 
 ::: {.column width="50%"}
+### La empresa que compra herramientas
 
-### Arquetipo A: Acumuladora de herramientas
-
-* Colecciona licencias de BI y almacenes de datos.
-* Los reportes proliferan pero nadie los consulta.
-* Múltiples «versiones de la verdad» por departamento.
-* El error se castiga; los fracasos se ocultan.
-* La transformación se apaga tras el proyecto piloto.
-
+- Acumula dashboards y reportes
+- Mide todo, decide igual
+- No hay dueño de los datos
+- Los errores se ocultan
+- La transformación se agota en el piloto
 :::
 
 ::: {.column width="50%"}
+### La que cambia decisiones
 
-### Arquetipo B: Conductora de decisiones
-
-* Inicia definiendo el problema de negocio y el impacto.
-* Datos gobernados con propiedad (*data ownership*) clara.
-* Métricas operativas alineadas con la estrategia general.
-* Pruebas controladas y ciclos ágiles de retroalimentación.
-* Escala soluciones reproducibles y comparte aprendizajes.
-
+- Empieza por una decisión valiosa
+- Define métricas y responsables
+- Documenta supuestos y resultados
+- Aprende de los experimentos
+- Escala lo que funciona
 :::
 
 ::::
@@ -149,81 +276,301 @@ Repasar rápidamente cada mito pidiendo a los participantes que levanten la mano
 Pide al grupo que ubique a su organización en uno de los dos arquetipos. Insiste en que la diferencia no es tecnológica: es de comportamiento y gobernanza.
 :::
 
+# Pausa · 10 minutos {background-color="#555555"}
 
-# Bloque 2 · Python en la Visión Data-Driven {background-color="#107895"}
+# Bloque 3 · Python: el motor de la decisión {background-color="#107895"}
 
-## El cuello de botella: La trampa de las hojas de cálculo
+## Una advertencia honesta
 
-* **Fragilidad operativa:** Fórmulas manuales ocultas, macros no documentadas y enlaces rotos entre archivos compartidos.
-* **El infierno de las versiones:** *«Ventas_Consolidado_v3_Final_revisado_FP.xlsx»*. No existe trazabilidad ni auditoría clara.
-* **Falta de reproducibilidad:** El analista repite manualmente 4 horas de «copiar y pegar» cada lunes por la mañana.
-* **Límites de escala:** Al superar cientos de miles de registros, los cálculos colapsan y el procesamiento se paraliza.
+> **Python no hace data-driven a nadie.**
+
+Acabamos de ver que la herramienta no es la cultura. Entonces, ¿por qué un diplomado de organizaciones dirigidas por datos usa Python?
+
+**Porque Python hace *operables* las seis señales.** Convierte buenas intenciones en prácticas repetibles, auditables y escalables.
 
 ::: {.notes}
-Aclarar que Excel es una excelente herramienta personal, pero cuando se convierte en la base de la toma de decisiones corporativa, se convierte en un riesgo sistémico operacional.
+Vuelve a la diapositiva "Lo que ustedes dijeron": una parte del grupo espera que la tecnología sea la solución. Esta advertencia previene el mito y, a la vez, justifica el curso. Pausa para que se asiente.
 :::
 
-## ¿Por qué Python en una organización moderna?
+## ¿Por qué Python y no otra cosa?
+
+- **Es el lenguaje de la analítica:** en la encuesta de Stack Overflow 2025 lo usa cerca del 58 % de los desarrolladores, 7 puntos porcentuales más que en 2024.
+- **Un solo lenguaje, todo el ciclo:** obtener datos, limpiarlos, analizarlos, visualizarlos, modelarlos y publicarlos.
+- **Ecosistema abierto y gratuito:** pandas, NumPy, matplotlib, scikit-learn, Jupyter, Streamlit.
+- **Lengua franca de la IA:** la mayoría de las herramientas de IA y aprendizaje automático se construyen y se integran en Python.
+- **Legible:** se parece al lenguaje natural; un contador o un ingeniero puede leerlo y revisarlo.
+
+*Fuente: Stack Overflow Developer Survey 2025 (survey.stackoverflow.co/2025).*
+
+::: {.notes}
+Antes de presentar, comprueba si ya se publicó la edición 2026 de la encuesta y actualiza la cifra. Aclara que "uso entre desarrolladores" no es "uso en organizaciones", pero indica que el talento y la comunidad disponibles crecen.
+:::
+
+## Las seis señales y lo que Python aporta {.smaller}
+
+| Señal | Cómo la hace operable Python |
+| :--- | :--- |
+| Preguntas antes que respuestas | Un *notebook* junta pregunta, código, resultado y conclusión en un solo documento. |
+| Datos accesibles y confiables | Conecta Excel, bases SQL y APIs; automatiza controles de calidad en cada carga. |
+| Decisiones documentadas | El código y los notebooks versionados dejan un rastro auditable de cómo se llegó a la cifra. |
+| Experimentación | Pruebas estadísticas, simulación y pruebas A/B con unas pocas líneas. |
+| Capacidad distribuida | Es gratuito, está en la nube (Colab) y cualquier profesional puede aprender lo básico. |
+| Gobernanza y ética | Reproducibilidad, control de versiones y auditoría de sesgos y de datos sensibles. |
+
+::: {.notes}
+Esta es la diapositiva central del bloque. Pide a cada pareja que recupere su "brecha más grande" de la Actividad 3 y que diga qué fila de la tabla la atacaría. Es la conexión explícita entre madurez y Python.
+:::
+
+## El cuello de botella: la trampa de las hojas de cálculo {.smaller}
+
+- **Fragilidad operativa:** fórmulas manuales ocultas, macros no documentadas y enlaces rotos entre archivos compartidos.
+- **El infierno de las versiones:** *«Ventas_Consolidado_v3_Final_revisado_FP.xlsx»*. No hay trazabilidad ni auditoría clara.
+- **Falta de reproducibilidad:** el analista repite manualmente cuatro horas de «copiar y pegar» cada lunes.
+- **Límites de escala:** al superar cientos de miles de registros, los cálculos colapsan.
+
+> Excel es una excelente herramienta personal. El problema aparece cuando se convierte en la base de las decisiones corporativas.
+
+::: {.notes}
+Aclara que Excel es válido y que el problema no es la herramienta, sino la falta de reproducibilidad, gobierno y escala cuando el análisis se vuelve crítico. Esta diapositiva prepara la comparación de la siguiente.
+:::
+
+## Excel y Python: complementarios, no rivales
+
+| Criterio | Excel | Python |
+| :--- | :--- | :--- |
+| Exploración rápida | ✅ Excelente | ✅ Muy buena |
+| Repetir el análisis cada mes | ⚠️ Manual, propenso a errores | ✅ Se ejecuta con un clic |
+| Volumen de datos | ⚠️ Se vuelve lento | ✅ Escala |
+| Rastro de qué se hizo | ⚠️ Difícil de auditar | ✅ El código lo documenta |
+| Integrar fuentes y automatizar | ⚠️ Limitado | ✅ Su fortaleza |
+| Curva de aprendizaje | ✅ Baja | ⚠️ Media |
+
+**La pregunta no es cuál es mejor, sino cuándo Excel se queda corto.**
+
+## La escalera de valor de Python
 
 :::: {.columns}
 
+::: {.column width="25%"}
+**1 · Automatizar**
+
+Reemplazar tareas repetitivas: consolidar reportes, depurar archivos.
+:::
+
+::: {.column width="25%"}
+**2 · Analizar**
+
+Resumir, comparar y visualizar con rigor y a repetición.
+:::
+
+::: {.column width="25%"}
+**3 · Predecir**
+
+Modelos para anticipar demanda, riesgo o abandono.
+:::
+
+::: {.column width="25%"}
+**4 · Escalar**
+
+Convertir el análisis en una aplicación o servicio que otros usan.
+:::
+
+::::
+
+> Se empieza por el peldaño 1: es donde el retorno es más rápido y el riesgo, menor.
+
+::: {.notes}
+Conecta con la próxima sesión (descriptivo, diagnóstico, predictivo, prescriptivo). Lo que más pidieron en el formulario ("automatizar", "mejorar los tiempos") está en el peldaño 1. Dilo explícitamente.
+:::
+
+## El ecosistema analítico de Python
+
+![Diagrama de la arquitectura de datos](../images/diagrama_arquitectura_datos.jpg)
+
+::: {.notes}
+Recorre el diagrama de abajo hacia arriba: ingesta y gobierno, análisis exploratorio y visualización, modelado e inferencia, y productos de datos para decidir. El diplomado cubre este recorrido de forma modular: empezamos por los fundamentos y avanzamos hasta los modelos, dashboards y la optimización.
+:::
+
+## Trazabilidad: la auditoría del dato {.smaller}
+
+:::: {.columns}
 ::: {.column width="50%"}
 
-##### 1. Reproducibilidad y Gobernanza
+### Proceso tradicional (opaco)
 
-* Código legible que funciona como documentación viva del proceso.
-* Control de versiones real mediante repositorios (*Git*).
-* Flujo automatizado: el análisis se programa una vez y corre idéntico siempre.
+1. Extracción manual a CSV desde el ERP.
+2. Limpieza «a ojo» eliminando filas en Excel.
+3. Pegado de fórmulas de cálculo.
+4. Exportación a PDF para la gerencia.
+
+*Si un cálculo falla, nadie sabe dónde estuvo el error.*
 
 :::
 ::: {.column width="50%"}
 
-##### 2. El Lenguaje Puente
+### Proceso con Python (auditable)
 
-* Conecta al analista financiero, al ingeniero de datos y al tomador de decisiones.
-* Permite pasar del análisis exploratorio ad-hoc a pipelines productivos y aplicaciones web de datos en semanas.
+1. Conexión directa a la base de datos.
+2. Reglas de validación explícitas (`assert`, filtros).
+3. Transformación documentada y versionada.
+4. Reporte generado automáticamente con Quarto.
+
+*Cada supuesto queda registrado y se puede reproducir.*
 
 :::
 ::::
 
 ::: {.notes}
-Explicar que Python democratiza el acceso a técnicas que antes estaban reservadas para costosos software propietarios de estadística (SAS, SPSS, etc.).
+Vincula esto con el gobierno de datos: la gobernanza no es burocracia, es la certeza de que el dato utilizado para decidir es íntegro y verificable. Esta es la señal "decisiones documentadas" hecha práctica.
 :::
 
-## El ecosistema analítico de Python
+## Mitos sobre Python {.smaller}
 
-!["Diagrama de la arquitectura de datos"](../images/diagrama_arquitectura_datos.jpg)
+| Mito | Realidad |
+| :--- | :--- |
+| “Hay que ser programador de oficio” | Para empezar bastan unas pocas estructuras y mucha práctica con datos reales. |
+| “Es solo para científicos de datos” | Contadores, administradores e ingenieros lo usan para automatizar su trabajo. |
+| “Con IA ya no hace falta aprender Python” | La IA escribe código plausible; hay que saber leerlo y verificarlo. |
+| “Automatizar es reemplazar personas” | Libera tiempo para interpretar y decidir, que es donde está el valor. |
+| “Python lo resuelve todo” | No arregla datos malos, preguntas vagas ni culturas que ocultan errores. |
+
+## Mini-laboratorio · El caso del checkout {.smaller}
+
+**Actividad 4 · 20 min · en Google Colab (sin instalar nada)**
+
+Recorreremos con código **la misma escalera** que vimos en el Bloque 1: la caída de 12 % de las ventas web tras un cambio de checkout.
+
+1. Abre un cuaderno nuevo en colab.research.google.com.
+2. Copia y ejecuta cada bloque de código de las siguientes diapositivas.
+3. En cada paso, responde en voz alta: **¿qué peldaño acabo de subir?**
+
+Los datos son **simulados**: no hace falta descargar nada.
 
 ::: {.notes}
-Destacar cómo este diplomado cubre de forma modular este recorrido: desde la manipulación de datos hasta la construcción de modelos predictivos orientados a la toma de decisiones de negocio.
+Prepara el cuaderno de antemano y compártelo como solo lectura (cada quien hace "Guardar una copia en Drive"). Plan B si falla internet: proyecta tú el código y que el grupo prediga el resultado antes de ejecutarlo. Anticipa errores típicos: sangría, comillas, olvidar ejecutar la celda de importación. Normaliza el error: forma parte de aprender.
 :::
 
-## Caso en vivo: Del dato crudo a la decisión en minutos
+## Paso 1 · Dato {.smaller}
 
 ```python
+import numpy as np
 import pandas as pd
-import seaborn as sns
 import matplotlib.pyplot as plt
+from scipy import stats
 
-# 1. Ingesta estructurada
-df = pd.read_csv("transacciones_clientes.csv")
+rng = np.random.default_rng(7)
+dias = pd.date_range("2026-03-01", "2026-06-30", freq="D")
 
-# 2. Análisis de comportamiento: Churn vs. Antigüedad y Ticket Promedio
-resumen = df.groupby('abandono').agg(
-    ticket_medio=('monto', 'mean'),
-    reclamaciones=('quejas', 'mean'),
-    clientes=('id', 'count')
-).reset_index()
+def ventas(base, caida=1.0):
+    ruido = rng.normal(1, 0.08, len(dias))
+    factor = np.where(dias >= "2026-05-01", caida, 1.0)
+    return base * ruido * factor
 
-# 3. Revelar la señal de negocio
-print(resumen)
+df = pd.DataFrame({
+    "fecha": dias,
+    "web": ventas(5000, caida=0.88),
+    "tienda": ventas(7000),
+}).melt(id_vars="fecha", var_name="canal", value_name="ventas")
+
+df.head()
 ```
-* **En segundos:** Descubrimos que los clientes que abandonan tienen 4x más reclamos sin resolver en su primer mes.
-* **Decisión inmediata:** Implementar protocolo de atención prioritaria en los primeros 30 días del ciclo de vida.
+
+## Paso 2 · Información
+
+```python
+mensual = (
+    df.assign(mes=df["fecha"].dt.to_period("M"))
+      .pivot_table(index="mes", columns="canal",
+                   values="ventas", aggfunc="mean")
+)
+
+(mensual.pct_change() * 100).round(1)
+```
+
+**¿Qué significa?** Busca el canal y el mes donde cambió la tendencia.
 
 ::: {.notes}
-Mostrar cómo un script conciso y legible en Python aporta transparencia absoluta sobre los criterios de cálculo, eliminando discusiones estériles sobre cómo se construyó el indicador.
+Resultado esperado: el canal web cae alrededor de 12 % en mayo; tienda se mantiene. Pregunta: ¿por qué usamos la media diaria y no la suma mensual? (Porque abril y mayo tienen distinto número de días: un ejemplo de decisión metodológica.)
 :::
+
+## Paso 3 · Conocimiento
+
+```python
+web = df[df["canal"] == "web"].set_index("fecha")["ventas"]
+
+ax = web.plot(figsize=(9, 3.5), title="Ventas diarias del canal web")
+ax.axvline("2026-05-01", color="red", linestyle="--",
+           label="Cambio de checkout")
+ax.legend()
+plt.show()
+```
+
+**¿Qué explicación sugiere el gráfico?** ¿Qué otras explicaciones habría que descartar?
+
+::: {.notes}
+Alternativas a discutir: estacionalidad, campañas, precios, caída del tráfico (no de la conversión), competencia. Una gráfica sugiere, no demuestra.
+:::
+
+## Paso 4 · Decisión
+
+```python
+antes, despues = web[:"2026-04-30"], web["2026-05-01":]
+t, p = stats.ttest_ind(antes, despues, equal_var=False)
+
+print(f"Antes: {antes.mean():,.0f} | "
+      f"Después: {despues.mean():,.0f} | p = {p:.4f}")
+```
+
+**Regla de decisión (la fijamos *antes* de mirar):** si hay diferencia estadística y el cambio coincide con el checkout, revertimos para un grupo de usuarios y medimos.
+
+## Qué dijo el análisis y qué no
+
+- ✅ La caída **no parece azar**: es una diferencia sistemática.
+- ❌ El test **no demuestra** que el checkout la causó.
+- ➡️ Para saber el *porqué* se necesita un **experimento** (A/B): la señal de experimentación.
+- 📝 Y la decisión, con sus supuestos, debe **quedar documentada**.
+
+> Python no tomó la decisión. Nos ayudó a tomarla con evidencia, de forma repetible y auditable.
+
+::: {.notes}
+Cierra el laboratorio con esta distinción entre correlación y causalidad. Pregunta: ¿cuántas de las seis señales tocamos en este ejercicio? (Preguntas antes que respuestas, datos, documentación, experimentación, capacidad distribuida.)
+:::
+
+## Python e IA: asistente, no sustituto
+
+- Los asistentes de IA escriben código Python en segundos; en la encuesta de Stack Overflow 2025, el 84 % de los desarrolladores usa o planea usar herramientas de IA.
+- Pero cerca de la mitad desconfía de la exactitud de sus resultados.
+- La competencia clave pasa de **escribir** código a **leer, probar y cuestionar** código.
+
+**Regla del diplomado:** nunca se usa un resultado que no se entienda y no se haya verificado.
+
+::: {.notes}
+Cifras de Stack Overflow Developer Survey 2025; verifica si hay edición más reciente. Conecta con el mito "los datos hablan por sí solos": ahora también "la IA habla por sí sola".
+:::
+
+## Actividad 5 · Mi caso Python {.smaller}
+
+**10 min · individual, luego en parejas**
+
+Completa este canvas para **tu** organización:
+
+<div class="worksheet worksheet-2" markdown>
+
+| Elemento | Tu respuesta |
+| :--- | :--- |
+| Una decisión que hoy se toma sin datos suficientes | |
+| El dato que la mejoraría | |
+| Una tarea repetitiva que Python podría automatizar | |
+| Un riesgo (calidad, privacidad, sesgo, dependencia de una persona) | |
+| Primer paso en la próxima semana | |
+
+</div>
+
+::: {.notes}
+Este canvas alimenta la actividad del módulo y el proyecto final del diplomado: pide que lo conserven. Elige a dos personas para compartir la "tarea repetitiva". Es la mejor evidencia de valor percibido.
+:::
+
+# Bloque 4 · Liderazgo, cultura y diagnóstico {background-color="#107895"}
 
 ## El rol del liderazgo
 
@@ -234,108 +581,71 @@ El liderazgo data-driven no consiste en saber programar. Consiste en:
 - Alinear incentivos con métricas que importan, no con vanity metrics.
 - Invertir en datos, talento y gobernanza de forma sostenida.
 - Modelar la transparencia: decir qué no se sabe y qué se va a probar.
+- **Entender lo suficiente de Python para hacer buenas preguntas al equipo que lo usa.**
 
-## Trazabilidad: La auditoría del dato
+## Casos para discutir {.smaller}
 
-:::: {.columns}
-::: {.column width="50%"}
-
-### Proceso tradicional (Opaco)
-
-1. Extracción manual a CSV desde el ERP.
-2. Limpieza «a ojo» eliminando filas en Excel.
-3. Pegado de fórmulas de cálculo de comisiones.
-4. Exportación en PDF a la gerencia.
-* *¿Qué pasa si un cálculo falla? Nadie sabe dónde estuvo el error.*
-
-:::
-::: {.column width="50%"}
-
-### Proceso con Python (Auditable)
-
-1. Conexión directa mediante script a la base de datos.
-2. Reglas de validación explícitas (`assert`, filtros tipificados).
-3. Transformación documentada y versionada.
-4. Generación automática del reporte Quarto / reveal.js.
-* *Auditoría total: cada supuesto queda registrado.*
-
-:::
-::::
-
-::: {.notes}
-Vincular esto con el gobierno de datos: la gobernanza no es burocracia, es la certeza de que el dato utilizado para decidir es íntegro y verificable.
-:::
-
-
-# Bloque 3 · Taller: Diagnóstico de Madurez {background-color="#107895"}
-
-## Las 6 dimensiones de madurez data-driven
-
-| Dimensión | Enfoque de evaluación | Pregunta diagnóstica |
+| Caso | Decisión que cambió | Pregunta guía |
 | :--- | :--- | :--- |
-| **1. Estrategia y Liderazgo** | Visión y patrocinio | ¿La alta dirección lidera con datos y financia capacidades sostenidas? |
-| **2. Datos y Calidad** | Integridad y accesibilidad | ¿Existen fuentes únicas de verdad y dueños de datos formalmente asignados? |
-| **3. Tecnología y Código** | Infraestructura y automatización | ¿Se usan herramientas reproducibles (Python/SQL) o procesos manuales frágiles? |
-| **4. Talento y Cultura** | Alfabetización analítica | ¿Los equipos de negocio saben formular preguntas cuantitativas y retar supuestos? |
-| **5. Gobernanza y Ética** | Seguridad, linaje y cumplimiento | ¿Se gestionan explícitamente la privacidad, los accesos y los sesgos algorítmicos? |
-| **6. Uso en Decisiones** | Acción e impacto | ¿Las decisiones estratégicas se documentan con hipótesis y métricas ex ante? |
+| *Moneyball* (Oakland Athletics) | Cómo valorar y contratar jugadores | ¿Qué creencia arraigada desafiaron los datos? |
+| Proyecto Oxygen (Google) | Qué hace un buen gerente | ¿Cómo convertir una opinión en una hipótesis medible? |
+| Experimentación continua (Booking.com) | Qué cambios se adoptan en el producto | ¿Qué cultura hace posible equivocarse barato y rápido? |
+
+**En equipos:** elijan un caso; en 4 minutos identifiquen **qué señal** de las seis lo explica mejor y **qué rol jugó el liderazgo**.
 
 ::: {.notes}
-Explicar que la madurez es un continuo de 1 (Ad-hoc / Reactivo) a 5 (Optimizado / Predictivo). Los saltos de madurez deben ser equilibrados: de nada sirve tener tecnología nivel 5 con cultura nivel 1.
+Para profundizar, el recurso base es el artículo de Stefan Thomke en HBR sobre cultura de experimentación (ver diapositiva de recursos). Si prefieres casos regionales, sustituye una fila por una organización venezolana o latinoamericana que conozcas. Verifica los detalles de cada caso antes de afirmarlos como hechos.
 :::
 
-## Actividad en equipos: Radar de madurez (25 min)
+## Taller · Diagnóstico exprés de madurez {.smaller}
 
-**Instrucciones para la dinámica grupal:**
+**Actividad 6 · 25 min · equipos de 4–5**
 
-1. Formen equipos de 3 o 4 participantes y elijan la organización de uno de los miembros.
-2. Asignen una puntuación de **1 a 5** a cada una de las 6 dimensiones, exigiendo **al menos una evidencia concreta** para justificar cada nota.
-3. Identifiquen la **brecha más crítica** (la dimensión con menor puntaje que frena el crecimiento del negocio).
-4. Diseñen un *quick-win* que pueda implementarse en menos de 30 días para empezar a cerrar esa brecha.
+1. Elijan **una** organización de uno de los integrantes (o un caso conocido).
+2. Puntúen de **0 a 3** las seis dimensiones: **estrategia, datos, tecnología, talento, gobernanza y uso**.
+3. Identifiquen **una brecha** y **un quick win** (algo que se logre en 30 días, quizá con Python).
+4. Presenten en **90 segundos**: puntaje más alto, más bajo y primer paso.
+
+| Puntaje | Significado |
+| :---: | :--- |
+| 0 | No existe |
+| 1 | Aislado o dependiente de una persona |
+| 2 | Formal en algunas áreas |
+| 3 | Sistemático, medido y mejorado |
 
 ::: {.notes}
-El docente circula entre los grupos. Fomentar la discusión: recordar que la evidencia debe ser factual (ej. "nuestro inventario se concilia en hojas de cálculo no versionadas", no "creo que estamos mal en tecnología").
+Es el ensayo general de la actividad del módulo. Distingue brecha (algo estructural que cierra el cambio sostenido) de quick win (algo concreto y pequeño). Recoge los puntajes en una hoja compartida para armar, con Python, el radar de madurez del grupo en la sesión siguiente (gancho natural).
 :::
 
-## Plantilla: Hoja de ruta de 90 días
+## Plantilla: hoja de ruta de 90 días {.smaller}
 
 Para la brecha priorizada, define una ficha de acción ejecutiva:
 
-* **Problema específico:** ¿Qué decisión se está tomando a ciegas o qué proceso manual genera pérdidas?
-* **Acción concreta:** ¿Qué solución mínima viable (análisis en Python, integración de fuentes o prueba piloto) se ejecutará?
-* **Líder responsable:** ¿Quién asume la propiedad del proyecto en el negocio y en analítica?
-* **Indicador de éxito (KPI):** ¿Cómo sabremos si la acción generó valor medible?
-* **Hito de revisión:** Fecha fija de evaluación a los 30, 60 y 90 días.
+| Campo | Pregunta |
+| :--- | :--- |
+| **Problema específico** | ¿Qué decisión se toma a ciegas o qué proceso manual genera pérdidas? |
+| **Acción concreta** | ¿Qué solución mínima viable se ejecutará? |
+| **Líder responsable** | ¿Quién asume la propiedad en el negocio y en analítica? |
+| **Indicador de éxito** | ¿Cómo sabremos si la acción generó valor medible? |
+| **Hito de revisión** | ¿Cuándo evaluamos a los 30, 60 y 90 días? |
+
+> Dos o tres acciones bien ejecutadas valen más que un plan de veinte.
 
 ::: {.notes}
-Mostrar que una hoja de ruta exitosa no intenta resolver todos los problemas a la vez, sino que elige dos o tres victorias tempranas que demuestren retorno tangible y ganen credibilidad para el programa.
+Muestra que una hoja de ruta exitosa no intenta resolver todos los problemas a la vez: elige dos o tres victorias tempranas que demuestren retorno tangible. Pide que cada acción tenga dueño, indicador y fecha; sin eso es una intención, no un plan.
 :::
 
-## Plenaria: Lecciones de la priorización (15 min)
+## Plenaria: lecciones de la priorización (10 min) {.smaller}
 
-* Cada equipo expone en 2 minutos su dimensión más crítica y la acción de 90 días propuesta.
-* **Patrón común en organizaciones:** La tecnología suele estar más avanzada que la cultura de liderazgo y la gobernanza.
-* **El antídoto:** Proyectos pequeños de alto impacto que demuestren el valor del dato reproducible antes de solicitar grandes presupuestos de infraestructura.
+- Cada equipo expone en **90 segundos** su dimensión más crítica y la acción de 90 días propuesta.
+- **Patrón común:** la tecnología suele estar más avanzada que la cultura de liderazgo y la gobernanza.
+- **El antídoto:** proyectos pequeños de alto impacto que demuestren el valor del dato reproducible antes de pedir grandes presupuestos de infraestructura.
 
 ::: {.notes}
-Sintetizar en la pizarra los puntos en común de los equipos para consolidar el aprendizaje colectivo.
+Sintetiza en la pizarra los puntos en común de los equipos. Si el grupo es grande, pide solo a tres equipos que compartan y recoge el resto en una hoja compartida.
 :::
 
-# Cierre y Próximos Pasos {background-color="#107895"}
-
-## Síntesis de la sesión
-
-* **Data-driven es un hábito de decisión:** Comprar licencias sin cambiar la forma de premiar y decidir solo genera burocracia digital.
-* **El dato cobra vida en la acción:** La analítica debe cerrar el ciclo; si no altera una decisión de negocio, no crea valor.
-* **Python es el catalizador:** Proporciona trazabilidad, reproducibilidad y escalabilidad, liberando al talento de las tareas manuales repetitivas.
-* **La transformación es gradual:** Se avanza cerrando brechas concretas en una hoja de ruta con patrocinio y métricas claras.
-
-::: {.notes}
-Cierre conceptual. Vincular esta sesión con el resto del diplomado: aquí definimos el porqué y el hacia dónde; en las siguientes sesiones aprenderemos el cómo con Python.
-:::
-
-
-## Actividad evaluada del Módulo 00
+## Actividad del módulo
 
 ### Diagnóstico de madurez data-driven
 
@@ -348,7 +658,7 @@ Evalúa una organización en seis dimensiones, identifica brechas y propone una 
 [[Ver actividad completa](../../actividades/modulo-00/)]{.button}
 
 ::: {.notes}
-Explica la diferencia entre una brecha y una victoria rápida. Recomienda elegir una organización real para que el ejercicio tenga fricción útil. Recuerda que la actividad se evalúa con rúbrica.
+Explica la diferencia entre una brecha y un quick win. Recomienda elegir una organización real para que el ejercicio tenga fricción útil. Recuerda que la actividad se evalúa con rúbrica. Menciona que el canvas de la Actividad 5 y el diagnóstico del taller son insumos directos.
 :::
 
 ## Ideas clave
@@ -357,21 +667,67 @@ Explica la diferencia entre una brecha y una victoria rápida. Recomienda elegir
 - El valor aparece cuando el dato cambia una pregunta, una decisión o una acción.
 - La madurez se construye en dimensiones: estrategia, datos, tecnología, talento, gobernanza y uso.
 - El liderazgo crea las condiciones; la cultura las sostiene.
+- La tecnología suele avanzar más rápido que la cultura y la gobernanza; los *quick wins* ayudan a cerrar esa brecha.
+- **Python no crea la cultura, pero hace repetibles, auditables y escalables las prácticas que la sostienen.**
 
-## Próxima sesión: Módulo 00 · Sesión 2
+## Cierre · Ticket de salida {.smaller}
 
-### Del dato a la decisión: Arquitectura y tipos de análisis
+**5 min · en una tarjeta o formulario**
 
-* Las capas del ecosistema de datos: Fuentes, Ingesta, Almacenamiento, Gobierno y Consumo.
-* El ciclo de vida del dato y los puntos típicos de fractura.
-* Los cuatro tipos de análisis: Descriptivo, Diagnóstico, Predictivo y Prescriptivo.
-* Configuración de nuestro entorno de trabajo con Python y Quarto.
+1. Vuelve a tu "autopsia de decisión": ¿qué dato la habría mejorado?
+2. ¿Qué señal de madurez crees que más le falta a tu organización?
+3. ¿Qué es lo primero que automatizarías con Python?
+4. Una duda que te llevas.
+
+::: {.notes}
+Lee algunas respuestas en voz alta (anónimas) y úsalas para abrir la siguiente sesión. Las dudas son tu insumo para ajustar el ritmo del diplomado.
+:::
+
+## Próxima sesión
+
+### Del dato a la decisión
+
+- El ecosistema de datos y sus capas
+- El ciclo de vida del dato
+- Análisis descriptivo, diagnóstico, predictivo y prescriptivo
+- Cómo diagnosticar la madurez y priorizar una hoja de ruta
+
+**Antes de la sesión:** crea tu cuenta de Google (para Colab) y completa el canvas de la Actividad 5.
 
 ## Referencias
 
-* **Anderson, Carl.** *Creating a Data-Driven Organization: Practical Advice from the Trenches*. O'Reilly Media.
-* **Palacio, Alan Bernardo.** *The Art of Data-Driven Business: Transform your organization with Python machine learning*. Packt.
-* **Treder, Martin.** *Becoming A Data-Driven Organisation: Unlock the Value of Your Data*. Springer.
-* **Morrison, Rupert.** *Data-Driven Organization Design*. Kogan Page.
-* **Odaro, Edosa.** *The Value Driven Data Workbook*.
-* **Davenport, Thomas.** *Analytics 3.0*. Harvard Business Review.
+- Davenport, T. *Analytics 3.0*. Harvard Business Review, 2013.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*.
+- McKinsey & Company. *Insights on data transformation*.
+- Stack Overflow. *Developer Survey 2025*. survey.stackoverflow.co/2025
+
+# Apéndice · Recursos para ampliar {background-color="#555555"}
+
+## Para entender la organización data-driven {.smaller}
+
+- Davenport, T. y Harris, J. *Competing on Analytics*. Harvard Business Review Press.
+- Davenport, T., Harris, J. y Morison, R. *Analytics at Work* (modelo DELTA de madurez).
+- Redman, T. *Data Driven: Profiting from Your Most Important Business Asset*.
+- Bean, R. y Davenport, T. “Companies Are Failing in Their Efforts to Become Data-Driven”. *HBR*, 2019.
+- Thomke, S. “Building a Culture of Experimentation”. *HBR*, 2020.
+- Kohavi, R., Tang, D. y Xu, Y. *Trustworthy Online Controlled Experiments*.
+- Provost, F. y Fawcett, T. *Data Science for Business*.
+
+## Para aprender Python con datos {.smaller}
+
+- **Kaggle Learn:** microcursos gratuitos de Python, pandas y visualización (kaggle.com/learn).
+- McKinney, W. *Python for Data Analysis* (edición abierta en línea, wesmckinney.com/book).
+- VanderPlas, J. *Python Data Science Handbook* (en línea, gratuito).
+- Sweigart, A. *Automate the Boring Stuff with Python* (gratuito en línea): ideal para el peldaño “automatizar”.
+- Severance, C. *Python para todos*: introducción gratuita, con edición en español.
+- Documentación de pandas: *10 minutes to pandas*.
+- Google Colab y Quarto (quarto.org): esta presentación es un documento reproducible.
+
+## Para decidir mejor, comunicar y cuidar la ética {.smaller}
+
+- Rosling, H. *Factfulness* y el test de Gapminder (gapminder.org).
+- Knaflic, C. *Storytelling with Data*; Cairo, A. *How Charts Lie*.
+- Hubbard, D. *How to Measure Anything*; Duke, A. *Thinking in Bets*.
+- O’Neil, C. *Weapons of Math Destruction*; D’Ignazio, C. y Klein, L. *Data Feminism* (acceso abierto).
+- **Datos abiertos para practicar:** Our World in Data, Banco Mundial (data.worldbank.org), CEPALSTAT y conjuntos de Kaggle.
+- **Herramientas de aula:** Mentimeter o Slido (votaciones), Padlet o Miro (paneles).
