@@ -238,3 +238,7 @@ __marimo__/
 /slides/modulo-*/*.html
 /slides/modulo-*/*.md
 /slides/modulo-*/*_files/
+
+# Paquete de presentaciones para distribución
+/dist/
+/docs/presentaciones/*.zip
