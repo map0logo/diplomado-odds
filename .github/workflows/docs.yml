@@ -41,8 +41,18 @@ jobs:
       - name: Renderizar presentaciones
         run: quarto render slides
 
+      - name: Empaquetar presentaciones autocontenidas
+        run: python3 scripts/package_presentations.py
+
       - name: Construir sitio
         run: zensical build --clean
+
+      - name: Subir presentaciones empaquetadas
+        uses: actions/upload-artifact@v4
+        with:
+          name: presentaciones-diplomado-odd
+          path: dist/diplomado-odd-presentaciones.zip
+          if-no-files-found: error
 
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v5
