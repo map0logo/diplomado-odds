@@ -9,6 +9,12 @@ Las **26 presentaciones** del diplomado fueron elaboradas con [Quarto](https://q
     - Pulsa **M** para abrir el menú de diapositivas.
     - Para generar un PDF, abre la presentación con `?print-pdf` al final de la URL y usa la opción de imprimir del navegador.
 
+[ Descargar las 26 presentaciones (.zip) :fontawesome-solid-file-zipper: ](diplomado-odd-presentaciones.zip){ .md-button .md-button--primary }
+
+!!! success "Paquete autocontenido"
+
+    El ZIP incluye las 26 presentaciones en HTML autocontenido, un índice, un manifiesto y un LEEME. Cada archivo puede abrirse directamente en el navegador sin arrastrar carpetas de estilos, scripts o imágenes. Los enlaces a actividades abren el sitio del diplomado.
+
 ## Nivel I · Fundamentos
 
 | Módulo | Sesión 1 | Sesión 2 | Docente |
@@ -51,10 +57,14 @@ Cada sesión sigue una estructura común:
 
 ## Reproducibilidad
 
-Las presentaciones se generan desde los archivos `.qmd` del directorio [`slides/`](https://github.com/map0logo/diplomado-odds/tree/main/slides) y se publican automáticamente con GitHub Actions. Para regenerarlas localmente:
+Las presentaciones se generan desde los archivos `.qmd` del directorio [`slides/`](https://github.com/map0logo/diplomado-odds/tree/main/slides) y se publican automáticamente con GitHub Actions. Para regenerarlas y empaquetarlas localmente:
 
 ```bash
-make slides
+make bundle
 ```
 
-El resultado se escribe en `docs/presentaciones/` y luego se integra al sitio con `make site`.
+El resultado se escribe en `docs/presentaciones/` como HTML autocontenido y en `dist/diplomado-odd-presentaciones.zip` como paquete listo para distribuir. Luego se integra al sitio con:
+
+```bash
+make site
+```
