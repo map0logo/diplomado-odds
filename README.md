@@ -8,6 +8,7 @@ Sitio web público, presentaciones y actividades del **Diplomado en Organizacion
 
 - **Sitio web** construido con [Zensical](https://zensical.org/) `0.1.0`.
 - **26 presentaciones** creadas con [Quarto](https://quarto.org/) `1.11.9` y el tema [`reveal-clean`](https://github.com/grantmcdermott/quarto-revealjs-clean) `1.5.0` para Reveal.js.
+- **Paquete de distribución:** las 26 presentaciones en HTML autocontenido, con índice, manifiesto y ZIP descargable.
 - **13 actividades de módulo** con contexto de negocio, datos, tareas, entregables y rúbricas.
 - **Programa completo:** objetivo, competencias, niveles, cronograma, evaluación y equipo docente.
 - **Publicación automática** en GitHub Pages mediante GitHub Actions.
@@ -38,17 +39,26 @@ La extensión `reveal-clean` ya está incluida en `slides/_extensions/`, por lo 
 # 1. Instalar dependencias de Python
 uv sync
 
-# 2. Renderizar las 26 presentaciones
-make slides
-
-# 3. Construir el sitio
+# 2. Renderizar, empaquetar y construir el sitio
 make site
 
-# 4. Previsualizar en http://localhost:8000
+# 3. Previsualizar en http://localhost:8000
 make serve
 ```
 
-Para trabajar solo en el sitio sin re-renderizar las presentaciones:
+Para generar solo el paquete de presentaciones:
+
+```bash
+make bundle
+```
+
+Esto crea:
+
+- `dist/presentaciones/`: índice, LEEME, manifiesto y las 26 presentaciones.
+- `dist/diplomado-odd-presentaciones.zip`: paquete listo para compartir.
+- `docs/presentaciones/diplomado-odd-presentaciones.zip`: copia que publica el sitio.
+
+Para trabajar solo en el sitio usando las presentaciones ya renderizadas:
 
 ```bash
 make site-only
@@ -81,13 +91,16 @@ make clean
 │   └── modulo-XX/
 │       ├── sesion-1.qmd
 │       └── sesion-2.qmd
+├── scripts/
+│   └── package_presentations.py   # Empaqueta HTML autocontenidos + ZIP
+├── dist/                          # Paquete generado (ignorado por Git)
 ├── zensical.toml                  # Configuración del sitio
 ├── pyproject.toml                 # Dependencias de Python
 ├── Makefile                       # Comandos de desarrollo
 └── .github/workflows/docs.yml     # Build y despliegue en GitHub Pages
 ```
 
-Las presentaciones HTML se generan en `docs/presentaciones/modulo-XX/` y están ignoradas por Git. El sitio publicado las incluye porque GitHub Actions las renderiza antes de construir.
+Las presentaciones HTML se generan en `docs/presentaciones/modulo-XX/` y están ignoradas por Git. El sitio publicado las incluye porque GitHub Actions las renderiza antes de construir. El paquete ZIP también se publica en `/presentaciones/diplomado-odd-presentaciones.zip` y queda como artefacto descargable de cada ejecución del workflow.
 
 ## Editar el sitio
 
@@ -116,6 +129,45 @@ quarto render modulo-01/sesion-1.qmd
 
 El resultado se escribe en `docs/presentaciones/modulo-01/sesion-1.html`.
 
+La configuración `embed-resources: true` de `slides/_quarto.yml` hace que cada HTML incluya sus estilos, scripts e imágenes locales. No se generan carpetas `*_files` ni archivos `mathjax-config.js`: la configuración de MathJax se inyecta en línea.
+
+## Distribución de presentaciones
+
+Para generar el paquete listo para compartir:
+
+```bash
+make bundle
+```
+
+El paquete contiene:
+
+```text
+dist/
+├── presentaciones/
+│   ├── index.html          # catálogo de las 26 sesiones
+│   ├── LEEME.txt           # instrucciones de uso
+│   ├── manifest.json       # títulos, autores, tamaños y SHA-256
+│   └── modulo-XX/
+│       ├── sesion-1.html
+│       └── sesion-2.html
+├── diplomado-odd-presentaciones.zip
+└── diplomado-odd-presentaciones.zip.sha256
+```
+
+Cada presentación es un archivo HTML autocontenido: puedes abrirlo directamente en el navegador o enviarlo por correo sin adjuntar carpetas adicionales. Los enlaces a actividades se reescriben hacia el sitio público durante el empaquetado.
+
+El ZIP también se copia a `docs/presentaciones/` para que Zensical lo publique y quede disponible en:
+
+```text
+https://map0logo.github.io/diplomado-odds/presentaciones/diplomado-odd-presentaciones.zip
+```
+
+Además, el workflow de GitHub Actions sube el ZIP como artefacto descargable de cada ejecución.
+
+!!! note "Dependencias externas"
+
+    Los recursos locales están embebidos. Las fórmulas matemáticas usan MathJax desde CDN y la tipografía Roboto se carga desde Google Fonts; si no hay conexión, el contenido sigue siendo legible con las fuentes del sistema, pero las fórmulas pueden no renderizarse. Para una distribución 100 % offline se puede empaquetar MathJax localmente.
+
 ### Agregar un módulo
 
 1. Crea `docs/modulos/modulo-XX.md` y `docs/actividades/modulo-XX.md`.
@@ -132,10 +184,10 @@ make check
 ### Solución de problemas
 
 - **`quarto: command not found`:** instala Quarto CLI `1.11.9` y verifica con `quarto --version`.
-- **La presentación no aparece en el sitio:** ejecuta `make slides` antes de `make site`; los HTML generados están ignorados por Git.
+- **La presentación no aparece en el sitio:** ejecuta `make bundle` antes de `make site`; los HTML generados están ignorados por Git.
 - **`Invalid Date` en la portada de una presentación:** no agregues `date` con texto libre al frontmatter. El tema espera una fecha válida; el título ya incluye módulo y sesión.
-- **`mathjax-config.js` aparece en las carpetas de módulos:** es un recurso generado por Quarto y está ignorado por Git. Puedes eliminarlo con `make clean`.
-- **El sitio pesa ~100 MB:** cada presentación es autocontenida (`embed-resources: true`) para que pueda compartirse como un solo archivo HTML. Si necesitas aligerar el sitio, cambia a `embed-resources: false` o usa un CDN para Reveal.js.
+- **El ZIP no aparece en el sitio:** ejecuta `make bundle` o `make site`; el paquete se copia a `docs/presentaciones/` antes del build.
+- **El sitio pesa ~155 MB:** cada presentación es autocontenida (`embed-resources: true`) para que pueda compartirse como un solo archivo HTML; el ZIP de distribución añade ~54 MB. Si necesitas aligerar el sitio, cambia a `embed-resources: false` o usa un CDN para Reveal.js.
 
 ## Publicación en GitHub Pages
 
@@ -144,8 +196,10 @@ El flujo de trabajo `.github/workflows/docs.yml` se ejecuta en cada push a `main
 1. Instala Zensical `0.1.0`.
 2. Instala Quarto `1.11.9`.
 3. Renderiza las presentaciones.
-4. Construye el sitio.
-5. Publica `site/` en GitHub Pages.
+4. Empaqueta las presentaciones autocontenidas y genera el ZIP.
+5. Construye el sitio, incluyendo el ZIP en `/presentaciones/`.
+6. Publica `site/` en GitHub Pages.
+7. Sube el ZIP como artefacto descargable del workflow.
 
 Para habilitarlo:
 
