@@ -9,6 +9,8 @@ Sitio web público, presentaciones y actividades del **Diplomado en Organizacion
 - **Sitio web** construido con [Zensical](https://zensical.org/) `0.1.0`.
 - **26 presentaciones** creadas con [Quarto](https://quarto.org/) `1.11.9` y el tema [`reveal-clean`](https://github.com/grantmcdermott/quarto-revealjs-clean) `1.5.0` para Reveal.js.
 - **Paquete de distribución:** las 26 presentaciones en HTML autocontenido, con índice, manifiesto y ZIP descargable.
+- **Cuaderno de laboratorio del Módulo 0:** notebook para Google Colab, script y datos simulados de ejemplo.
+- **Kit Moodle del Módulo 0:** guías, actividad, foro y PDF listos para cargar en el aula virtual.
 - **13 actividades de módulo** con contexto de negocio, datos, tareas, entregables y rúbricas.
 - **Programa completo:** objetivo, competencias, niveles, cronograma, evaluación y equipo docente.
 - **Publicación automática** en GitHub Pages mediante GitHub Actions.
@@ -167,6 +169,26 @@ Además, el workflow de GitHub Actions sube el ZIP como artefacto descargable de
 !!! note "Dependencias externas"
 
     Los recursos locales están embebidos. Las fórmulas matemáticas usan MathJax desde CDN y la tipografía Roboto se carga desde Google Fonts; si no hay conexión, el contenido sigue siendo legible con las fuentes del sistema, pero las fórmulas pueden no renderizarse. Para una distribución 100 % offline se puede empaquetar MathJax localmente.
+
+## Laboratorios y kit Moodle
+
+El Módulo 0 incluye un cuaderno ejecutable en Google Colab y su equivalente en script:
+
+```text
+notebooks/modulo-00/modulo-00-laboratorios.ipynb
+notebooks/modulo-00/modulo-00-laboratorios.py
+notebooks/modulo-00/datos/
+```
+
+Los datos son simulados y se generan con semillas fijas. El cuaderno incluye una sección con fuentes de datos reales.
+
+Para generar el kit Moodle del módulo:
+
+```bash
+make moodle
+```
+
+El resultado queda en `dist/moodle/modulo-00/` y en `dist/moodle/modulo-00-moodle.zip`. Incluye guías, PDF, presentaciones HTML, cuaderno, script, datos y figuras.
 
 ### Agregar un módulo
 
