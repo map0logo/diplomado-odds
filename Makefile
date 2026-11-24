@@ -2,13 +2,16 @@
 # Diplomado ODD · comandos de desarrollo
 # ============================================================================
 
-.PHONY: help install slides bundle bundle-only site site-only serve preview clean check
+MODULE ?= 00
+
+.PHONY: help install slides bundle bundle-only moodle site site-only serve preview clean check
 
 help:
 	@echo "Comandos disponibles:"
 	@echo "  make install    Instala las dependencias de Python (uv sync)"
 	@echo "  make slides     Renderiza las 26 presentaciones con Quarto"
 	@echo "  make bundle     Renderiza y empaqueta las presentaciones autocontenidas"
+	@echo "  make moodle     Genera el kit Moodle del módulo (MODULE=00 por defecto)"
 	@echo "  make site       Empaqueta las presentaciones y construye el sitio"
 	@echo "  make site-only  Construye el sitio usando las presentaciones ya renderizadas"
 	@echo "  make serve      Sirve el sitio localmente en http://localhost:8000"
@@ -27,6 +30,9 @@ bundle: slides
 
 bundle-only:
 	python3 scripts/package_presentations.py
+
+moodle:
+	python3 scripts/package_moodle.py $(MODULE)
 
 site: bundle
 	uv run zensical build --clean
