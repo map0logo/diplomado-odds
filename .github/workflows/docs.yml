@@ -48,7 +48,7 @@ jobs:
         run: zensical build --clean
 
       - name: Subir presentaciones empaquetadas
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: presentaciones-diplomado-odd
           path: dist/diplomado-odd-presentaciones.zip
