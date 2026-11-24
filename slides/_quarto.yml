@@ -66,5 +66,30 @@ format:
         }
         </style>
 
+    # La configuración de MathJax se inyecta en línea para no generar
+    # archivos mathjax-config.js junto a cada presentación.
+    include-before-body:
+      - text: |
+          <script>
+          window.MathJax = {
+            tex: {
+              inlineMath: [['\\(', '\\)']],
+              displayMath: [['\\[', '\\]']],
+              processEscapes: true,
+              processRefs: true,
+              processEnvironments: true
+            },
+            chtml: {
+              font: 'mathjax-asana'
+            },
+            startup: {
+              ready: () => {
+                console.log('MathJax listo con la fuente Asana Math');
+                MathJax.startup.defaultReady();
+              }
+            }
+          };
+          </script>
+
 execute:
   enabled: false
