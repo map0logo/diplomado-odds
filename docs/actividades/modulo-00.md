@@ -39,6 +39,10 @@ Usa esta rúbrica de madurez con escala de 1 a 4:
 | **Gobernanza y ética** | Sin políticas | Políticas básicas | Privacidad y accesos gestionados | Auditoría y equidad |
 | **Uso en decisiones** | Intuición | Reportes descriptivos | Decisiones con evidencia | Experimentación y prescripción |
 
+!!! tip "Laboratorio de apoyo"
+
+    El [cuaderno de laboratorios del Módulo 0](https://colab.research.google.com/github/map0logo/diplomado-odds/blob/main/notebooks/modulo-00/modulo-00-laboratorios.ipynb) incluye un ejemplo de radar de madurez y datos simulados que puedes adaptar para construir el tuyo.
+
 ## Tareas
 
 1. **Describe la organización.** En media página, explica su tamaño, sector, modelo de negocio y el problema que intenta resolver con datos.

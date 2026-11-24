@@ -66,6 +66,13 @@ Este módulo se dicta en dos sesiones de tres horas académicas. La primera prio
 
 </div>
 
+## Laboratorios de Python
+
+- [Cuaderno completo para Google Colab](https://colab.research.google.com/github/map0logo/diplomado-odds/blob/main/notebooks/modulo-00/modulo-00-laboratorios.ipynb)
+- [Script y datos de ejemplo](https://github.com/map0logo/diplomado-odds/tree/main/notebooks/modulo-00)
+
+Los datos de los laboratorios son simulados y se generan en el propio cuaderno. No necesitas descargar archivos ni instalar nada en Colab.
+
 ## Actividad del módulo
 
 ### Diagnóstico de madurez data-driven
