@@ -35,7 +35,7 @@ Al finalizar el módulo, podrás:
 
 **Diagnóstico de madurez data-driven**
 
-Evalúa una organización en seis dimensiones, identifica brechas y propone una hoja de ruta de 90 días con acciones, responsables e indicadores.
+Cada participante elige la organización que analizará: la propia, una que conozca o el caso guía. Evalúa seis dimensiones, identifica brechas y propone una hoja de ruta de 90 días con acciones, responsables e indicadores.
 
 Entregables:
 
