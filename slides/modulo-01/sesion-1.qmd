@@ -9,37 +9,206 @@ format:
   clean-revealjs:
     logo: "../assets/logo.svg"
     title-logo: "../assets/logo.svg"
+    slide-number: true
+    transition: slide
+    footer: "Diplomado Python · Organizaciones dirigidas por datos"
 ---
+
+## Agenda de la sesión (3 horas)
+
+| Tiempo | Bloque | Formato |
+| :--- | :--- | :--- |
+| 0:00 – 0:15 | Apertura: la cotización que nadie quiere repetir | Diálogo + caso |
+| 0:15 – 0:45 | El programa completo | Lectura + ejecución |
+| 0:45 – 1:30 | Disección: variables, tipos, operadores y f-strings | Explicación + práctica |
+| 1:30 – 1:40 | Pausa | ☕ |
+| 1:40 – 2:20 | Errores, laboratorio y depuración | Experimentación |
+| 2:20 – 2:50 | Mejora del programa y actividad | Trabajo guiado |
+| 2:50 – 3:00 | Cierre | Ticket de salida |
+
+::: {.notes}
+Los tiempos son una guía. Si el grupo se engancha con el laboratorio de errores, recorta la última mejora o deja la actividad como trabajo autónomo. La prioridad es que todos ejecuten el programa completo y pierdan el miedo a equivocarse.
+:::
 
 ## En esta sesión
 
-1. ¿Por qué Python para el análisis de datos?
-2. Google Colab en cinco minutos
-3. Variables, tipos y operadores
-4. Errores y depuración
-5. Ejercicio guiado: ficha de cliente
+1. Un problema real: cotizar un plan anual sin errores manuales.
+2. El programa completo, funcionando de principio a fin.
+3. Disección: variables, tipos, operadores, comparaciones y f-strings.
+4. Google Colab: celdas, estado, atajos y buenas prácticas.
+5. Errores y depuración: leer un traceback sin pánico.
+6. Laboratorio y conexión con la actividad del módulo.
 
 ## Resultados de aprendizaje
 
 Al finalizar la sesión, podrás:
 
 - Ejecutar celdas y organizar un notebook en Google Colab.
+- Leer un programa completo e identificar entradas, cálculos y salidas.
 - Crear variables y reconocer sus tipos de datos.
-- Usar operadores aritméticos, de comparación y f-strings.
+- Usar operadores aritméticos, comparaciones y f-strings.
 - Leer e interpretar mensajes de error básicos.
+- Modificar un programa que ya funciona sin romperlo.
+
+## El método de esta sesión
+
+**Dive into Python:** primero el programa, después la teoría.
+
+1. **Problema real:** una cotización que hoy se hace a mano y produce errores.
+2. **Programa completo:** lo ejecutamos y observamos qué entra y qué sale.
+3. **Disección:** volvemos a explicar, concepto por concepto, lo nuevo que apareció.
+
+> No vas a memorizar sintaxis. Vas a aprender a leer y modificar un programa que ya resuelve algo.
+
+::: {.notes}
+Explica que este método es intencional: al principio habrá líneas que no se entiendan. Eso es normal. Primero se comprende el flujo; después se desarma el código. Inspiración: *Dive into Python 3*, de Mark Pilgrim.
+:::
 
 ## ¿Por qué Python?
 
-- Es legible: se parece más al pseudocódigo que a la jerga de máquina.
-- Tiene un ecosistema enorme para datos: Pandas, NumPy, scikit-learn, Streamlit.
-- Es versátil: sirve para automatizar, analizar, modelar y publicar.
-- Tiene una comunidad enorme y documentación en español.
+- **Legible:** se parece más al pseudocódigo que a la jerga de máquina.
+- **Ecosistema:** Pandas, NumPy, matplotlib, scikit-learn, Streamlit.
+- **Versátil:** automatizar, analizar, modelar, visualizar y publicar.
+- **Comunidad:** documentación, ejemplos y librerías para casi todo.
+- **Lengua franca de la IA:** la mayoría de las herramientas se integran con Python.
 
 > No necesitas aprender todo el lenguaje. Necesitas aprender a resolver problemas con él.
 
+# Bloque 1 · El problema y el programa completo {background-color="#107895"}
+
+## Nuestro caso · La cotización que nadie quiere repetir
+
+**Suscripción Pro** vende planes mensuales a empresas y emprendimientos. El equipo comercial prepara decenas de cotizaciones anuales en hojas de cálculo.
+
+El problema:
+
+- cada vendedor aplica descuentos distintos;
+- el impuesto se calcula a veces sobre el precio bruto y a veces sobre el subtotal;
+- el precio mensual equivalente se redondea de forma inconsistente;
+- nadie sabe cuál fue la última versión de la cotización.
+
+Queremos una **ficha reproducible**: mismos datos de entrada, mismo cálculo, misma salida.
+
+::: {.notes}
+Pide al grupo que piense en una cotización, factura o presupuesto que haya visto con errores de este tipo. La idea es que reconozcan el problema antes de ver código. No resuelvas todavía; el programa completo será la respuesta.
+:::
+
+## ¿Qué debe calcular el programa?
+
+| Entrada | Valor de ejemplo | Regla |
+| :--- | :--- | :--- |
+| Cliente | Sofía Herrera | Texto |
+| Plan | Profesional | Texto |
+| Precio mensual | 19.99 | Número decimal |
+| Meses | 12 | Número entero |
+| Descuento anual | 15 % | Se aplica al precio bruto |
+| Impuesto | 16 % | Se aplica al subtotal |
+| Cliente frecuente | Sí | Bandera verdadera/falsa |
+
+**Salida esperada:** precio bruto, descuento, subtotal, impuestos, total anual, equivalente mensual y dos banderas de decisión.
+
+## Programa completo · Parte 1 de 2: datos y cálculos {.smaller}
+
+```python
+# Ficha de cotización anual · Suscripción Pro
+cliente = "Sofía Herrera"
+plan = "Profesional"
+precio_mensual = 19.99
+meses = 12
+descuento_anual = 0.15
+impuesto = 0.16
+cliente_frecuente = True
+
+precio_bruto = precio_mensual * meses
+descuento = precio_bruto * descuento_anual
+subtotal = precio_bruto - descuento
+impuestos = subtotal * impuesto
+total = subtotal + impuestos
+precio_mensual_equivalente = total / meses
+```
+
+## Programa completo · Parte 2 de 2: la ficha {.smaller}
+
+```python
+print("=" * 48)
+print("FICHA DE COTIZACIÓN")
+print("=" * 48)
+print(f"Cliente: {cliente}")
+print(f"Plan: {plan}")
+print(f"Precio mensual: ${precio_mensual:.2f}")
+print(f"Meses: {meses}")
+print(f"Precio bruto: ${precio_bruto:,.2f}")
+print(f"Descuento anual ({descuento_anual:.0%}): -${descuento:,.2f}")
+print(f"Subtotal: ${subtotal:,.2f}")
+print(f"Impuestos ({impuesto:.0%}): ${impuestos:,.2f}")
+print(f"Total anual: ${total:,.2f}")
+print(f"Equivalente mensual: ${precio_mensual_equivalente:,.2f}")
+print(f"Cliente frecuente: {cliente_frecuente}")
+print(f"¿Pago anual menor a 200? {total < 200}")
+```
+
+
+## Ejecutemos el programa {.smaller}
+
+```text
+================================================
+FICHA DE COTIZACIÓN
+================================================
+Cliente: Sofía Herrera
+Plan: Profesional
+Precio mensual: $19.99
+Meses: 12
+Precio bruto: $239.88
+Descuento anual (15%): -$35.98
+Subtotal: $203.90
+Impuestos (16%): $32.62
+Total anual: $236.52
+Equivalente mensual: $19.71
+Cliente frecuente: True
+¿Pago anual menor a 200? False
+```
+
+::: {.notes}
+Ejecuta el programa en vivo. Antes de mostrar la salida, pide al grupo que prediga si el total anual será mayor o menor que el precio bruto. La sorpresa del impuesto que supera el descuento es un buen gancho.
+:::
+
+## Antes de diseccionar: lee el programa en voz alta
+
+Responde sin mirar la sintaxis:
+
+1. **¿Qué entra?** Cliente, plan, precio, meses, descuento, impuesto y una bandera.
+2. **¿Qué se transforma?** El precio mensual se convierte en precio bruto, luego en subtotal, luego en total.
+3. **¿Qué sale?** Una ficha formateada y dos banderas: cliente frecuente y pago menor a 200.
+
+> Si puedes contar esa historia, ya entendiste el programa. Ahora vamos a explicar las piezas.
+
+## ¿Qué acabas de ver?
+
+- [ ] Variables y asignaciones.
+- [ ] Textos, enteros, decimales y booleanos.
+- [ ] Operadores aritméticos.
+- [ ] Comparaciones.
+- [ ] f-strings y formato de números.
+- [ ] `print`, comentarios y legibilidad.
+- [ ] Un programa que se ejecuta de arriba hacia abajo.
+
+No hace falta entender todo todavía. Vamos a diseccionarlo.
+
+## El programa, por bloques
+
+| Bloque | Líneas | Concepto nuevo |
+| :--- | :--- | :--- |
+| Datos de entrada | `cliente`, `plan`, `precio_mensual`, `meses` | Variables y tipos |
+| Reglas de cálculo | `descuento_anual`, `impuesto`, `cliente_frecuente` | Números y booleanos |
+| Cálculos | `precio_bruto`, `descuento`, `subtotal`, `total` | Operadores |
+| Ficha | `print` y f-strings | Salida formateada |
+| Banderas | `total < 200` | Comparaciones |
+
+# Bloque 2 · El entorno de trabajo {background-color="#107895"}
+
 ## Google Colab en cinco minutos
 
-1. Entra a [colab.research.google.com](https://colab.research.google.com/).
+1. Entra a [colab.research.google.com](https://colab.research.google.com/) con tu cuenta de Google.
 2. Crea un **Nuevo notebook**.
 3. Haz doble clic en una celda y escribe código.
 4. Ejecuta con **Shift + Enter** o el botón ▶.
@@ -48,80 +217,321 @@ Al finalizar la sesión, podrás:
 Consejos:
 
 - Una celda, una idea.
-- Ejecuta en orden para evitar estados confusos.
-- Reinicia el entorno si algo se comporta de forma extraña.
+- Ejecuta en orden.
+- Si algo se comporta de forma extraña, reinicia el entorno.
 
-## Variables y tipos
+::: {.notes}
+Haz una demostración de 2 minutos. Crea una celda, escribe `print("hola")`, ejecútala, cambia el texto y vuelve a ejecutar. Muestra dónde se ve el estado de la sesión y cómo reiniciar el entorno.
+:::
 
-```python
-nombre = "Ana"
-edad = 32
-salario = 1850.50
-activo = True
+## Notebook: celdas de código y de texto
 
-print(nombre, type(nombre))
-print(edad, type(edad))
-print(salario, type(salario))
-print(activo, type(activo))
-```
+| Tipo de celda | Para qué sirve | Ejemplo |
+| :--- | :--- | :--- |
+| **Código** | Ejecutar Python | `precio = 19.99` |
+| **Texto** | Explicar el análisis | “Esta celda calcula el total” |
+| **Salida** | Ver resultados | Tablas, gráficos, errores |
 
-Salida esperada:
+Un notebook es un **laboratorio**: mezcla código, explicación y resultados en el mismo documento.
 
-```text
-Ana <class 'str'>
-32 <class 'int'>
-1850.5 <class 'float'>
-True <class 'bool'>
-```
+## El estado del notebook
 
-## Operadores y f-strings
+Las variables viven en la memoria de la sesión.
 
 ```python
-salario = 1850.50
-bono = 0.10
-total = salario * (1 + bono)
-
-print(f"Salario base: {salario:.2f}")
-print(f"Salario con bono: {total:.2f}")
-print("¿Supera 2000?", total > 2000)
+precio = 19.99
+print(precio)
 ```
 
-- `+  -  *  /  //  %  **` para cálculo.
-- `>  <  >=  <=  ==  !=` para comparar.
-- `f"..."` para construir texto con variables.
+Si cambias una celda y no la vuelves a ejecutar, el resultado anterior sigue vivo. Eso puede confundir.
+
+- Ejecuta en orden.
+- Usa **Entorno → Reiniciar y ejecutar todo** cuando dudes.
+- Guarda una versión que funcione antes de experimentar.
+
+## Atajos y buenas prácticas
+
+| Acción | Atajo o práctica |
+| :--- | :--- |
+| Ejecutar celda | `Shift + Enter` |
+| Ejecutar y crear celda | `Alt + Enter` |
+| Comentar línea | `Ctrl + /` |
+| Insertar celda | `Ctrl + M`, luego `B` |
+| Renombrar notebook | `File → Rename` |
+| Reiniciar | `Runtime → Restart session` |
+
+> Un notebook ordenado se puede explicar; uno desordenado se convierte en un misterio.
+
+## Del notebook al script
+
+| Notebook `.ipynb` | Script `.py` |
+| :--- | :--- |
+| Exploración y enseñanza | Automatización y producción |
+| Celdas y resultados visibles | Ejecución de arriba hacia abajo |
+| Fácil de compartir en Colab | Fácil de versionar y programar |
+| Puede quedar desordenado | Debe ser reproducible |
+
+Hoy usamos el notebook para aprender. Mañana el mismo código puede convertirse en un script.
+
+# Bloque 3 · Disección del programa {background-color="#107895"}
+
+## Disección 1 · Variables
+
+Una variable es un **nombre que apunta a un valor**.
+
+```python
+cliente = "Sofía Herrera"
+precio_mensual = 19.99
+meses = 12
+cliente_frecuente = True
+```
+
+- `=` **asigna**, no compara.
+- El nombre debe ser descriptivo.
+- No hace falta declarar el tipo: Python lo deduce.
+- El valor puede cambiar durante el programa.
+
+## Variables: nombres que se entienden
+
+| Poco claro | Mejor |
+| :--- | :--- |
+| `x` | `precio_mensual` |
+| `a1` | `descuento_anual` |
+| `flag` | `cliente_frecuente` |
+| `total2` | `total_con_impuesto` |
+
+Reglas prácticas:
+
+- minúsculas y guiones bajos: `precio_mensual`;
+- evita nombres de una sola letra salvo en matemáticas;
+- no uses palabras reservadas como `if`, `for` o `class`.
+
+## Disección 2 · Tipos de datos
+
+```python
+print(type(cliente))           # <class 'str'>
+print(type(precio_mensual))    # <class 'float'>
+print(type(meses))             # <class 'int'>
+print(type(cliente_frecuente)) # <class 'bool'>
+```
+
+| Tipo | Nombre | Ejemplo |
+| :--- | :--- | :--- |
+| `str` | Texto | `"Profesional"` |
+| `int` | Entero | `12` |
+| `float` | Decimal | `19.99` |
+| `bool` | Verdadero/falso | `True` |
+
+## El mismo dato, distintas operaciones
+
+```python
+print(19.99 * 2)       # 39.98
+print("19.99" * 2)     # 19.9919.99
+print(int("12"))       # 12
+print(float("19.99"))  # 19.99
+print(str(12))         # "12"
+```
+
+- Los tipos cambian lo que hace un operador.
+- `int("12")` convierte texto en número.
+- `int(19.99)` trunca a `19`.
+- `bool(0)` es `False`; `bool(1)` es `True`.
+
+## Disección 3 · Operadores aritméticos
+
+```python
+precio_bruto = precio_mensual * meses
+descuento = precio_bruto * descuento_anual
+subtotal = precio_bruto - descuento
+impuestos = subtotal * impuesto
+total = subtotal + impuestos
+```
+
+| Operador | Significado | Ejemplo |
+| :---: | :--- | :--- |
+| `+` | Suma | `2 + 3` |
+| `-` | Resta | `5 - 2` |
+| `*` | Multiplicación | `19.99 * 12` |
+| `/` | División decimal | `10 / 4` |
+| `//` | División entera | `10 // 4` |
+| `%` | Resto | `10 % 4` |
+| `**` | Potencia | `2 ** 3` |
+
+## Precedencia y divisiones
+
+```python
+print(2 + 3 * 4)      # 14
+print((2 + 3) * 4)    # 20
+print(7 // 2)         # 3
+print(7 % 2)          # 1
+print(2 ** 3)         # 8
+print("-" * 10)       # ----------
+```
+
+- La multiplicación se evalúa antes que la suma.
+- Usa paréntesis para hacer explícita tu intención.
+- `//` y `%` son útiles para repartir y detectar restos.
+- `*` también repite texto.
+
+## Disección 4 · Comparaciones y booleanos
+
+```python
+print(total > 200)             # False
+print(precio_mensual == 19.99) # True
+print(meses != 12)             # False
+print(total > 200 and meses == 12) # False
+```
+
+| Operador | Pregunta |
+| :---: | :--- |
+| `>` | ¿Es mayor? |
+| `<` | ¿Es menor? |
+| `>=` | ¿Es mayor o igual? |
+| `<=` | ¿Es menor o igual? |
+| `==` | ¿Es igual? |
+| `!=` | ¿Es distinto? |
+
+## Booleanos: el resultado de una pregunta
+
+- `True` y `False` son valores, no texto.
+- `and`, `or` y `not` combinan condiciones.
+- `=` asigna; `==` compara.
+- Una comparación dentro de un f-string se evalúa antes de imprimir.
+
+```python
+cliente_frecuente = True
+pago_pequeno = total < 200
+print(f"¿Cliente frecuente? {cliente_frecuente}")
+print(f"¿Pago pequeño? {pago_pequeno}")
+```
+
+## Disección 5 · f-strings
+
+```python
+print(f"Total anual: ${total:,.2f}")
+print(f"Descuento: {descuento_anual:.0%}")
+print(f"¿Menor a 200? {total < 200}")
+```
+
+| Formato | Resultado | Uso |
+| :--- | :--- | :--- |
+| `:.2f` | `236.52` | Dos decimales |
+| `:,.2f` | `236.52` | Miles y dos decimales |
+| `:.0%` | `15%` | Porcentaje sin decimales |
+| `:>10` | alineación | Tablas simples |
+
+## f-strings: formatear es comunicar
+
+**Antes:**
+
+```python
+print("Total:", total)
+```
+
+**Después:**
+
+```python
+print(f"Total anual: ${total:,.2f}")
+```
+
+- El texto incluye la unidad.
+- El número se muestra con el formato adecuado.
+- La etiqueta dice qué significa.
+- El resultado se puede leer sin contexto adicional.
+
+## Disección 6 · print, comentarios y legibilidad
+
+```python
+# Esto es un comentario: Python no lo ejecuta
+print("FICHA DE COTIZACIÓN")
+print("=" * 48)
+print(f"Cliente: {cliente}")
+```
+
+- `print()` muestra valores y cadenas.
+- Los comentarios explican el **porqué**, no repiten el código.
+- Las líneas en blanco separan bloques.
+- Un programa legible es más fácil de corregir.
+
+# Bloque 4 · Errores, laboratorio y actividad {background-color="#107895"}
 
 ## Errores: tus aliados
 
 | Error | Qué significa | Ejemplo |
 | :--- | :--- | :--- |
-| `SyntaxError` | Hay un error de escritura o estructura | Falta un paréntesis |
-| `NameError` | Usas una variable que no existe | `print(edda)` |
-| `TypeError` | Mezclas tipos incompatibles | `"32" + 5` |
-| `ValueError` | El valor no es válido para la operación | `int("abc")` |
+| `SyntaxError` | Falta un paréntesis, comilla o dos puntos | `print("Hola"` |
+| `NameError` | Usas un nombre que no existe | `print(precio_mensaul)` |
+| `TypeError` | Mezclas tipos incompatibles | `"19.99" + 1` |
+| `ValueError` | El valor no es válido | `int("diecinueve")` |
+| `ZeroDivisionError` | Divides entre cero | `10 / 0` |
 
-Lee la **última línea** del error: suele indicar el problema. Luego revisa la línea señalada.
+> El error no dice que seas mal programador. Dice dónde buscar.
 
-## Ejercicio guiado: ficha de cliente
+## Cómo leer un traceback
 
-Crea un programa que:
+```text
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[1], line 1
+----> 1 print(precio_mensaul)
+NameError: name 'precio_mensaul' is not defined
+```
 
-1. Defina `nombre`, `plan`, `cuota`, `meses_activo` y `activo`.
-2. Calcule el pago anual (`cuota * 12`).
-3. Imprima una ficha con f-strings.
-4. Indique si el cliente es “valioso” cuando el pago anual supera 200.
+1. Lee la **última línea**: allí está el tipo y el mensaje.
+2. Mira el **número de línea** y la flecha.
+3. Revisa la línea señalada.
+4. Corrige una cosa a la vez y vuelve a ejecutar.
+
+::: {.notes}
+Muestra un error real en Colab. Pide a alguien que lea la última línea en voz alta. Insiste en que el traceback se lee de abajo hacia arriba: el mensaje final es la pista principal.
+:::
+
+## Laboratorio 1 · Predice la salida
+
+Antes de ejecutar, escribe tu predicción:
 
 ```python
-nombre = "Sofía"
-plan = "Profesional"
-cuota = 19.99
-meses_activo = 14
-activo = True
-
-pago_anual = cuota * 12
-print(f"Cliente: {nombre} | Plan: {plan}")
-print(f"Pago anual: {pago_anual:.2f}")
-print(f"¿Valioso? {pago_anual > 200}")
+print(19.99 * 12)
+print(7 // 2)
+print(7 % 2)
+print(f"{0.15:.0%}")
+print("19.99" * 2)
 ```
+
+Después ejecuta y compara. Si algo no coincide, explica por qué.
+
+## Laboratorio 2 · Rompe el programa
+
+Haz una copia del programa y prueba, una por una:
+
+1. Cambia `precio_mensual` por el texto `"19.99"`.
+2. Cambia `*` por `+` en `precio_bruto`.
+3. Escribe mal el nombre `precio_mensual`.
+4. Elimina una comilla de un `print`.
+5. Divide entre cero en una celda aparte.
+
+Registra: **¿qué error aparece? ¿en qué línea? ¿qué lo causó?**
+
+## Laboratorio 3 · Mejora la cotización
+
+Sin usar condicionales ni bucles todavía:
+
+- agrega `ciudad` y `correo` a la ficha;
+- agrega un descuento adicional fijo por referido;
+- calcula el ahorro total (`precio_bruto - total`);
+- cambia a otro cliente y verifica que el total cambie;
+- imprime una segunda cotización con los nuevos valores.
+
+> El objetivo no es que el programa sea perfecto: es que puedas modificarlo y explicar qué cambió.
+
+## Checklist del primer programa
+
+- [ ] Los datos de entrada están claros.
+- [ ] Cada cálculo usa las variables correctas.
+- [ ] La salida tiene unidades y etiquetas.
+- [ ] Probé con un cliente distinto.
+- [ ] Sé qué error aparece si cambio un tipo.
+- [ ] Puedo explicar el programa sin leer cada línea.
 
 ## Actividad del módulo
 
@@ -129,34 +539,111 @@ print(f"¿Valioso? {pago_anual > 200}")
 
 Calcula comisiones y alertas de cobranza con funciones y validación de datos.
 
-- Notebook reproducible
-- Reporte `reporte.txt`
-- Pruebas de casos límite
+- Notebook reproducible.
+- Reporte `reporte.txt`.
+- Pruebas de casos límite.
 
 [[Ver actividad completa](../../actividades/modulo-01/)]{.button}
 
 ::: {.notes}
-Pide que abran la actividad y lean solo la situación de negocio. Pregunta qué datos necesitarían antes de escribir código. El objetivo es que lleguen a la sesión 2 con la estructura de datos creada.
+Pide que abran la actividad y lean solo la situación de negocio. Pregunta qué datos necesitarían antes de escribir código. El objetivo es que lleguen a la sesión 2 con la estructura de datos creada. No resuelvas la actividad aquí.
 :::
 
 ## Ideas clave
 
 - Un notebook es un laboratorio: ejecuta, observa y corrige.
-- Las variables tienen tipo y el tipo importa.
-- Los errores no son fracasos: son información para depurar.
-- La mejor forma de aprender es escribir código todos los días.
+- Un programa se entiende por su flujo: entradas, cálculos y salidas.
+- Las variables tienen tipo y el tipo cambia lo que puedes hacer.
+- Las f-strings convierten números en información legible.
+- Los errores son información para depurar, no un fracaso.
+
+## Cierre · Ticket de salida
+
+Responde en una tarjeta o en el chat:
+
+1. ¿Qué parte del programa te resultó más extraña?
+2. ¿Qué error provocaste y cómo lo corregiste?
+3. ¿Qué cotización o cálculo repetitivo te gustaría automatizar?
+
+::: {.notes}
+Lee algunas respuestas anónimas. Usa las dudas para abrir la sesión 2: condicionales, bucles, listas, diccionarios y funciones.
+:::
 
 ## Próxima sesión
 
 ### Lógica, funciones y automatización
 
-- Condicionales y bucles
-- Listas y diccionarios
-- Funciones reutilizables
-- Un script que automatiza un reporte real
+- Condicionales: reglas de negocio.
+- Bucles: repetir sin copiar.
+- Listas y diccionarios: representar registros.
+- Funciones: encapsular y probar la lógica.
+- Un reporte operativo completo.
 
 ## Referencias
 
-- Documentación de Python en español
-- Google Colab
-- *Automate the Boring Stuff with Python*
+- Documentación de Python en español: <https://docs.python.org/es/3/>
+- Google Colab: <https://colab.research.google.com/>
+- Sweigart, A. *Automate the Boring Stuff with Python*: <https://automatetheboringstuff.com/>
+- Pilgrim, M. *Dive into Python 3*: <https://diveintopython3.net/>
+- PEP 8 · Style Guide for Python Code: <https://peps.python.org/pep-0008/>
+
+# Apéndice · Chuletas y recursos {background-color="#555555"}
+
+## Chuleta de variables y tipos
+
+| Quiero... | Escribo... |
+| :--- | :--- |
+| Guardar un texto | `nombre = "Ana"` |
+| Guardar un entero | `meses = 12` |
+| Guardar un decimal | `precio = 19.99` |
+| Guardar una bandera | `activo = True` |
+| Ver el tipo | `type(precio)` |
+| Convertir a entero | `int("12")` |
+| Convertir a decimal | `float("19.99")` |
+| Convertir a texto | `str(12)` |
+
+## Chuleta de operadores
+
+| Operador | Ejemplo | Resultado |
+| :---: | :--- | :--- |
+| `+` | `2 + 3` | `5` |
+| `-` | `5 - 2` | `3` |
+| `*` | `19.99 * 12` | `239.88` |
+| `/` | `10 / 4` | `2.5` |
+| `//` | `10 // 4` | `2` |
+| `%` | `10 % 4` | `2` |
+| `**` | `2 ** 3` | `8` |
+| `==` | `12 == 12` | `True` |
+| `!=` | `12 != 12` | `False` |
+
+## Chuleta de f-strings
+
+| Quiero... | Escribo... |
+| :--- | :--- |
+| Insertar una variable | `f"Hola, {nombre}"` |
+| Dos decimales | `f"${total:.2f}"` |
+| Miles y decimales | `f"${total:,.2f}"` |
+| Porcentaje | `f"{tasa:.0%}"` |
+| Evaluar una expresión | `f"¿Menor? {total < 200}"` |
+| Alinear a la derecha | `f"{meses:>5}"` |
+
+## Glosario de la sesión
+
+| Término | Definición |
+| :--- | :--- |
+| **Variable** | Nombre que apunta a un valor. |
+| **Asignación** | Acción de dar un valor a una variable con `=`. |
+| **Tipo** | Naturaleza del valor: texto, entero, decimal o booleano. |
+| **Operador** | Símbolo que combina o compara valores. |
+| **f-string** | Cadena que permite insertar expresiones con `{}`. |
+| **Traceback** | Informe de error que indica dónde falló el programa. |
+| **Notebook** | Documento con celdas de código, texto y resultados. |
+
+## Para practicar
+
+1. Cambia la cotización a un plan Empresarial de 39.99 y 24 meses.
+2. Agrega un descuento fijo de 5 % por pago anual.
+3. Calcula el ahorro total y muéstralo en la ficha.
+4. Crea una segunda ficha para otro cliente.
+5. Provoca cinco errores distintos y explica cada uno.
+6. Convierte el notebook en un script `.py` y ejecútalo.

@@ -14,7 +14,7 @@ description: "Primer contacto con Python y Google Colab: variables, tipos de dat
 
 ## Enfoque del módulo
 
-La programación se aprende escribiendo. Este módulo parte de cero y usa Google Colab para eliminar barreras de instalación. El objetivo no es memorizar sintaxis, sino pensar de forma algorítmica: descomponer un problema, identificar entradas y salidas, escribir pasos verificables y automatizar lo repetitivo. Cada concepto se aplica a una situación de negocio sencilla.
+La programación se aprende escribiendo. Este módulo parte de cero y usa Google Colab para eliminar barreras de instalación. El objetivo no es memorizar sintaxis, sino pensar de forma algorítmica: descomponer un problema, identificar entradas y salidas, escribir pasos verificables y automatizar lo repetitivo. Cada sesión sigue el método de *Dive into Python*: abre con un problema real, muestra un programa completo funcionando y luego disecciona, concepto por concepto, lo nuevo que apareció.
 
 ## Resultados de aprendizaje
 
@@ -38,12 +38,12 @@ Este módulo se dicta en dos sesiones de tres horas académicas. La primera prio
 <div class="odd-route__step" markdown>
 ### Sesión 1 · Primeros pasos con Python y Google Colab
 
-**Tu primer cuaderno de análisis**
+**Una cotización completa, de la hoja de cálculo al código**
 
-- La interfaz de Colab y la ejecución de celdas
-- Variables, números, texto y booleanos
-- Operadores y conversión de tipos
-- Lectura de errores y primeras depuraciones
+- El caso de la cotización anual y el programa completo
+- Google Colab: celdas, estado y atajos
+- Disección: variables, tipos, operadores y f-strings
+- Errores, traceback y primer laboratorio
 
 [:octicons-arrow-right-24: Ver presentación](../presentaciones/modulo-01/sesion-1.html){ target="_blank" rel="noopener" }
 </div>
@@ -51,12 +51,12 @@ Este módulo se dicta en dos sesiones de tres horas académicas. La primera prio
 <div class="odd-route__step" markdown>
 ### Sesión 2 · Lógica, funciones y automatización
 
-**De una instrucción a un programa útil**
+**Un reporte operativo completo, de la regla al archivo**
 
-- Condicionales y bucles
-- Listas y diccionarios para representar registros
-- Funciones, parámetros y retorno
-- Un script de automatización para un reporte operativo
+- El caso de comisiones y cobranza
+- Listas, diccionarios, condicionales y bucles
+- Funciones, validación y pruebas con `assert`
+- Reporte de texto y archivo `reporte.txt`
 
 [:octicons-arrow-right-24: Ver presentación](../presentaciones/modulo-01/sesion-2.html){ target="_blank" rel="noopener" }
 </div>
@@ -84,6 +84,7 @@ Calcula comisiones y genera alertas de cobranza a partir de una lista de ventas,
 - [Documentación de Python en español](https://docs.python.org/es/3/)
 - [Google Colab](https://colab.research.google.com/)
 - [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/)
+- [Dive into Python 3](https://diveintopython3.net/)
 
 ## Navegación del nivel
 

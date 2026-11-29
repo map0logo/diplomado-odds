@@ -9,120 +9,467 @@ format:
   clean-revealjs:
     logo: "../assets/logo.svg"
     title-logo: "../assets/logo.svg"
+    slide-number: true
+    transition: slide
+    footer: "Diplomado Python · Organizaciones dirigidas por datos"
 ---
+
+## Agenda de la sesión (3 horas)
+
+| Tiempo | Bloque | Formato |
+| :--- | :--- | :--- |
+| 0:00 – 0:15 | Recap y el problema del reporte manual | Diálogo + caso |
+| 0:15 – 0:50 | El programa completo | Lectura + ejecución |
+| 0:50 – 1:30 | Disección: listas, condicionales, bucles y funciones | Explicación + práctica |
+| 1:30 – 1:40 | Pausa | ☕ |
+| 1:40 – 2:20 | Validación, pruebas y refactor | Laboratorio |
+| 2:20 – 2:50 | Actividad del módulo | Trabajo guiado |
+| 2:50 – 3:00 | Cierre | Ticket de salida |
+
+::: {.notes}
+La sesión es densa: el programa completo concentra casi todos los conceptos del módulo. Si el grupo se atrasa, prioriza la disección de funciones y validación; los detalles de `while` o `enumerate` pueden quedar como apéndice.
+:::
 
 ## En esta sesión
 
-1. Condicionales: decisiones en el código
-2. Bucles: repetir sin copiar
-3. Listas y diccionarios: representar registros
-4. Funciones: encapsular lógica
-5. Ejercicio guiado: comisiones y alertas
+1. Recap: de una cotización a muchos registros.
+2. Un problema real: comisiones y cobranza de una distribuidora.
+3. El programa completo, funcionando y generando un archivo.
+4. Disección: listas, diccionarios, condicionales, bucles y funciones.
+5. Validación, pruebas y refactor.
+6. Conexión con la actividad del módulo.
 
 ## Resultados de aprendizaje
 
 Al finalizar la sesión, podrás:
 
+- Representar registros con listas y diccionarios.
 - Escribir condicionales para implementar reglas de negocio.
 - Recorrer colecciones con bucles y acumular resultados.
-- Representar registros con listas y diccionarios.
 - Crear funciones con parámetros, retorno y documentación.
-- Validar datos antes de procesarlos.
+- Validar datos y probar casos límite.
+- Generar un reporte de texto reproducible.
 
-## Recap: lo que ya sabes
-
-```python
-nombre = "Ana"
-salario = 1850.50
-bono = 0.10
-total = salario * (1 + bono)
-print(f"{nombre}: {total:.2f}")
-```
-
-Hoy pasaremos de una instrucción aislada a un **programa que toma decisiones y repite tareas**.
-
-## Condicionales
+## Recap: la cotización de la sesión anterior
 
 ```python
-monto = 12500
-meta = 10000
-
-if monto > meta:
-    comision = monto * 0.05
-elif monto == meta:
-    comision = monto * 0.03
-else:
-    comision = monto * 0.03
-
-print(f"Comisión: {comision:.2f}")
+cliente = "Sofía Herrera"
+precio_mensual = 19.99
+meses = 12
+total = precio_mensual * meses
+print(f"Total: ${total:,.2f}")
 ```
 
-- `if` evalúa una condición.
-- `elif` permite casos intermedios.
-- `else` cubre el resto.
-- La indentación define el bloque.
+Aprendimos variables, tipos, operadores, comparaciones y f-strings. Hoy pasamos de **un cliente** a **muchos registros** y de una ficha a un **reporte operativo**.
 
-## Bucles
+## El método de esta sesión
 
-```python
-ventas = [12500, 8200, 15800, 6400]
-total = 0
+**Dive into Python:** primero el programa, después la teoría.
 
-for monto in ventas:
-    total += monto
-    print(f"Venta: {monto:,.0f}")
+1. **Problema real:** un reporte que hoy se hace a mano y produce errores.
+2. **Programa completo:** lo ejecutamos y observamos la salida.
+3. **Disección:** volvemos a explicar listas, condiciones, bucles y funciones.
 
-print(f"Total: {total:,.0f}")
-print(f"Promedio: {total / len(ventas):,.2f}")
-```
+> Si al principio no entiendes todo, está bien. Primero sigue el flujo; después desarmamos el código.
 
-- `for` recorre una colección.
-- `while` repite mientras se cumpla una condición.
-- Cuidado con los bucles infinitos y los índices fuera de rango.
+# Bloque 1 · El problema y el programa completo {background-color="#107895"}
 
-## Listas y diccionarios
+## Nuestro caso · El reporte que se hace a mano
+
+**Distribuidora Andina** paga comisiones a sus vendedores y necesita un reporte diario de cobranza. Hoy una persona:
+
+- copia ventas de una hoja a otra;
+- calcula comisiones con reglas distintas;
+- revisa facturas vencidas una por una;
+- escribe alertas en un documento;
+- y no deja rastro de los registros inválidos.
+
+El proceso tarda dos horas, tiene errores y no se puede auditar. Queremos un **script reproducible** que genere el reporte completo.
+
+::: {.notes}
+Pide ejemplos de reportes manuales que el grupo conozca. Pregunta: ¿qué parte del proceso se rompe más? La respuesta suele ser la validación y la consolidación, no el cálculo. Eso conecta con el programa.
+:::
+
+## ¿Qué debe hacer el programa?
+
+| Entrada | Ejemplo | Regla |
+| :--- | :--- | :--- |
+| Vendedor | Ana | Texto |
+| Monto de venta | 12500 | Si es ≤ 0, es inválido |
+| Meta | 10000 | Si el monto supera la meta, comisión del 5 % |
+| Días vencidos | 0 | 0 = al día; 1–30 = en riesgo; >30 = crítico |
+
+**Salida esperada:**
+
+- una línea por vendedor con venta, comisión y estado;
+- total de ventas válidas;
+- total de comisiones;
+- cantidad de registros inválidos;
+- archivo `reporte.txt`.
+
+## Programa completo · Parte 1 de 3: datos y reglas {.smaller}
 
 ```python
 ventas = [
     {"vendedor": "Ana", "monto": 12500, "meta": 10000, "dias_vencido": 0},
     {"vendedor": "Luis", "monto": 8200, "meta": 10000, "dias_vencido": 12},
+    {"vendedor": "Marta", "monto": 15800, "meta": 12000, "dias_vencido": 45},
+    {"vendedor": "Pedro", "monto": -300, "meta": 9000, "dias_vencido": 3},
+    {"vendedor": "Ana", "monto": 6400, "meta": 10000, "dias_vencido": 31},
 ]
+
+def calcular_comision(monto, meta):
+    """Devuelve la comisión según la regla de negocio."""
+    if monto <= 0:
+        return 0.0
+    if monto > meta:
+        return monto * 0.05
+    return monto * 0.03
+
+def estado_cobranza(dias):
+    """Devuelve el estado de cobranza según los días vencidos."""
+    if dias == 0:
+        return "Al día"
+    if dias <= 30:
+        return "En riesgo"
+    return "Crítico"
+```
+
+## Programa completo · Parte 2 de 3: el reporte {.smaller}
+
+```python
+def generar_reporte(ventas):
+    """Construye el reporte y devuelve un texto."""
+    lineas = []
+    total_comision = 0.0
+    total_ventas = 0.0
+    invalidos = 0
+
+    for venta in ventas:
+        monto = venta["monto"]
+        if monto <= 0:
+            invalidos += 1
+            lineas.append(f"{venta['vendedor']}: registro inválido (monto {monto})")
+            continue
+
+        comision = calcular_comision(monto, venta["meta"])
+        estado = estado_cobranza(venta["dias_vencido"])
+        total_comision += comision
+        total_ventas += monto
+        lineas.append(
+            f"{venta['vendedor']}: venta ${monto:,.0f} | "
+            f"comisión ${comision:,.2f} | {estado}"
+        )
+```
+
+## Programa completo · Parte 3 de 3: totales y salida {.smaller}
+
+```python
+    lineas.append("-" * 60)
+    lineas.append(f"Ventas válidas: ${total_ventas:,.2f}")
+    lineas.append(f"Comisiones: ${total_comision:,.2f}")
+    lineas.append(f"Registros inválidos: {invalidos}")
+    return "\n".join(lineas)
+
+reporte = generar_reporte(ventas)
+print(reporte)
+
+with open("reporte.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(reporte + "\n")
+```
+
+## Ejecutemos el programa {.smaller}
+
+```text
+Ana: venta $12,500 | comisión $625.00 | Al día
+Luis: venta $8,200 | comisión $246.00 | En riesgo
+Marta: venta $15,800 | comisión $790.00 | Crítico
+Pedro: registro inválido (monto -300)
+Ana: venta $6,400 | comisión $192.00 | Crítico
+------------------------------------------------------------
+Ventas válidas: $42,900.00
+Comisiones: $1,853.00
+Registros inválidos: 1
+```
+
+::: {.notes}
+Ejecuta el programa. Pide al grupo que explique por qué Pedro aparece como inválido y por qué Ana aparece dos veces. Pregunta cuánto se habría tardado este reporte a mano y qué errores podrían aparecer.
+:::
+
+## ¿Qué acabas de ver?
+
+- [ ] Una **lista de diccionarios** para representar ventas.
+- [ ] Acceso a campos con `venta["monto"]`.
+- [ ] Condicionales `if`, `elif` y `else`.
+- [ ] Un bucle `for` que recorre la lista.
+- [ ] Acumuladores (`total_comision += comision`).
+- [ ] `continue` para saltar registros inválidos.
+- [ ] Funciones con parámetros, `return` y docstring.
+- [ ] Un reporte construido con una lista de líneas y `join`.
+- [ ] Un archivo escrito con `with open(...)`.
+
+No hace falta entenderlo todo todavía. Vamos a diseccionarlo.
+
+## El programa, por bloques
+
+| Bloque | Concepto | Pregunta que responde |
+| :--- | :--- | :--- |
+| `ventas = [...]` | Lista de diccionarios | ¿Cómo represento una tabla? |
+| `calcular_comision` | Función + condicionales | ¿Cuánto paga cada venta? |
+| `estado_cobranza` | Función + condicionales | ¿Qué alerta genera cada factura? |
+| `for venta in ventas` | Bucle | ¿Cómo proceso todos los registros? |
+| `if monto <= 0` | Validación | ¿Qué hago con datos inválidos? |
+| `lineas.append(...)` | Acumulador de texto | ¿Cómo construyo el reporte? |
+| `with open(...)` | Archivo | ¿Cómo guardo el resultado? |
+
+# Bloque 2 · Disección del programa {background-color="#107895"}
+
+## Disección 1 · Listas y diccionarios
+
+```python
+venta = {
+    "vendedor": "Ana",
+    "monto": 12500,
+    "meta": 10000,
+    "dias_vencido": 0,
+}
+
+print(venta["vendedor"])  # Ana
+print(venta["monto"])     # 12500
+```
+
+- Un **diccionario** agrupa campos con nombre.
+- Cada clave (`"monto"`) apunta a un valor (`12500`).
+- Una **lista** mantiene varios registros en orden.
+- Una lista de diccionarios es una **tabla simple**.
+
+## Una lista de diccionarios es una tabla
+
+| `venta["vendedor"]` | `venta["monto"]` | `venta["meta"]` | `venta["dias_vencido"]` |
+| :--- | ---: | ---: | ---: |
+| Ana | 12500 | 10000 | 0 |
+| Luis | 8200 | 10000 | 12 |
+| Marta | 15800 | 12000 | 45 |
+| Pedro | -300 | 9000 | 3 |
+| Ana | 6400 | 10000 | 31 |
+
+Cada diccionario es una fila. Cada clave es una columna. Es la misma idea que una hoja de cálculo, pero dentro del programa.
+
+## Acceder y recorrer
+
+```python
+print(len(ventas))          # 5
+print(ventas[0]["vendedor"])  # Ana
+print(ventas[-1]["monto"])    # 6400
 
 for venta in ventas:
     print(venta["vendedor"], venta["monto"])
 ```
 
-- Una **lista** mantiene orden y permite recorrer.
-- Un **diccionario** representa un registro con campos nombrados.
-- Una lista de diccionarios es una tabla simple.
+- `len()` cuenta elementos.
+- Los índices empiezan en 0; `-1` es el último.
+- `for` recorre la lista completa.
+- En cada vuelta, `venta` es un diccionario distinto.
 
-## Funciones
+## Disección 2 · Condicionales
+
+```python
+def calcular_comision(monto, meta):
+    if monto <= 0:
+        return 0.0
+    if monto > meta:
+        return monto * 0.05
+    return monto * 0.03
+```
+
+- `if` evalúa una condición.
+- `elif` permite casos intermedios.
+- `else` cubre el resto.
+- La **indentación** define el bloque.
+- Los `return` tempranos funcionan como **guard clauses**.
+
+## Condiciones compuestas
+
+```python
+if monto <= 0:
+    print("Inválido")
+
+if monto > 0 and monto > meta:
+    print("Comisión alta")
+
+if not cliente_frecuente:
+    print("Sin descuento adicional")
+```
+
+- `and`: ambas condiciones deben cumplirse.
+- `or`: al menos una debe cumplirse.
+- `not`: invierte el valor.
+- `=` asigna; `==` compara.
+
+## `continue` y el flujo del bucle
+
+```python
+for venta in ventas:
+    monto = venta["monto"]
+    if monto <= 0:
+        invalidos += 1
+        lineas.append(f"{venta['vendedor']}: inválido")
+        continue
+
+    comision = calcular_comision(monto, venta["meta"])
+    # solo llega aquí si el monto es válido
+```
+
+- `continue` salta al siguiente registro.
+- Evita un `else` gigante y mantiene el flujo legible.
+- El registro inválido no se pierde: se cuenta y se reporta.
+
+## Disección 3 · Bucles y acumuladores
+
+```python
+total_comision = 0.0
+total_ventas = 0.0
+invalidos = 0
+
+for venta in ventas:
+    monto = venta["monto"]
+    if monto <= 0:
+        invalidos += 1
+        continue
+    total_comision += calcular_comision(monto, venta["meta"])
+    total_ventas += monto
+```
+
+- `for` recorre todos los registros.
+- Los acumuladores empiezan en cero.
+- `+=` suma y asigna en un solo paso.
+- El resultado final depende del orden y de las condiciones.
+
+## `for` y `while`
+
+| Bucle | Cuándo usarlo | Ejemplo |
+| :--- | :--- | :--- |
+| `for` | Recorrer una colección conocida | Ventas, clientes, archivos |
+| `while` | Repetir hasta que ocurra algo | Reintentar una conexión |
+| `break` | Salir antes del final | Encontrar el primer caso |
+| `continue` | Saltar a la siguiente vuelta | Ignorar un registro inválido |
+
+> Si puedes usar `for`, úsalo. `while` es potente, pero también es la puerta de los bucles infinitos.
+
+## Disección 4 · Funciones
 
 ```python
 def calcular_comision(monto, meta):
     """Devuelve la comisión según la regla de negocio."""
     if monto <= 0:
-        return 0
+        return 0.0
     if monto > meta:
         return monto * 0.05
     return monto * 0.03
 
-print(calcular_comision(12500, 10000))
-print(calcular_comision(8200, 10000))
+print(calcular_comision(12500, 10000))  # 625.0
 ```
 
-Ventajas: reutilización, pruebas, claridad y menor duplicación.
+- `def` define la función.
+- Los parámetros son entradas.
+- `return` devuelve un resultado.
+- La docstring explica el contrato.
+- Una función debe tener una responsabilidad clara.
 
-## De script a automatización
+## Por qué funciones
 
-Todo script confiable sigue un ciclo:
+**Sin funciones:** reglas repetidas, copia y pega, errores distintos en cada copia.
 
-1. **Entrada:** recibe datos y valida su estructura.
-2. **Proceso:** aplica reglas y calcula resultados.
-3. **Salida:** genera un reporte legible y verificable.
-4. **Registro:** deja rastro de errores y decisiones.
+**Con funciones:** una regla, un lugar, una prueba.
 
-> Automatizar no es escribir más código: es eliminar trabajo repetitivo sin perder control.
+- `calcular_comision` se prueba con montos y metas distintas.
+- `estado_cobranza` se prueba con 0, 30 y 31 días.
+- Si la regla cambia, se cambia una vez.
+- El reporte se vuelve más fácil de leer.
+
+## Disección 5 · Validación y casos límite
+
+| Caso | Entrada | Resultado esperado |
+| :--- | :--- | :--- |
+| Monto negativo | `-300` | Registro inválido, no genera comisión |
+| Monto cero | `0` | Registro inválido |
+| Monto igual a la meta | `10000` | Comisión del 3 % |
+| Monto sobre la meta | `10001` | Comisión del 5 % |
+| 0 días vencidos | `0` | Al día |
+| 30 días vencidos | `30` | En riesgo |
+| 31 días vencidos | `31` | Crítico |
+
+> Los casos límite son donde la mayoría de los scripts fallan. Probarlos no es opcional.
+
+## Disección 6 · Construir el reporte
+
+```python
+lineas = []
+lineas.append("Ana: venta $12,500 | comisión $625.00 | Al día")
+lineas.append("Luis: venta $8,200 | comisión $246.00 | En riesgo")
+lineas.append("-" * 60)
+lineas.append("Comisiones: $1,853.00")
+
+reporte = "\n".join(lineas)
+print(reporte)
+```
+
+- Una lista de strings acumula las líneas.
+- `append` agrega al final.
+- `join` une las líneas con un salto de línea.
+- Separar cálculo y salida hace el reporte más fácil de probar.
+
+## Disección 7 · Guardar el reporte
+
+```python
+with open("reporte.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(reporte + "\n")
+```
+
+- `open` abre un archivo.
+- `"w"` crea o sobrescribe.
+- `encoding="utf-8"` conserva tildes y eñes.
+- `with` cierra el archivo automáticamente.
+- El reporte queda disponible para revisión o envío.
+
+## Disección 8 · De script lineal a funciones
+
+**Antes:** un bloque largo con reglas mezcladas.
+
+```python
+comision_ana = 12500 * 0.05
+comision_luis = 8200 * 0.03
+comision_marta = 15800 * 0.05
+# ... y una regla distinta por cada caso
+```
+
+**Después:** funciones pequeñas, parámetros y `return`.
+
+```python
+comision = calcular_comision(monto, meta)
+estado = estado_cobranza(dias)
+```
+
+La segunda versión se puede probar, corregir y reutilizar.
+
+# Bloque 3 · Pruebas, actividad y cierre {background-color="#107895"}
+
+## Pruebas con assert
+
+```python
+assert calcular_comision(12500, 10000) == 625.0
+assert calcular_comision(8200, 10000) == 246.0
+assert calcular_comision(0, 10000) == 0.0
+assert estado_cobranza(0) == "Al día"
+assert estado_cobranza(30) == "En riesgo"
+assert estado_cobranza(31) == "Crítico"
+print("Todas las pruebas pasaron")
+```
+
+- `assert` verifica una condición.
+- Si falla, el programa se detiene y muestra el error.
+- Prueba primero los casos simples y luego los límites.
+- En proyectos grandes se usa `pytest`; aquí basta con entender la idea.
 
 ## Errores comunes
 
@@ -130,60 +477,208 @@ Todo script confiable sigue un ciclo:
 | :--- | :--- | :--- |
 | No validar montos negativos | Comisiones absurdas | Validar al inicio |
 | Usar `=` en lugar de `==` | Asignación en vez de comparación | Revisar condiciones |
-| Modificar una lista mientras se recorre | Resultados inconsistentes | Copiar o construir otra lista |
-| Funciones sin retorno | `None` inesperado | Usar `return` explícito |
-| No probar casos límite | Errores en producción | Probar 0, meta exacta, negativos |
+| Modificar una lista mientras se recorre | Resultados inconsistentes | Crear otra lista |
+| Funciones sin `return` | `None` inesperado | Usar `return` explícito |
+| No probar casos límite | Errores en producción | Probar 0, meta exacta, 30/31 |
+| Guardar sin `encoding` | Tildes rotas | Usar UTF-8 |
 
-## Ejercicio guiado
-
-Implementa y prueba:
+## Laboratorio 1 · Predice la salida
 
 ```python
-def estado_cobranza(dias):
-    if dias == 0:
-        return "Al día"
-    if dias <= 30:
-        return "En riesgo"
-    return "Crítico"
-
-for dias in [0, 12, 30, 31]:
-    print(dias, estado_cobranza(dias))
+print(calcular_comision(12500, 10000))
+print(calcular_comision(8200, 10000))
+print(calcular_comision(-300, 9000))
+print(estado_cobranza(0))
+print(estado_cobranza(30))
+print(estado_cobranza(31))
 ```
 
-Luego intégralo al reporte de ventas y agrega una alerta por vendedor.
+Antes de ejecutar, escribe tu predicción y justifica cada resultado.
+
+## Laboratorio 2 · Prueba los límites
+
+Completa y ejecuta:
+
+```python
+assert calcular_comision(10000, 10000) == 300.0
+assert calcular_comision(10001, 10000) == 500.05
+assert calcular_comision(-1, 10000) == 0.0
+assert estado_cobranza(0) == "Al día"
+assert estado_cobranza(30) == "En riesgo"
+assert estado_cobranza(31) == "Crítico"
+print("Pruebas de límites OK")
+```
+
+Si alguna falla, revisa la regla antes de cambiar la prueba.
+
+## Laboratorio 3 · Mejora el reporte
+
+- Agrega un vendedor nuevo con monto cero.
+- Agrega una venta con 30 días vencidos y otra con 31.
+- Cambia la comisión sobre la meta de 5 % a 6 %.
+- Agrega al reporte el total por vendedor.
+- Guarda una segunda versión del archivo: `reporte_v2.txt`.
+
+> Antes de cambiar el código, escribe qué esperas que pase. Después compara.
+
+## Checklist del script
+
+- [ ] Los datos están en una lista de diccionarios.
+- [ ] Las reglas están en funciones pequeñas.
+- [ ] Los registros inválidos se cuentan y se reportan.
+- [ ] Los totales se calculan en el bucle.
+- [ ] El reporte se construye antes de imprimirse.
+- [ ] El archivo se guarda con UTF-8.
+- [ ] Probé los casos límite.
+- [ ] Puedo explicar cada función sin leerla línea por línea.
 
 ## Actividad del módulo
 
 ### Automatiza un reporte operativo
 
-- Funciones de comisión y cobranza
-- Validación de registros inválidos
-- Reporte de texto y totales
+Calcula comisiones y genera alertas de cobranza a partir de una lista de ventas, usando funciones y validación de datos.
+
+- Notebook reproducible.
+- Reporte `reporte.txt`.
+- Pruebas de casos límite.
 
 [[Ver actividad completa](../../actividades/modulo-01/)]{.button}
 
 ::: {.notes}
-Haz una revisión rápida de la función de comisión: pide a dos participantes que lean su código y expliquen los casos límite. Si hay tiempo, muestra cómo guardar el reporte con `open(..., "w")`.
+Haz una revisión rápida de la función de comisión: pide a dos participantes que lean su código y expliquen los casos límite. Si hay tiempo, muestra cómo guardar el reporte con `open(..., "w")`. El código de esta sesión es la base de la actividad.
 :::
 
 ## Ideas clave
 
+- Los diccionarios representan registros; las listas, colecciones de registros.
 - Los condicionales convierten reglas de negocio en código.
 - Los bucles eliminan la copia y el error manual.
 - Las funciones hacen el código reutilizable y testeable.
-- Validar es parte del programa, no un extra.
+- Validar y probar es parte del programa, no un extra.
+
+## Cierre · Ticket de salida
+
+Responde en una tarjeta o en el chat:
+
+1. ¿Qué función te costó más entender y por qué?
+2. ¿Qué caso límite probarías primero en tu propio trabajo?
+3. ¿Qué tarea repetitiva automatizarías con este patrón?
+
+::: {.notes}
+Lee algunas respuestas anónimas. Úsalas para cerrar la brecha entre el reporte de la sesión y la actividad del módulo. Recuerda que la actividad se entrega en Moodle.
+:::
 
 ## Próxima sesión
 
 ### Módulo 2 · Pandas
 
-- Series y DataFrames
-- Carga de datos desde CSV y Excel
-- Inspección y filtros
-- Limpieza y transformación
+- Series y DataFrames.
+- Carga de datos desde CSV y Excel.
+- Inspección y filtros.
+- Limpieza y transformación.
 
 ## Referencias
 
-- Documentación de Python: estructuras de control y funciones
-- Google Colab
-- *Automate the Boring Stuff with Python*
+- Documentación de Python: estructuras de control y funciones: <https://docs.python.org/es/3/tutorial/controlflow.html>
+- Documentación de Python: estructuras de datos: <https://docs.python.org/es/3/tutorial/datastructures.html>
+- Sweigart, A. *Automate the Boring Stuff with Python*: <https://automatetheboringstuff.com/>
+- Pilgrim, M. *Dive into Python 3*: <https://diveintopython3.net/>
+- PEP 8 · Style Guide for Python Code: <https://peps.python.org/pep-0008/>
+
+# Apéndice · Chuletas y recursos {background-color="#555555"}
+
+## Chuleta de condicionales
+
+```python
+if condicion:
+    ...
+elif otra_condicion:
+    ...
+else:
+    ...
+
+if monto > 0 and monto > meta:
+    ...
+```
+
+| Operador | Significado |
+| :---: | :--- |
+| `==` | Igual a |
+| `!=` | Distinto de |
+| `>` `<` | Mayor / menor |
+| `>=` `<=` | Mayor o igual / menor o igual |
+| `and` `or` `not` | Combinar condiciones |
+
+## Chuleta de bucles
+
+```python
+for venta in ventas:
+    print(venta["vendedor"])
+
+for i, venta in enumerate(ventas, start=1):
+    print(i, venta["vendedor"])
+
+while pendientes > 0:
+    pendientes -= 1
+```
+
+| Sentencia | Uso |
+| :--- | :--- |
+| `for` | Recorrer una colección |
+| `while` | Repetir hasta una condición |
+| `break` | Salir del bucle |
+| `continue` | Saltar a la siguiente vuelta |
+
+## Chuleta de funciones
+
+```python
+def nombre_funcion(parametro1, parametro2):
+    """Documenta qué hace y qué devuelve."""
+    resultado = parametro1 + parametro2
+    return resultado
+```
+
+- Una función, una responsabilidad.
+- Parámetros: entradas.
+- `return`: salida.
+- Docstring: contrato para quien la usa.
+- Prueba la función con casos normales y límite.
+
+## Chuleta de archivos
+
+```python
+with open("reporte.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("Hola\n")
+
+with open("reporte.txt", encoding="utf-8") as archivo:
+    contenido = archivo.read()
+```
+
+| Modo | Significado |
+| :---: | :--- |
+| `"r"` | Leer |
+| `"w"` | Escribir o sobrescribir |
+| `"a"` | Agregar al final |
+| `encoding="utf-8"` | Conservar tildes y eñes |
+
+## Glosario de la sesión
+
+| Término | Definición |
+| :--- | :--- |
+| **Lista** | Colección ordenada de valores. |
+| **Diccionario** | Colección de pares clave-valor. |
+| **Iterar** | Recorrer una colección elemento por elemento. |
+| **Acumulador** | Variable que suma o concatena resultados. |
+| **Guard clause** | `return` o `continue` temprano que evita anidar. |
+| **Docstring** | Texto que documenta una función. |
+| **Assert** | Verificación simple de una condición. |
+| **Context manager** | Bloque `with` que cierra un archivo automáticamente. |
+
+## Para practicar
+
+1. Agrega una venta con monto cero y verifica que se reporte como inválida.
+2. Cambia la comisión base de 3 % a 4 % y prueba los límites.
+3. Agrega el total por vendedor usando un diccionario acumulador.
+4. Guarda el reporte en `reporte_v2.txt` y compara ambos archivos.
+5. Convierte el notebook en un script `.py` y ejecútalo desde la terminal.
+6. Escribe una función nueva para calcular el promedio de ventas válidas.
